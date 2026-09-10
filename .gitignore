@@ -1,0 +1,23 @@
+# build / tool cruft
+build/
+sim_build/
+.Xil/
+*.jou
+*.log
+*.pb
+*.dcp
+*.str
+.cache/
+vivado*.backup*
+.Xilinx/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# editor / os
+*.swp
+.DS_Store
