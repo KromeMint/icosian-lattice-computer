@@ -1,0 +1,5 @@
+CORES_RESULT coresident-n8-perm samples=1024
+  ARITH  unknown=0 distinct=120/120  -> PASS
+  PERM   bad=0 distinct=120/120 setEQ=True  -> PASS
+  CROSS  value-index==perm-label 1024/1024  -> PASS
+  VERDICT = PASS  (sigma and C are one group element on silicon)

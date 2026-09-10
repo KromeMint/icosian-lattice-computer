@@ -1,0 +1,1 @@
+FREQ_RESULT N8-SIMD-silicon samples=1024 match=1024/1024 unknown=0 distinct=120/120 VERDICT=PASS
