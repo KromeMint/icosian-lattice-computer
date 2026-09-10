@@ -7,7 +7,7 @@ PIP := $(VENV)/bin/pip
 PYTHONPATH := $(CURDIR)/compiler:$(CURDIR)/machine
 VARIANT ?= p3
 
-.PHONY: setup doctor check-generated python-test rtl-test verify-captures \
+.PHONY: dcp setup doctor check-generated python-test rtl-test verify-captures \
         verify-artifacts self-contained reproduce silicon-build clean
 
 setup:
@@ -48,3 +48,12 @@ silicon-build:
 clean:
 	@$(MAKE) -C sim clean
 	@rm -rf .pytest_cache compiler/__pycache__ machine/__pycache__ .venv
+
+# Rejoin the N=8 post-route checkpoint from its two committed parts and VERIFY it.
+# The file is 112,051,705 bytes, over GitHub's 104,857,600 single-file hard limit,
+# and gzip -9 only reaches 106,320,164 because a .dcp is already a deflate container.
+dcp:
+	@cd silicon/evidence/checkpoints && \
+	  cat post_route_n8.dcp.part0 post_route_n8.dcp.part1 > post_route_n8.dcp && \
+	  sha256sum -c post_route_n8.dcp.sha256 && \
+	  echo "DCP REJOINED AND VERIFIED"

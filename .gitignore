@@ -21,3 +21,9 @@ venv/
 # editor / os
 *.swp
 .DS_Store
+
+# ⛔ EVIDENCE LOGS ARE NOT BUILD CRUFT. The *.log rule above exists for Vivado's
+#   working files; silicon/evidence/logs/ holds the committed build and capture
+#   transcripts that back the measured claims. Added 102040Z SEP 26 after four of
+#   Tally's n=8 evidence logs were SILENTLY dropped by the ignore rule.
+!silicon/evidence/logs/*.log

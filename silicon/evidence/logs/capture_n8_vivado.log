@@ -1,0 +1,59 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 14-aug-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Sep 10 15:25:54 2026
+# Process ID         : 1311469
+# Current directory  : /home/huckleberry/00 - HCN/01 SHORE COMMAND/04 SC - SERVICE RECORDS/19 SRVC - Tally
+# Command line       : vivado -mode batch -source /home/huckleberry/Desktop/KV260-scan15/runs/n8-simd-100MHz/scan15_capture.tcl -notrace -log /home/huckleberry/Desktop/KV260-scan15/runs/n8-simd-100MHz/capture_n8_vivado.log -journal /home/huckleberry/Desktop/KV260-scan15/runs/n8-simd-100MHz/capture_n8_vivado.jou
+# Log file           : /home/huckleberry/Desktop/KV260-scan15/runs/n8-simd-100MHz/capture_n8_vivado.log
+# Journal file       : /home/huckleberry/Desktop/KV260-scan15/runs/n8-simd-100MHz/capture_n8_vivado.jou
+# Running On         : huckleberry-OMEN-30L-Desktop-GT13-1xxx
+# Platform           : Linuxmint
+# Operating System   : Linux Mint 22.3
+# Processor Detail   : AMD Ryzen 5 5600G with Radeon Graphics
+# CPU Frequency      : 2367.504 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 16594 MB
+# Swap memory        : 44703 MB
+# Total Virtual      : 61298 MB
+# Available Virtual  : 56625 MB
+#-----------------------------------------------------------
+source /home/huckleberry/Desktop/KV260-scan15/runs/n8-simd-100MHz/scan15_capture.tcl -notrace
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2026.1
+  **** Build date : May 29 2026 at 20:56:35
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx cs_server v2026.1
+  **** Build Info : #60 | 2026-06-15 19:15 UTC | a9691a9
+    ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Xilinx/XFL1BXJ4KJR3A
+PROG: JTAG TCK = 1000000
+INFO: [Labtools 27-1435] Device xck26 (JTAG device index = 0) is not programmed (DONE status = 0).
+PROG: programming @ slow clock
+INFO: [Labtools 27-3164] End of startup status: HIGH
+program_hw_devices: Time (s): cpu = 00:01:03 ; elapsed = 00:01:03 . Memory (MB): peak = 1761.016 ; gain = 1.000 ; free physical = 9336 ; free virtual = 53336
+INFO: [Labtools 27-2302] Device xck26 (JTAG device index = 0) is programmed with a design that has 1 ILA core(s).
+PROG: ILAs = hw_ila_1
+PROG: ILA DETECTED — probes = rd_q rd_s
+INFO: [Labtools 27-1964] The ILA core 'hw_ila_1' trigger was armed at 2026-Sep-10 15:27:07
+INFO: [Labtools 27-1966] The ILA core 'hw_ila_1' triggered at 2026-Sep-10 15:27:07
+PROG: CAPTURED-CSV /home/huckleberry/Desktop/KV260-scan15/runs/n8-simd-100MHz/capture_n8.csv
+PROG: DONE-CAPTURE
+INFO: [Common 17-206] Exiting Vivado at Thu Sep 10 15:27:07 2026...
