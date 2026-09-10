@@ -1,0 +1,29 @@
+capture,variant,clock_point,expected_verdict,evidence_role
+scan15_capture.csv,base,safe,PASS,first-light correctness
+push_d15.csv,base,d15,PASS,functional edge lower bound
+nrw_d14.csv,base,d14,FAIL,functional edge upper bound
+nrw_d13.csv,base,d13,FAIL,overclock negative control
+nrw_d12.csv,base,d12,FAIL,overclock negative control
+nrw_d11.csv,base,d11,FAIL,overclock negative control
+push_d10.csv,base,d10,FAIL,overclock negative control
+push_d7.csv,base,d7,FAIL,overclock negative control
+push_d5.csv,base,d5,FAIL,overclock negative control
+push_d3.csv,base,d3,FAIL,overclock negative control
+push_d2.csv,base,d2,FAIL,overclock negative control
+pipe_d20.csv,qmul-pipeline,d20,PASS,safe correctness
+pipe_d10.csv,qmul-pipeline,d10,PASS,safe correctness
+pipe_d8.csv,qmul-pipeline,d8,PASS,functional edge lower bound
+pipe_d7.csv,qmul-pipeline,d7,FAIL,functional edge upper bound
+pipe_d6.csv,qmul-pipeline,d6,FAIL,overclock negative control
+pipe_d5.csv,qmul-pipeline,d5,FAIL,overclock negative control
+p3_d10.csv,normalize-pipeline,d10,PASS,safe correctness
+p3_d8.csv,normalize-pipeline,d8,PASS,safe correctness
+p3_d5.csv,normalize-pipeline,d5,PASS,functional edge lower bound
+p3_d4.csv,normalize-pipeline,d4,FAIL,functional edge upper bound
+p3_d3.csv,normalize-pipeline,d3,FAIL,overclock negative control
+sweep_25MHz.csv,base-legacy,25MHz,PASS,valid capture not used for edge claim
+sweep_33MHz.csv,base-legacy,33MHz,PASS,valid capture not used for edge claim
+sweep_40MHz.csv,base-legacy,40MHz,PASS,valid capture not used for edge claim
+sweep_50MHz.csv,base-legacy,50MHz,PASS,valid capture not used for edge claim
+sweep_67MHz.csv,base-legacy,67MHz,PASS,valid capture not used for edge claim
+sweep_100MHz.csv,base-legacy,100MHz,PASS,valid capture not used for edge claim

@@ -26,10 +26,11 @@ from pathlib import Path
 
 
 _HERE = Path(__file__).resolve().parent
-_ARCH = _HERE.parent / "Architecture"
-_ORACLE = _ARCH / "Emulation" / "generated" / "carrier_oracle.json"
-if str(_ARCH) not in sys.path:
-    sys.path.insert(0, str(_ARCH))
+_ROOT = _HERE.parent
+_MACHINE = _ROOT / "machine"
+_ORACLE = _ROOT / "sim" / "generated" / "carrier_oracle.json"
+if str(_MACHINE) not in sys.path:
+    sys.path.insert(0, str(_MACHINE))
 
 import prime_exact as PE
 

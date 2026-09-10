@@ -1,0 +1,18 @@
+### isolation removed ###
+BRINGUP-DONE
+### === d10 (0x01010A00) === ###
+CLKSET 0x01010A00 -> 16845312
+FREQ_RESULT p3_d10 samples=1024 match=1024/1024 unknown=0 distinct=120/120 VERDICT=PASS
+### === d8 (0x01010800) === ###
+CLKSET 0x01010800 -> 16844800
+FREQ_RESULT p3_d8 samples=1024 match=1024/1024 unknown=0 distinct=120/120 VERDICT=PASS
+### === d5 (0x01010500) === ###
+CLKSET 0x01010500 -> 16844032
+FREQ_RESULT p3_d5 samples=1024 match=1024/1024 unknown=0 distinct=120/120 VERDICT=PASS
+### === d4 (0x01010400) === ###
+CLKSET 0x01010400 -> 16843776
+FREQ_RESULT p3_d4 samples=1024 match=466/1024 unknown=558 distinct=54/120 VERDICT=FAIL
+### === d3 (0x01010300) === ###
+CLKSET 0x01010300 -> 16843520
+FREQ_RESULT p3_d3 samples=1024 match=1024/1024 unknown=1024 distinct=0/120 VERDICT=FAIL
+### P3-SWEEP-DONE ###

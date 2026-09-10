@@ -10,6 +10,7 @@ from cocotb.runner import get_runner
 
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 RESULTS = HERE / "build"
 # GNU Make (used by Verilator) refuses working directories containing spaces.
 # The ordered source location includes "Compute Model", so only disposable
@@ -21,7 +22,7 @@ def main() -> None:
     RESULTS.mkdir(parents=True, exist_ok=True)
     BUILD.mkdir(parents=True, exist_ok=True)
     rtl_source = BUILD / "prime_group_tick.sv"
-    shutil.copy2(HERE / "rtl" / "prime_group_tick.sv", rtl_source)
+    shutil.copy2(ROOT / "rtl" / "prime_group_tick.sv", rtl_source)
     runner = get_runner("verilator")
     runner.build(
         sources=[rtl_source],
@@ -34,7 +35,7 @@ def main() -> None:
         test_module="tb.test_prime_group",
         hdl_toplevel="prime_group_tick",
         build_dir=BUILD,
-        test_dir=HERE,
+        test_dir=ROOT,
         results_xml=str(RESULTS / "results.xml"),
         waves=True,
     )

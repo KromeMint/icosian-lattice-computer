@@ -26,6 +26,11 @@ Every optimization was gated: an exact simulation oracle with a **negative contr
 (a mutation that must turn the check red), then silicon re-verification against the same
 reference. No result in `silicon/` is asserted without a matching capture.
 
+The repository-local `silicon/captures/manifest.csv` pins the expected verdict for every
+raw capture. `make reproduce` rebuilds the open-source results, re-evaluates that complete
+capture set, and verifies the committed binary/evidence hashes. The original successful
+Vivado and sweep transcripts are retained under `silicon/evidence/`.
+
 ## Note on precedence
 A timestamped commit is reasonable evidence of priority, not a legal notarization. This
 record is intended to mark authorship and hold a clean, reproducible chain of the work.

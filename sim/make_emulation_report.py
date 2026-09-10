@@ -291,15 +291,15 @@ def main():
     heading(doc, "10. Reproduction")
     p = doc.add_paragraph()
     p.add_run("Carrier and seam regression:\n").bold = True
-    p.add_run('cd "Compute Model/Architecture/Emulation"\nmake test\n')
+    p.add_run('make reproduce\n')
     p.add_run("Single-plate logical fold:\n").bold = True
     p.add_run("python3 single_plate_radius3.py\n")
     p.add_run("GPU control benchmark:\n").bold = True
-    p.add_run('cd "Compute Model/Compiler"\n/home/user/.cache/prime-gpu/venv/bin/python benchmark_gpu_opencl.py')
+    p.add_run('python3 compiler/benchmark_gpu_opencl.py')
 
     heading(doc, "11. Source and Grading Notes")
     doc.add_paragraph(
-        "The carrier oracle is generated from Compute Model/Architecture/Lattice_geometry_generator.py. The golden seam is "
+        "The carrier oracle is generated from Lattice_geometry_generator.py. The golden seam is "
         "derived from Golden_Seam_and_Pipeline.docx and Golden_Node_ALU_and_Tick.docx. Structural geometry and exact integer "
         "round trips are graded VERIFIED. Generic synthesis counts are implementation outputs, not physical measurements. "
         "All clock, area, power, and silicon-cost claims remain estimates until a real FPGA target, open PDK, or fabricated ASIC "
@@ -320,4 +320,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

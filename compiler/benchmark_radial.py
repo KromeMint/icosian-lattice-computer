@@ -40,9 +40,7 @@ import timeit
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
-for _p in (_HERE, _HERE.parent / "Topological ISA", _HERE.parent / "Coherence",
-           _HERE.parent / "600 Cell Code" / "icosahedral_600_cell_studio",
-           _HERE.parent / "Chip Studio"):
+for _p in (_HERE, _HERE.parent / "machine"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 

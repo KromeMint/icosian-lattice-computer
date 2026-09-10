@@ -18,9 +18,9 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-ARCH = HERE.parent
-SOURCE = ARCH / "Lattice_geometry_generator.py"
-RTL = HERE / "rtl" / "prime_group_tick.sv"
+ROOT = HERE.parent
+SOURCE = ROOT / "Lattice_geometry_generator.py"
+RTL = ROOT / "rtl" / "prime_group_tick.sv"
 ORACLE = HERE / "generated" / "carrier_oracle.json"
 
 
@@ -112,7 +112,7 @@ def main() -> int:
     if args.check:
         stale = []
         if not RTL.exists() or RTL.read_text() != rtl:
-            stale.append(str(RTL.relative_to(HERE)))
+            stale.append(str(RTL.relative_to(ROOT)))
         if not ORACLE.exists() or ORACLE.read_text() != oracle:
             stale.append(str(ORACLE.relative_to(HERE)))
         if stale:
@@ -132,4 +132,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

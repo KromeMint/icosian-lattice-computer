@@ -1,0 +1,5 @@
+# Optional: only needed for compiler/benchmark_gpu_opencl.py.
+-r requirements.txt
+# PyOpenCL packaging depends on the host OpenCL implementation; install the
+# release appropriate for that driver stack.
+pyopencl

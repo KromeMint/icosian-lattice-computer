@@ -22,9 +22,10 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
-_CHIP = _HERE.parent / "Chip Studio"
-if str(_CHIP) not in sys.path:
-    sys.path.insert(0, str(_CHIP))
+_MACHINE = _HERE.parent / "machine"
+for _path in (_HERE, _MACHINE):
+    if str(_path) not in sys.path:
+        sys.path.insert(0, str(_path))
 
 import numpy as np
 from docx import Document
@@ -35,7 +36,7 @@ from docx.shared import Pt, RGBColor
 import chip_model as CM                      # also wires the sibling paths
 import Lattice_Machine_emulator as LME
 from lattice_structure import Lattice
-from main import build_600_cell_vertices, build_edges
+from carrier_geometry import build_600_cell_vertices, build_edges
 
 OUT_STEM = "PrimeFramework_Compiler_ISA_Architectures"
 

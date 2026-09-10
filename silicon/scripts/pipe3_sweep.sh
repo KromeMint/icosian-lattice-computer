@@ -1,24 +1,34 @@
-#!/bin/bash
-# Pipelined design on silicon: verify C^15=-I still holds AND find the new fmax edge.
-# Reference (expected_scan15.txt) is identical — pipelined machine computes the same values.
-source /tools/Xilinx/2026.1/Vivado/settings64.sh
-XSDB=$(command -v xsdb || echo /tools/Xilinx/2026.1/Vitis/bin/xsdb)
-cd /tmp
-BIT=/home/user/.cache/scan15_proj_p3/scan15.bit
-LTX=/home/user/.cache/scan15_proj_p3/scan15.ltx
+#!/usr/bin/env bash
+# Normalize-split pipeline: verify C^15=-I and locate the functional edge.
+set -u
+
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+REPO_ROOT=$(cd -- "$SCRIPT_DIR/../.." && pwd)
+SILICON_DIR="$REPO_ROOT/silicon"
+RUN_DIR="${ICOSIAN_RUN_DIR:-$REPO_ROOT/build/silicon/pipe3-sweep}"
+VIVADO_SETTINGS="${VIVADO_SETTINGS:-/tools/Xilinx/2026.1/Vivado/settings64.sh}"
+mkdir -p "$RUN_DIR"
+source "$VIVADO_SETTINGS"
+XSDB="${XSDB:-$(command -v xsdb || true)}"
+if [[ -z "$XSDB" ]]; then XSDB=/tools/Xilinx/2026.1/Vitis/bin/xsdb; fi
+
+BIT="${BITF:-$SILICON_DIR/bitstream/scan15_pipe3_norm.bit}"
+LTX="${LTXF:-$SILICON_DIR/bitstream/scan15_pipe3_norm.ltx}"
 
 echo "### isolation removed ###"
-timeout 150 "$XSDB" /tmp/bringup.tcl 2>&1 | grep -E "BRINGUP-DONE|ISO_ERR"
+timeout 150 "$XSDB" "$SCRIPT_DIR/bringup.tcl" 2>&1 | grep -E "BRINGUP-DONE|ISO_ERR"
 
-# ÷20 (~safe correctness point) then push toward the ~÷7 edge. VCO~450MHz.
 FREQS="d10:0x01010A00 d8:0x01010800 d5:0x01010500 d4:0x01010400 d3:0x01010300"
 for entry in $FREQS; do
-  label="${entry%%:*}"; val="${entry##*:}"
-  echo "### === $label ($val) === ###"
-  CLKVAL="$val" timeout 120 "$XSDB" /tmp/setclk_env.tcl 2>&1 | grep CLKSET
-  rm -f /tmp/p3_${label}.csv
-  BITF="$BIT" LTXF="$LTX" CSVOUT="/tmp/p3_${label}.csv" timeout 300 vivado -mode batch -nojournal \
-     -log /tmp/p3_${label}.log -source /tmp/scan15_capture.tcl > /tmp/p3_${label}.out 2>&1
-  python3 /tmp/compare_silicon.py "/tmp/p3_${label}.csv" "p3_$label"
+  label="${entry%%:*}"
+  value="${entry##*:}"
+  echo "### === $label ($value) === ###"
+  CLKVAL="$value" timeout 120 "$XSDB" "$SCRIPT_DIR/setclk_env.tcl" 2>&1 | grep CLKSET
+  csv="$RUN_DIR/p3_${label}.csv"
+  rm -f "$csv"
+  BITF="$BIT" LTXF="$LTX" CSVOUT="$csv" timeout 300 vivado -mode batch -nojournal \
+    -log "$RUN_DIR/p3_${label}.log" -source "$SCRIPT_DIR/scan15_capture.tcl" \
+    >"$RUN_DIR/p3_${label}.out" 2>&1
+  python3 "$SILICON_DIR/sim/compare_silicon.py" "$csv" "p3_$label" || true
 done
-echo "### P3-SWEEP-DONE ###"
+echo "### P3-SWEEP-DONE outputs=$RUN_DIR ###"

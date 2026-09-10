@@ -38,18 +38,22 @@ computation over ℤ[φ]** (exact roots, no float), not raw universality.
 - `compiler/` — cost/benchmark tooling and the carrier bridge.
 - `silicon/` — KV260 bitstreams, the JTAG bring-up recipe, ILA captures, and the
   verification scripts (see `silicon/RESULTS.md`).
+- `docs/reports/` — the two human-readable project and silicon-milestone reports.
 
 ## Reproduce
 
-**Simulation** (Icarus Verilog + Python):
+**Complete open-source and recorded-silicon reproduction:**
 ```
-cd sim && make machine   # C¹⁵ = −I, W=16, exact
-python3 ../machine/Lattice_Machine_emulator.py   # factorial / fibonacci / exact φ
-python3 ../machine/PRIME_interpreter.py          # exact algebraic solving
+make reproduce
 ```
 
-**Silicon** (Vivado + a Zynq UltraScale+ board): see `silicon/scripts/` — build,
-free the JTAG cable, **remove PS-PL isolation** (the key bring-up step), program,
-capture, and compare against the simulation reference.
+This regenerates the carrier, runs all Python and RTL checks, verifies every committed
+ILA capture (including expected overclock failures), validates artifact hashes, and checks
+that executable paths do not escape the repository.
 
-See `ARCHITECTURE.md` for the math and datapath, `PROVENANCE.md` for the record.
+**Fresh silicon** (Vivado 2026.1 + KV260): `make silicon-build VARIANT=p3`, then use
+the repository-local bring-up/capture scripts. No source or project path depends on the
+original developer machine.
+
+See `REPRODUCING.md` for the clean-clone and board procedures, `ARCHITECTURE.md` for the
+math and datapath, and `PROVENANCE.md` for the record.

@@ -1,6 +1,7 @@
+source [file join [file dirname [file normalize [info script]]] common.tcl]
 set part xck26-sfvc784-2LV-c
-set src  "/home/user/PrimeFramework/Compute Model/Architecture/Emulation"
-set proj /home/user/.cache/scan15_proj
+set src  $repo_root
+set proj [file join $vivado_root scan15_proj]
 set plfreq [expr {[info exists ::env(PLFREQ)] ? $::env(PLFREQ) : 25}]
 
 puts "PROG: create_project"
@@ -12,8 +13,8 @@ puts "PROG: add sources"
 add_files -norecurse [list \
   $src/rtl/golden_add.sv $src/rtl/golden_mul.sv $src/rtl/golden_qmul.sv \
   $src/rtl/golden_norm.sv $src/rtl/golden_norm_full.sv $src/rtl/golden_tick.sv \
-  $src/rtl/golden_machine.sv /tmp/scan15_top.sv]
-add_files -norecurse [list $src/generated/machine_init.hex]
+  $src/rtl/golden_machine.sv $silicon_root/rtl/scan15_top.sv]
+add_files -norecurse [list $src/sim/generated/machine_init.hex]
 set_property file_type {Memory Initialization Files} [get_files machine_init.hex]
 
 puts "PROG: ILA ip"
@@ -52,7 +53,7 @@ puts "PROG: opt/place/route"
 opt_design
 place_design
 route_design
-report_timing_summary -file /tmp/scan15_timing.rpt -max_paths 10
+report_timing_summary -file [file join $reports_root scan15_timing.rpt] -max_paths 10
 set wns [get_property SLACK [lindex [get_timing_paths -max_paths 1 -nworst 1 -setup] 0]]
 puts "PROG: WNS(setup) = $wns  (positive = timing MET at 25MHz)"
 write_checkpoint -force $proj/post_route.dcp

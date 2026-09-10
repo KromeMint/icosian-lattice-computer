@@ -1,0 +1,1987 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 14-aug-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Wed Sep  9 18:22:56 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /tmp/scan15_build.tcl
+# set part xck26-sfvc784-2LV-c
+# set src  "/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation"
+# set proj /home/huckleberry/.cache/scan15_proj
+# set plfreq [expr {[info exists ::env(PLFREQ)] ? $::env(PLFREQ) : 25}]
+# puts "PROG: create_project"
+PROG: create_project
+# file delete -force $proj
+# create_project scan15 $proj -part $part
+# set_property board_part xilinx.com:kv260_som:part0:2.0 [current_project]
+# puts "PROG: add sources"
+PROG: add sources
+# add_files -norecurse [list \
+#   $src/rtl/golden_add.sv $src/rtl/golden_mul.sv $src/rtl/golden_qmul.sv \
+#   $src/rtl/golden_norm.sv $src/rtl/golden_norm_full.sv $src/rtl/golden_tick.sv \
+#   $src/rtl/golden_machine.sv /tmp/scan15_top.sv]
+# add_files -norecurse [list $src/generated/machine_init.hex]
+# set_property file_type {Memory Initialization Files} [get_files machine_init.hex]
+# puts "PROG: ILA ip"
+PROG: ILA ip
+# create_ip -name ila -vendor xilinx.com -library ip -version 6.2 -module_name ila_0
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/2026.1/data/ip'.
+# set_property -dict [list CONFIG.C_NUM_OF_PROBES {2} CONFIG.C_PROBE0_WIDTH {128} \
+#   CONFIG.C_PROBE1_WIDTH {16} CONFIG.C_DATA_DEPTH {1024}] [get_ips ila_0]
+# set_property generate_synth_checkpoint false [get_files ila_0.xci]
+# generate_target all [get_files ila_0.xci]
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'ila_0'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'ila_0'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'ila_0'...
+INFO: [IP_Flow 19-1686] Generating 'Implementation' target for IP 'ila_0'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'ila_0'...
+# puts "PROG: PS-only BD (clock/reset source)"
+PROG: PS-only BD (clock/reset source)
+# create_bd_design bd
+Wrote  : </home/huckleberry/.cache/scan15_proj/scan15.srcs/sources_1/bd/bd/bd.bd> 
+# set ps [create_bd_cell -type ip -vlnv [get_ipdefs -all *zynq_ultra_ps_e:3.5 -quiet] ps]
+# set_property -dict [list CONFIG.PSU__FPGA_PL0_ENABLE {1} \
+#   CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ $plfreq CONFIG.PSU__USE__FABRIC__RST {1} \
+#   CONFIG.PSU__USE__M_AXI_GP0 {0} CONFIG.PSU__USE__M_AXI_GP2 {0}] $ps
+# create_bd_port -dir O -type clk pl_clk0
+# connect_bd_net [get_bd_pins ps/pl_clk0] [get_bd_ports pl_clk0]
+# create_bd_port -dir O pl_resetn0
+# connect_bd_net [get_bd_pins ps/pl_resetn0] [get_bd_ports pl_resetn0]
+# validate_bd_design
+# save_bd_design
+Wrote  : </home/huckleberry/.cache/scan15_proj/scan15.srcs/sources_1/bd/bd/bd.bd> 
+# set_property generate_synth_checkpoint false [get_files *bd.bd]
+# generate_target all [get_files *bd.bd]
+INFO: [BD 41-1662] The design 'bd.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/synth/bd.v
+Verilog Output written to : /home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/sim/bd.v
+Verilog Output written to : /home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/hdl/bd_wrapper.v
+INFO: [xilinx.com:ip:zynq_ultra_ps_e:3.5-0] bd_ps_0: 
+Changes in your design (including the PCW configuration settings) are not automatically exported from Vivado to Amd's SDK, Petalinux or Yocto.
+This is by design to avoid disrupting existing embedded development efforts. To have any changes of your design taking effect in the embedded software flow please export your
+design by going through Vivado's main menu, click on File, then Export finally select Export Hardware, please ensure you click on the Include BitStream option.
+The auto-generated HDF file is all you need to import in Amd's SDK, Petalinux or Yocto for your changes to be reflected in the Embedded Software Flow.
+For more information, please consult PG201, section: Exporting PCW Settings to Embedded Software Flows
+INFO: [PSU-0] Address Range of DDR (0x7ff00000 to 0x7fffffff) is reserved by PMU for internal purpose.
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps .
+Exporting to file /home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/hw_handoff/bd.hwh
+Generated Hardware Definition File /home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/synth/bd.hwdef
+INFO: [BD 41-3262] Generated VHDL Instantiation Template file /home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/bd.vho
+INFO: [BD 41-3262] Generated Verilog Instantiation Template file /home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/bd.veo
+INFO: [BD 41-3262] Generated System Verilog Instantiation Template file /home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/bd_sv.sveo
+generate_target: Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 2010.508 ; gain = 30.000 ; free physical = 5295 ; free virtual = 20168
+# make_wrapper -files [get_files *bd.bd] -top
+# add_files -norecurse [glob $proj/scan15.gen/sources_1/bd/bd/hdl/bd_wrapper.v]
+# puts "PROG: set top + synth"
+PROG: set top + synth
+# set_property top scan15_top [current_fileset]
+# update_compile_order -fileset sources_1
+# synth_design -top scan15_top -part $part
+Command: synth_design -top scan15_top -part xck26-sfvc784-2LV-c
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 2456084
+/tools/Xilinx/2026.1/Vivado/bin/setupEnv.sh: line 236: [: /home/huckleberry/PrimeFramework/Compute: binary operator expected
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 3104.664 ; gain = 164.852 ; free physical = 4072 ; free virtual = 18945
+---------------------------------------------------------------------------------
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:30]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:32]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:69]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:71]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:109]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:111]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:150]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:152]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:192]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:194]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:235]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:237]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:279]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:281]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:324]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:326]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:370]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:372]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:417]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:419]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:465]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:467]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:514]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:516]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:564]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:566]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:615]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_ext.vh:617]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:30]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:32]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:69]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:71]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:109]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:111]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:150]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:152]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:192]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:194]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:235]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:237]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:279]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:281]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:324]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:326]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:370]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:372]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:417]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:419]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:465]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:467]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:514]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:516]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:564]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:566]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:615]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core.vh:617]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:30]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:32]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:65]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:67]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:100]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:102]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:135]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:137]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:170]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:172]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:205]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:207]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:240]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:242]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:275]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:277]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:310]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:312]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:345]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:347]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:380]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:382]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:415]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:417]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:450]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:452]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:485]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:487]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:30]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:32]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:65]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:67]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:100]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:102]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:135]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:137]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:170]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:172]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:205]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:207]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:240]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:242]
+INFO: [Synth 8-11241] undeclared symbol 'tms_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:275]
+INFO: [Synth 8-11241] undeclared symbol 'runtest_int', assumed default net type 'wire' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/hdl/verilog/xsdbm_v3_0_6_bs_core_vec.vh:277]
+INFO: [Common 17-14] Message 'Synth 8-11241' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-6157] synthesizing module 'scan15_top' [/tmp/scan15_top.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'bd_wrapper' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/hdl/bd_wrapper.v:13]
+INFO: [Synth 8-6157] synthesizing module 'bd' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/synth/bd.v:13]
+INFO: [Synth 8-6157] synthesizing module 'bd_ps_0' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/synth/bd_ps_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:68]
+INFO: [Synth 8-6157] synthesizing module 'BUFG_PS' [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:2914]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG_PS' (0#1) [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:2914]
+INFO: [Synth 8-6157] synthesizing module 'PS8' [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:146955]
+INFO: [Synth 8-6155] done synthesizing module 'PS8' (0#1) [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:146955]
+WARNING: [Synth 8-689] width (5) of port connection 'EMIOSDIO0DATAIN' does not match port width (8) of module 'PS8' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:4606]
+WARNING: [Synth 8-689] width (5) of port connection 'EMIOSDIO0DATAOUT' does not match port width (8) of module 'PS8' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:4607]
+WARNING: [Synth 8-689] width (5) of port connection 'EMIOSDIO0DATAENA' does not match port width (8) of module 'PS8' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:4608]
+WARNING: [Synth 8-689] width (5) of port connection 'EMIOSDIO1DATAIN' does not match port width (8) of module 'PS8' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:4619]
+WARNING: [Synth 8-689] width (5) of port connection 'EMIOSDIO1DATAOUT' does not match port width (8) of module 'PS8' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:4620]
+WARNING: [Synth 8-689] width (5) of port connection 'EMIOSDIO1DATAENA' does not match port width (8) of module 'PS8' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:4621]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTTXN0OUT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTTXN1OUT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTTXN2OUT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTTXN3OUT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTTXP0OUT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTTXP1OUT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTTXP2OUT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTTXP3OUT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_PADO' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_BOOTMODE' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_CLK' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DONEB' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMA' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMACTN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMALERTN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMBA' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMBG' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMCK' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMCKE' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMCKN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMCSN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMDM' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMDQ' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMDQS' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMDQSN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMODT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMPARITY' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_DRAMRAMRSTN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_ERROROUT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_ERRORSTATUS' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_INITB' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_JTAGTCK' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_JTAGTDI' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_JTAGTDO' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_JTAGTMS' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MIO' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_PORB' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_PROGB' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_RCALIBINOUT' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_SRSTB' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_ZQ' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTRXN0IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTRXN1IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTRXN2IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTRXN3IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTRXP0IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTRXP1IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTRXP2IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_MGTRXP3IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_PADI' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_REFN0IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_REFN1IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_REFN2IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_REFN3IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_REFP0IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_REFP1IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_REFP2IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7071] port 'PSS_ALTO_CORE_PAD_REFP3IN' of module 'PS8' is unconnected for instance 'PS8_i' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+WARNING: [Synth 8-7023] instance 'PS8_i' of module 'PS8' has 1015 connections declared, but only 957 given [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:3797]
+INFO: [Synth 8-6155] done synthesizing module 'zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e' (0#1) [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:68]
+INFO: [Synth 8-7071] port 'emio_enet0_signal_detect' of module 'zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e' is unconnected for instance 'inst' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/synth/bd_ps_0.v:111]
+INFO: [Synth 8-7071] port 'emio_enet1_signal_detect' of module 'zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e' is unconnected for instance 'inst' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/synth/bd_ps_0.v:111]
+INFO: [Synth 8-7071] port 'emio_enet2_signal_detect' of module 'zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e' is unconnected for instance 'inst' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/synth/bd_ps_0.v:111]
+INFO: [Synth 8-7071] port 'emio_enet3_signal_detect' of module 'zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e' is unconnected for instance 'inst' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/synth/bd_ps_0.v:111]
+INFO: [Synth 8-7023] instance 'inst' of module 'zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e' has 1493 connections declared, but only 1489 given [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/synth/bd_ps_0.v:111]
+INFO: [Synth 8-6155] done synthesizing module 'bd_ps_0' (0#1) [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/synth/bd_ps_0.v:53]
+INFO: [Synth 8-6155] done synthesizing module 'bd' (0#1) [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/synth/bd.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'bd_wrapper' (0#1) [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/hdl/bd_wrapper.v:13]
+INFO: [Synth 8-6157] synthesizing module 'golden_machine' [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_machine.sv:7]
+	Parameter W bound to: 32'sb00000000000000000000000000010000 
+INFO: [Synth 8-3876] $readmem data file 'generated/machine_init.hex' is read successfully [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_machine.sv:28]
+INFO: [Synth 8-3876] $readmem data file 'generated/machine_init.hex' is read successfully [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_machine.sv:29]
+INFO: [Synth 8-6157] synthesizing module 'golden_tick' [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_tick.sv:7]
+	Parameter W bound to: 32'sb00000000000000000000000000010000 
+INFO: [Synth 8-6157] synthesizing module 'golden_qmul' [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_qmul.sv:6]
+	Parameter W bound to: 32'sb00000000000000000000000000010000 
+INFO: [Synth 8-6157] synthesizing module 'golden_mul' [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_mul.sv:3]
+	Parameter W bound to: 32'sb00000000000000000000000000010000 
+INFO: [Synth 8-6155] done synthesizing module 'golden_mul' (0#1) [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_mul.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'golden_add' [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_add.sv:2]
+	Parameter W bound to: 32'sb00000000000000000000000000010000 
+INFO: [Synth 8-6155] done synthesizing module 'golden_add' (0#1) [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_add.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'golden_qmul' (0#1) [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_qmul.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'golden_norm_full' [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_norm_full.sv:2]
+	Parameter W bound to: 32'sb00000000000000000000000000010000 
+	Parameter K bound to: 32'sb00000000000000000000000000001000 
+INFO: [Synth 8-6157] synthesizing module 'golden_norm' [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_norm.sv:4]
+	Parameter W bound to: 32'sb00000000000000000000000000010000 
+INFO: [Synth 8-6155] done synthesizing module 'golden_norm' (0#1) [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_norm.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'golden_norm_full' (0#1) [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_norm_full.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'golden_tick' (0#1) [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_tick.sv:7]
+INFO: [Synth 8-6155] done synthesizing module 'golden_machine' (0#1) [/home/huckleberry/PrimeFramework/Compute Model/Architecture/Emulation/rtl/golden_machine.sv:7]
+WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [/tmp/scan15_top.sv:46]
+INFO: [Synth 8-6157] synthesizing module 'ila_0' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/synth/ila_0.v:48]
+INFO: [Synth 8-6157] synthesizing module 'CFGLUT5' [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:3131]
+INFO: [Synth 8-6155] done synthesizing module 'CFGLUT5' (0#1) [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:3131]
+INFO: [Synth 8-6157] synthesizing module 'CARRY4' [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:3094]
+INFO: [Synth 8-6155] done synthesizing module 'CARRY4' (0#1) [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:3094]
+INFO: [Synth 8-6157] synthesizing module 'SRLC32E' [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:170899]
+INFO: [Synth 8-6155] done synthesizing module 'SRLC32E' (0#1) [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:170899]
+INFO: [Synth 8-6157] synthesizing module 'SRL16E' [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:170749]
+INFO: [Synth 8-6155] done synthesizing module 'SRL16E' (0#1) [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:170749]
+INFO: [Synth 8-6157] synthesizing module 'SRLC16E' [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:170838]
+INFO: [Synth 8-6155] done synthesizing module 'SRLC16E' (0#1) [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:170838]
+INFO: [Synth 8-6157] synthesizing module 'FDRE' [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:49396]
+INFO: [Synth 8-6155] done synthesizing module 'FDRE' (0#1) [/tools/Xilinx/2026.1/Vivado/scripts/rt/data/unisim_comp.v:49396]
+INFO: [Synth 8-7071] port 'clk_nobuf' of module 'ila_v6_2_20_ila' is unconnected for instance 'inst' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/synth/ila_0.v:3211]
+INFO: [Synth 8-7071] port 'clkdiv_out' of module 'ila_v6_2_20_ila' is unconnected for instance 'inst' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/synth/ila_0.v:3211]
+INFO: [Synth 8-7071] port 'trig_in' of module 'ila_v6_2_20_ila' is unconnected for instance 'inst' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/synth/ila_0.v:3211]
+INFO: [Synth 8-7071] port 'trig_in_ack' of module 'ila_v6_2_20_ila' is unconnected for instance 'inst' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/synth/ila_0.v:3211]
+INFO: [Synth 8-7071] port 'trig_out' of module 'ila_v6_2_20_ila' is unconnected for instance 'inst' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/synth/ila_0.v:3211]
+INFO: [Synth 8-7071] port 'trig_out_ack' of module 'ila_v6_2_20_ila' is unconnected for instance 'inst' [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/synth/ila_0.v:3211]
+INFO: [Synth 8-7023] instance 'inst' of module 'ila_v6_2_20_ila' has 1033 connections declared, but only 1027 given [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/synth/ila_0.v:3211]
+INFO: [Synth 8-6155] done synthesizing module 'ila_0' (0#1) [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/synth/ila_0.v:48]
+INFO: [Synth 8-6155] done synthesizing module 'scan15_top' (0#1) [/tmp/scan15_top.sv:6]
+WARNING: [Synth 8-3848] Net dp_audio_ref_clk in module/entity zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e does not have driver. [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:291]
+WARNING: [Synth 8-3848] Net irq_ipi_pl_0 in module/entity zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e does not have driver. [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:1311]
+WARNING: [Synth 8-3848] Net irq_ipi_pl_1 in module/entity zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e does not have driver. [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:1312]
+WARNING: [Synth 8-3848] Net irq_ipi_pl_2 in module/entity zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e does not have driver. [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:1313]
+WARNING: [Synth 8-3848] Net irq_ipi_pl_3 in module/entity zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e does not have driver. [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:1314]
+WARNING: [Synth 8-3848] Net ps_pl_irq_usb3_0_otg in module/entity zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e does not have driver. [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:1386]
+WARNING: [Synth 8-3848] Net ps_pl_irq_usb3_1_otg in module/entity zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e does not have driver. [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/hdl/zynq_ultra_ps_e_v3_5_9.v:1388]
+INFO: [Synth 8-3848] Net sl_iport0 in module/entity ila_0 does not have driver. [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/synth/ila_0.v:100]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'u_m'. This will prevent further optimization [/tmp/scan15_top.sv:21]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'u_ila'. This will prevent further optimization [/tmp/scan15_top.sv:46]
+WARNING: [Synth 8-7129] Port CLKB in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[144] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[143] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[142] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[141] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[140] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[139] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[138] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[137] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[136] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[135] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[134] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[133] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[132] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[131] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[130] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[129] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[128] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[127] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[126] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[125] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[124] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[123] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[122] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[121] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[120] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[119] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[118] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[117] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[116] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[115] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[114] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[113] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[112] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[111] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[110] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[109] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[108] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[107] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[106] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[105] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[104] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[103] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[102] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[101] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[100] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[99] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[98] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[97] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[96] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[95] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[94] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[93] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[92] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[91] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[90] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[89] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[88] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[87] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[86] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[85] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[84] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[83] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[82] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[81] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[80] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[79] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[78] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[77] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[76] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[75] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[74] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[73] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[72] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[71] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[70] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[69] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[68] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[67] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[66] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[65] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[64] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[63] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[62] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[61] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[60] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[59] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[58] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[57] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[56] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[55] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[54] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[53] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[52] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[51] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[50] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[49] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[48] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[47] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+WARNING: [Synth 8-7129] Port DOUTA_I[46] in module blk_mem_gen_v8_4_13_blk_mem_output_block is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:20 ; elapsed = 00:00:23 . Memory (MB): peak = 3601.680 ; gain = 661.867 ; free physical = 3499 ; free virtual = 18376
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 3601.680 ; gain = 661.867 ; free physical = 3499 ; free virtual = 18376
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 3601.680 ; gain = 661.867 ; free physical = 3499 ; free virtual = 18376
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.2 ; elapsed = 00:00:00.2 . Memory (MB): peak = 3601.680 ; gain = 0.000 ; free physical = 3499 ; free virtual = 18375
+INFO: [Netlist 29-17] Analyzing 137 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/ila_v6_2/constraints/ila.xdc] for cell 'u_ila/inst'
+Finished Parsing XDC File [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/ila_v6_2/constraints/ila.xdc] for cell 'u_ila/inst'
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/ila_v6_2/constraints/ila.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/scan15_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/scan15_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Parsing XDC File [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/bd_ps_0.xdc] for cell 'u_ps/bd_i/ps/inst'
+Finished Parsing XDC File [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/bd_ps_0.xdc] for cell 'u_ps/bd_i/ps/inst'
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3641.699 ; gain = 0.000 ; free physical = 3505 ; free virtual = 18382
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 106 instances were transformed.
+  CFGLUT5 => CFGLUT5 (SRL16E, SRLC32E): 100 instances
+  CFGLUT5 => SRLC32E: 6 instances
+
+lscpu: bad usage
+Try 'lscpu --help' for more information.
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.11 . Memory (MB): peak = 3641.734 ; gain = 0.000 ; free physical = 3505 ; free virtual = 18382
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:33 ; elapsed = 00:00:36 . Memory (MB): peak = 3641.734 ; gain = 701.922 ; free physical = 3494 ; free virtual = 18371
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:33 ; elapsed = 00:00:36 . Memory (MB): peak = 3649.703 ; gain = 709.891 ; free physical = 3494 ; free virtual = 18371
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:34 ; elapsed = 00:00:36 . Memory (MB): peak = 3649.703 ; gain = 709.891 ; free physical = 3501 ; free virtual = 18378
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'xsdbs_v1_0_6_reg_p2s'
+INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'xsdbs_v1_0_6_reg_p2s__parameterized0'
+INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'xsdbs_v1_0_6_reg_p2s__parameterized1'
+INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'xsdbs_v1_0_6_reg_p2s__parameterized2'
+INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'ltlib_v1_0_4_generic_memrd'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                             0001 |                             0001
+                     REG |                             0010 |                             0010
+                     P2S |                             0100 |                             0100
+                     S2P |                             1000 |                             1000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using encoding 'one-hot' in module 'xsdbs_v1_0_6_reg_p2s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                             0001 |                             0001
+                     REG |                             0010 |                             0010
+                     P2S |                             0100 |                             0100
+                     S2P |                             1000 |                             1000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using encoding 'one-hot' in module 'xsdbs_v1_0_6_reg_p2s__parameterized0'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                             0001 |                             0001
+                     REG |                             0010 |                             0010
+                     P2S |                             0100 |                             0100
+                     S2P |                             1000 |                             1000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using encoding 'one-hot' in module 'xsdbs_v1_0_6_reg_p2s__parameterized1'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                             0001 |                             0001
+                     REG |                             0010 |                             0010
+                     P2S |                             0100 |                             0100
+                     S2P |                             1000 |                             1000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using encoding 'one-hot' in module 'xsdbs_v1_0_6_reg_p2s__parameterized2'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+              RESET_ADDR |                          0000001 |                          0000001
+            REQUEST_READ |                          0000010 |                          0000010
+           WAIT_READ_ACK |                          0000100 |                          0000100
+             OUTPUT_DATA |                          0001000 |                          0001000
+                    IDLE |                          0010000 |                          0010000
+         INCREMENT_BLOCK |                          0100000 |                          0100000
+       INCREMENT_ADDRESS |                          1000000 |                          1000000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using encoding 'one-hot' in module 'ltlib_v1_0_4_generic_memrd'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:37 ; elapsed = 00:00:39 . Memory (MB): peak = 3649.703 ; gain = 709.891 ; free physical = 3495 ; free virtual = 18376
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Debug: swapped A/B pins for adder 0xb8b4eea0
+DSP Debug: swapped A/B pins for adder 0x727d1980
+DSP Debug: swapped A/B pins for adder 0xa69734a0
+DSP Debug: swapped A/B pins for adder 0xa2510540
+DSP Debug: swapped A/B pins for adder 0xa34d1860
+DSP Debug: swapped A/B pins for adder 0xa3fe8ba0
+DSP Debug: swapped A/B pins for adder 0xa3729ec0
+DSP Debug: swapped A/B pins for adder 0xbffa3260
+DSP Debug: swapped A/B pins for adder 0xa34d7560
+DSP Debug: swapped A/B pins for adder 0x84d8e300
+DSP Debug: swapped A/B pins for adder 0xa3fedd40
+DSP Debug: swapped A/B pins for adder 0x73aab800
+DSP Debug: swapped A/B pins for adder 0xa6970540
+DSP Debug: swapped A/B pins for adder 0xbff9dc80
+DSP Debug: swapped A/B pins for adder 0x84d90900
+DSP Debug: swapped A/B pins for adder 0xc01102a0
+DSP Debug: swapped A/B pins for adder 0x840dcfc0
+DSP Debug: swapped A/B pins for adder 0xb8192a20
+DSP Debug: swapped A/B pins for adder 0x83fbbce0
+DSP Debug: swapped A/B pins for adder 0x4cd33800
+DSP Debug: swapped A/B pins for adder 0xb5dc1c80
+DSP Debug: swapped A/B pins for adder 0xb8192f60
+DSP Debug: swapped A/B pins for adder 0xb5dc1260
+DSP Debug: swapped A/B pins for adder 0x75214d20
+DSP Debug: swapped A/B pins for adder 0x9a666780
+DSP Debug: swapped A/B pins for adder 0x697dc720
+DSP Debug: swapped A/B pins for adder 0xb8d88360
+DSP Debug: swapped A/B pins for adder 0x9a667920
+DSP Debug: swapped A/B pins for adder 0x84879800
+DSP Debug: swapped A/B pins for adder 0x69961320
+DSP Debug: swapped A/B pins for adder 0x84bc6b40
+DSP Debug: swapped A/B pins for adder 0xbfc1b6e0
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:04:09 ; elapsed = 00:04:13 . Memory (MB): peak = 3837.641 ; gain = 897.828 ; free physical = 3295 ; free virtual = 18214
+---------------------------------------------------------------------------------
+ Sort Area is golden_machine__GB0 t2_10 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_10 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_12 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_12 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_14 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_14 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_16 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_16 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_18 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_18 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_1a : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_1a : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_1c : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_1c : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_1e : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_1e : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_20 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_20 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_22 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_22 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_24 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_24 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_26 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_26 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_28 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_28 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_2a : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_2a : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_2c : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_2c : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_2e : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_2e : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_3 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_3 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_30 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_30 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_32 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_32 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_34 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_34 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_36 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_36 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_38 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_38 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_3a : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_3a : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_3c : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_3c : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_3e : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_3e : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_40 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_40 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_42 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_42 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_6 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_6 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_8 : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_8 : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_a : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_a : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_c : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_c : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_e : 0 0 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 t2_e : 0 1 : 2032 4064 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_0 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_0 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_11 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_11 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_13 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_13 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_15 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_15 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_17 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_17 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_19 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_19 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_1b : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_1b : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_1d : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_1d : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_1f : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_1f : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_21 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_21 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_23 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_23 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_25 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_25 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_27 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_27 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_29 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_29 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_2b : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_2b : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_2d : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_2d : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_2f : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_2f : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_31 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_31 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_33 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_33 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_35 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_35 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_37 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_37 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_39 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_39 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_3b : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_3b : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_3d : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_3d : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_3f : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_3f : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_41 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_41 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_5 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_5 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_7 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_7 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_9 : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_9 : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_b : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_b : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_d : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_d : 0 1 : 2032 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_f : 0 0 : 1937 3969 : Used 1 time 0
+ Sort Area is golden_machine__GB0 bd_f : 0 1 : 2032 3969 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:04:18 ; elapsed = 00:04:23 . Memory (MB): peak = 5296.574 ; gain = 2356.762 ; free physical = 1957 ; free virtual = 16877
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:06:00 ; elapsed = 00:06:07 . Memory (MB): peak = 6364.059 ; gain = 3424.246 ; free physical = 1028 ; free virtual = 15950
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:06:18 ; elapsed = 00:06:25 . Memory (MB): peak = 6372.066 ; gain = 3432.254 ; free physical = 1015 ; free virtual = 15937
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:06:22 ; elapsed = 00:06:30 . Memory (MB): peak = 6372.066 ; gain = 3432.254 ; free physical = 1010 ; free virtual = 15931
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:06:22 ; elapsed = 00:06:30 . Memory (MB): peak = 6372.066 ; gain = 3432.254 ; free physical = 1010 ; free virtual = 15931
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:06:25 ; elapsed = 00:06:33 . Memory (MB): peak = 6372.066 ; gain = 3432.254 ; free physical = 1009 ; free virtual = 15930
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:06:26 ; elapsed = 00:06:33 . Memory (MB): peak = 6372.066 ; gain = 3432.254 ; free physical = 1009 ; free virtual = 15930
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:06:26 ; elapsed = 00:06:34 . Memory (MB): peak = 6372.066 ; gain = 3432.254 ; free physical = 1009 ; free virtual = 15930
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:06:26 ; elapsed = 00:06:34 . Memory (MB): peak = 6372.066 ; gain = 3432.254 ; free physical = 1008 ; free virtual = 15930
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 0      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 1      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 1      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 0      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 0      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 1      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 1      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 0      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 0      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 1      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 1      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 0      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 0      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 1      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 1      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 0      | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 0      | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 0      | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 0      | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 0      | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 0      | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 0      | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 0      | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 0      | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | A*B         | 30     | 0      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul  | C+A*B       | 30     | 0      | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul  | PCIN+A*B    | 30     | 1      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |BUFG_PS         |     1|
+|2     |CARRY4          |    31|
+|3     |CARRY8          |   164|
+|4     |CFGLUT5         |   106|
+|5     |DSP_ALU         |   128|
+|6     |DSP_A_B_DATA    |   128|
+|7     |DSP_C_DATA      |   128|
+|9     |DSP_MULTIPLIER  |   128|
+|10    |DSP_M_DATA      |   128|
+|11    |DSP_OUTPUT      |   128|
+|12    |DSP_PREADD      |   128|
+|13    |DSP_PREADD_DATA |   128|
+|14    |LUT1            |   418|
+|15    |LUT2            |   692|
+|16    |LUT3            |   494|
+|17    |LUT4            |   380|
+|18    |LUT5            |   856|
+|19    |LUT6            |  9927|
+|20    |MUXF7           |  4612|
+|21    |MUXF8           |  2016|
+|22    |PS8             |     1|
+|23    |RAMB18E2        |     1|
+|24    |RAMB36E2        |     4|
+|25    |SRL16E          |   148|
+|26    |SRLC16E         |     2|
+|27    |SRLC32E         |    17|
+|28    |FDRE            | 19099|
+|29    |FDSE            |    10|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:06:26 ; elapsed = 00:06:34 . Memory (MB): peak = 6372.066 ; gain = 3432.254 ; free physical = 1008 ; free virtual = 15930
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:06:18 ; elapsed = 00:06:27 . Memory (MB): peak = 6372.066 ; gain = 3392.199 ; free physical = 1008 ; free virtual = 15930
+Synthesis Optimization Complete : Time (s): cpu = 00:06:27 ; elapsed = 00:06:34 . Memory (MB): peak = 6372.066 ; gain = 3432.254 ; free physical = 1008 ; free virtual = 15930
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.27 . Memory (MB): peak = 6372.066 ; gain = 0.000 ; free physical = 1082 ; free virtual = 16003
+INFO: [Netlist 29-17] Analyzing 7057 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Chipscope 16-324] Core: u_ila UUID: c30a8330-47ba-5203-8dbc-7e3e3214d902 
+Parsing XDC File [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/ila_v6_2/constraints/ila_impl.xdc] for cell 'u_ila/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/ila_v6_2/constraints/ila_impl.xdc:31]
+Finished Parsing XDC File [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/ila_v6_2/constraints/ila_impl.xdc] for cell 'u_ila/inst'
+Parsing XDC File [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/ila_v6_2/constraints/ila.xdc] for cell 'u_ila/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/ila_v6_2/constraints/ila.xdc:108]
+Finished Parsing XDC File [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/ip/ila_0/ila_v6_2/constraints/ila.xdc] for cell 'u_ila/inst'
+Parsing XDC File [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/bd_ps_0.xdc] for cell 'u_ps/bd_i/ps/inst'
+Finished Parsing XDC File [/home/huckleberry/.cache/scan15_proj/scan15.gen/sources_1/bd/bd/ip/bd_ps_0/bd_ps_0.xdc] for cell 'u_ps/bd_i/ps/inst'
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-1687] 2 scoped IP constraints or related sub-commands were skipped due to synthesis logic optimizations usually triggered by constant connectivity or unconnected output pins. To review the skipped constraints and messages, run the command 'set_param netlist.IPMsgFiltering false' before opening the design.
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6372.066 ; gain = 0.000 ; free physical = 1146 ; free virtual = 16070
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 252 instances were transformed.
+  (CARRY4) => CARRY8: 18 instances
+  CFGLUT5 => CFGLUT5 (SRL16E, SRLC32E): 100 instances
+  CFGLUT5 => SRLC32E: 6 instances
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 128 instances
+
+lscpu: bad usage
+Try 'lscpu --help' for more information.
+Synth Design complete | Checksum: 823b7a16
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+192 Infos, 175 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:06:49 ; elapsed = 00:06:55 . Memory (MB): peak = 6372.066 ; gain = 4289.523 ; free physical = 1147 ; free virtual = 16072
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 5760.316; main = 5590.695; forked = 339.561
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 7410.383; main = 6372.070; forked = 1038.312
+# puts "PROG: utilization"
+PROG: utilization
+# report_utilization
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Wed Sep  9 18:30:16 2026
+| Host         : huckleberry-OMEN-30L-Desktop-GT13-1xxx running 64-bit Linux Mint 22.3
+| Command      : report_utilization
+| Design       : scan15_top
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. CLB Logic
+1.1 Summary of Registers by Type
+2. BLOCKRAM
+3. ARITHMETIC
+4. I/O
+5. CLOCK
+6. ADVANCED
+7. CONFIGURATION
+8. Primitives
+9. Black Boxes
+10. Instantiated Netlists
+
+1. CLB Logic
+------------
+
++----------------------------+-------+-------+------------+-----------+-------+
+|          Site Type         |  Used | Fixed | Prohibited | Available | Util% |
++----------------------------+-------+-------+------------+-----------+-------+
+| CLB LUTs*                  | 12760 |     0 |          0 |    117120 | 10.89 |
+|   LUT as Logic             | 12487 |     0 |          0 |    117120 | 10.66 |
+|   LUT as Memory            |   273 |     0 |          0 |     57600 |  0.47 |
+|     LUT as Distributed RAM |     0 |     0 |            |           |       |
+|     LUT as Shift Register  |   273 |     0 |            |           |       |
+| CLB Registers              | 19109 |     0 |          0 |    234240 |  8.16 |
+|   Register as Flip Flop    | 19109 |     0 |          0 |    234240 |  8.16 |
+|   Register as Latch        |     0 |     0 |          0 |    234240 |  0.00 |
+| CARRY8                     |   182 |     0 |          0 |     14640 |  1.24 |
+| F7 Muxes                   |  4612 |     0 |          0 |     58560 |  7.88 |
+| F8 Muxes                   |  2016 |     0 |          0 |     29280 |  6.89 |
+| F9 Muxes                   |     0 |     0 |          0 |     14640 |  0.00 |
+| Unique Control Sets        |   175 |       |          0 |     29280 |  0.60 |
++----------------------------+-------+-------+------------+-----------+-------+
+* Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
+Warning! LUT value is adjusted to account for LUT combining.
+Warning! For any ECO changes, please run place_design if there are unplaced instances
+** Note: Available Control Sets calculated as Slices * 2, Review the Control Sets Report for more information regarding control sets.
+
+
+1.1 Summary of Registers by Type
+--------------------------------
+
++-------+--------------+-------------+--------------+
+| Total | Clock Enable | Synchronous | Asynchronous |
++-------+--------------+-------------+--------------+
+| 0     |            _ |           - |            - |
+| 0     |            _ |           - |          Set |
+| 0     |            _ |           - |        Reset |
+| 0     |            _ |         Set |            - |
+| 0     |            _ |       Reset |            - |
+| 0     |          Yes |           - |            - |
+| 0     |          Yes |           - |          Set |
+| 0     |          Yes |           - |        Reset |
+| 10    |          Yes |         Set |            - |
+| 19099 |          Yes |       Reset |            - |
++-------+--------------+-------------+--------------+
+
+
+2. BLOCKRAM
+-----------
+
++-------------------+------+-------+------------+-----------+-------+
+|     Site Type     | Used | Fixed | Prohibited | Available | Util% |
++-------------------+------+-------+------------+-----------+-------+
+| Block RAM Tile    |  4.5 |     0 |          0 |       144 |  3.13 |
+|   RAMB36/FIFO*    |    4 |     0 |          0 |       144 |  2.78 |
+|     RAMB36E2 only |    4 |       |            |           |       |
+|   RAMB18          |    1 |     0 |          0 |       288 |  0.35 |
+|     RAMB18E2 only |    1 |       |            |           |       |
+| URAM              |    0 |     0 |          0 |        64 |  0.00 |
++-------------------+------+-------+------------+-----------+-------+
+* Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E2 or one FIFO18E2. However, if a FIFO18E2 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E2
+
+
+3. ARITHMETIC
+-------------
+
++----------------+------+-------+------------+-----------+-------+
+|    Site Type   | Used | Fixed | Prohibited | Available | Util% |
++----------------+------+-------+------------+-----------+-------+
+| DSPs           |  128 |     0 |          0 |      1248 | 10.26 |
+|   DSP48E2 only |  128 |       |            |           |       |
++----------------+------+-------+------------+-----------+-------+
+
+
+4. I/O
+------
+
++------------------+------+-------+------------+-----------+-------+
+|     Site Type    | Used | Fixed | Prohibited | Available | Util% |
++------------------+------+-------+------------+-----------+-------+
+| Bonded IOB       |    0 |     0 |          0 |       189 |  0.00 |
+|   HPIOB_M        |    0 |     0 |          0 |        58 |  0.00 |
+|   HPIOB_S        |    0 |     0 |          0 |        58 |  0.00 |
+|   HDIOB_M        |    0 |     0 |          0 |        35 |  0.00 |
+|   HDIOB_S        |    0 |     0 |          0 |        35 |  0.00 |
+|   HPIOB_SNGL     |    0 |     0 |          0 |         3 |  0.00 |
+| HPIOBDIFFINBUF   |    0 |     0 |          0 |        82 |  0.00 |
+| HPIOBDIFFOUTBUF  |    0 |     0 |          0 |        82 |  0.00 |
+| HDIOBDIFFINBUF   |    0 |     0 |          0 |        35 |  0.00 |
+| BITSLICE_CONTROL |    0 |     0 |          0 |        32 |  0.00 |
+| BITSLICE_RX_TX   |    0 |     0 |          0 |      1248 |  0.00 |
+| BITSLICE_TX      |    0 |     0 |          0 |        32 |  0.00 |
+| RIU_OR           |    0 |     0 |          0 |        16 |  0.00 |
++------------------+------+-------+------------+-----------+-------+
+
+
+5. CLOCK
+--------
+
++------------+------+-------+------------+-----------+-------+
+|  Site Type | Used | Fixed | Prohibited | Available | Util% |
++------------+------+-------+------------+-----------+-------+
+| BUFGCE     |    0 |     0 |          0 |       112 |  0.00 |
+| BUFGCE_DIV |    0 |     0 |          0 |        16 |  0.00 |
+| BUFG_GT    |    0 |     0 |          0 |        96 |  0.00 |
+| BUFG_PS    |    1 |     0 |          0 |        96 |  1.04 |
+| BUFGCTRL*  |    0 |     0 |          0 |        32 |  0.00 |
+| PLL        |    0 |     0 |          0 |         8 |  0.00 |
+| MMCM       |    0 |     0 |          0 |         4 |  0.00 |
++------------+------+-------+------------+-----------+-------+
+* Note: Each used BUFGCTRL counts as two GLOBAL CLOCK BUFFERs. This table does not include global clocking resources, only buffer cell usage. See the Clock Utilization Report (report_clock_utilization) for detailed accounting of global clocking resource availability.
+
+
+6. ADVANCED
+-----------
+
++-----------------+------+-------+------------+-----------+--------+
+|    Site Type    | Used | Fixed | Prohibited | Available |  Util% |
++-----------------+------+-------+------------+-----------+--------+
+| GTHE4_CHANNEL   |    0 |     0 |          0 |         4 |   0.00 |
+| GTHE4_COMMON    |    0 |     0 |          0 |         1 |   0.00 |
+| OBUFDS_GTE4     |    0 |     0 |          0 |         2 |   0.00 |
+| OBUFDS_GTE4_ADV |    0 |     0 |          0 |         2 |   0.00 |
+| PCIE40E4        |    0 |     0 |          0 |         2 |   0.00 |
+| PS8             |    1 |     0 |          0 |         1 | 100.00 |
+| SYSMONE4        |    0 |     0 |          0 |         1 |   0.00 |
+| VCU             |    0 |     0 |          0 |         1 |   0.00 |
++-----------------+------+-------+------------+-----------+--------+
+
+
+7. CONFIGURATION
+----------------
+
++-------------+------+-------+------------+-----------+-------+
+|  Site Type  | Used | Fixed | Prohibited | Available | Util% |
++-------------+------+-------+------------+-----------+-------+
+| BSCANE2     |    0 |     0 |          0 |         4 |  0.00 |
+| DNA_PORTE2  |    0 |     0 |          0 |         1 |  0.00 |
+| EFUSE_USR   |    0 |     0 |          0 |         1 |  0.00 |
+| FRAME_ECCE4 |    0 |     0 |          0 |         1 |  0.00 |
+| ICAPE3      |    0 |     0 |          0 |         2 |  0.00 |
+| MASTER_JTAG |    0 |     0 |          0 |         1 |  0.00 |
+| STARTUPE3   |    0 |     0 |          0 |         1 |  0.00 |
++-------------+------+-------+------------+-----------+-------+
+
+
+8. Primitives
+-------------
+
++----------+-------+---------------------+
+| Ref Name |  Used | Functional Category |
++----------+-------+---------------------+
+| FDRE     | 19099 |            Register |
+| LUT6     |  9927 |                 CLB |
+| MUXF7    |  4612 |                 CLB |
+| MUXF8    |  2016 |                 CLB |
+| LUT5     |   856 |                 CLB |
+| LUT2     |   692 |                 CLB |
+| LUT3     |   494 |                 CLB |
+| LUT1     |   418 |                 CLB |
+| LUT4     |   380 |                 CLB |
+| SRL16E   |   248 |                 CLB |
+| CARRY8   |   182 |                 CLB |
+| DSP48E2  |   128 |          Arithmetic |
+| SRLC32E  |   123 |                 CLB |
+| FDSE     |    10 |            Register |
+| RAMB36E2 |     4 |            BLOCKRAM |
+| SRLC16E  |     2 |                 CLB |
+| RAMB18E2 |     1 |            BLOCKRAM |
+| PS8      |     1 |            Advanced |
+| BUFG_PS  |     1 |               Clock |
++----------+-------+---------------------+
+
+
+9. Black Boxes
+--------------
+
++------------+------+
+|  Ref Name  | Used |
++------------+------+
+| dbg_hub_CV |    1 |
++------------+------+
+
+
+10. Instantiated Netlists
+-------------------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+
+# puts "PROG: DONE-SYNTH-OK"
+PROG: DONE-SYNTH-OK
+# puts "PROG: opt/place/route"
+PROG: opt/place/route
+# opt_design
+Command: opt_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xck26'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.45 . Memory (MB): peak = 6372.066 ; gain = 0.000 ; free physical = 1152 ; free virtual = 16077
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 2083d8b35
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:05 . Memory (MB): peak = 6430.094 ; gain = 58.027 ; free physical = 1147 ; free virtual = 16073
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+
+Phase 1.1.1 Generate And Synthesize Debug Cores
+INFO: [Chipscope 16-329] Generating Script for core instance : dbg_hub 
+INFO: [IP_Flow 19-3806] Processing IP xilinx.com:ip:xsdbm:3.0 for cell dbg_hub_CV.
+Done building netlist checker database: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3928 ; free virtual = 15782
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3742 ; free virtual = 15758
+Phase 1.1.1 Generate And Synthesize Debug Cores | Checksum: 21ef5b5ff
+
+Time (s): cpu = 00:01:20 ; elapsed = 00:00:58 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3742 ; free virtual = 15758
+Phase 1.1 Core Generation And Design Setup | Checksum: 21ef5b5ff
+
+Time (s): cpu = 00:01:20 ; elapsed = 00:00:58 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3742 ; free virtual = 15758
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 21ef5b5ff
+
+Time (s): cpu = 00:01:20 ; elapsed = 00:00:58 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3741 ; free virtual = 15758
+Phase 1 Initialization | Checksum: 21ef5b5ff
+
+Time (s): cpu = 00:01:20 ; elapsed = 00:00:58 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3741 ; free virtual = 15758
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 21ef5b5ff
+
+Time (s): cpu = 00:01:20 ; elapsed = 00:00:58 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3737 ; free virtual = 15759
+
+Phase 2.2 Timer Update
+Phase 2.2 Timer Update | Checksum: 21ef5b5ff
+
+Time (s): cpu = 00:01:23 ; elapsed = 00:00:59 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3737 ; free virtual = 15761
+
+Phase 2.3 Timing Data Collection
+Phase 2.3 Timing Data Collection | Checksum: 21ef5b5ff
+
+Time (s): cpu = 00:01:23 ; elapsed = 00:00:59 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3737 ; free virtual = 15761
+Phase 2 Timer Update And Timing Data Collection | Checksum: 21ef5b5ff
+
+Time (s): cpu = 00:01:23 ; elapsed = 00:00:59 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3737 ; free virtual = 15761
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-138] Pushed 5 inverter(s) to 171 load pin(s).
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell u_ila/inst/ila_core_inst/ila_trace_memory_inst/SUBCORE_RAM_BLK_MEM_1.trace_block_memory/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM18.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell u_ila/inst/ila_core_inst/ila_trace_memory_inst/SUBCORE_RAM_BLK_MEM_1.trace_block_memory/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_8SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell u_ila/inst/ila_core_inst/ila_trace_memory_inst/SUBCORE_RAM_BLK_MEM_1.trace_block_memory/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_noinit.ram/DEVICE_8SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell u_ila/inst/ila_core_inst/ila_trace_memory_inst/SUBCORE_RAM_BLK_MEM_1.trace_block_memory/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[3].ram.r/prim_noinit.ram/DEVICE_8SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell u_ila/inst/ila_core_inst/ila_trace_memory_inst/SUBCORE_RAM_BLK_MEM_1.trace_block_memory/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[4].ram.r/prim_noinit.ram/DEVICE_8SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 193bea4e0
+
+Time (s): cpu = 00:01:24 ; elapsed = 00:00:59 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3733 ; free virtual = 15761
+Retarget | Checksum: 193bea4e0
+INFO: [Opt 31-389] Phase Retarget created 60 cells and removed 335 cells
+INFO: [Opt 31-1021] In phase Retarget, 65 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 25c035b17
+
+Time (s): cpu = 00:01:24 ; elapsed = 00:01:00 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3731 ; free virtual = 15760
+Constant propagation | Checksum: 25c035b17
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 16 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 47 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3731 ; free virtual = 15760
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3726 ; free virtual = 15760
+Phase 5 Sweep | Checksum: 253a3589a
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:01:01 . Memory (MB): peak = 6430.094 ; gain = 0.000 ; free physical = 3726 ; free virtual = 15761
+Sweep | Checksum: 253a3589a
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 46 cells
+INFO: [Opt 31-1021] In phase Sweep, 1002 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+INFO: [Opt 31-1077] Phase BUFG optimization inserted 0 global clock buffer(s) for CLOCK_LOW_FANOUT.
+Phase 6 BUFG optimization | Checksum: 253a3589a
+
+Time (s): cpu = 00:01:26 ; elapsed = 00:01:01 . Memory (MB): peak = 6460.109 ; gain = 30.016 ; free physical = 3725 ; free virtual = 15764
+BUFG optimization | Checksum: 253a3589a
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 253a3589a
+
+Time (s): cpu = 00:01:26 ; elapsed = 00:01:01 . Memory (MB): peak = 6460.109 ; gain = 30.016 ; free physical = 3725 ; free virtual = 15764
+Shift Register Optimization | Checksum: 253a3589a
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 253a3589a
+
+Time (s): cpu = 00:01:26 ; elapsed = 00:01:01 . Memory (MB): peak = 6460.109 ; gain = 30.016 ; free physical = 3725 ; free virtual = 15764
+Post Processing Netlist | Checksum: 253a3589a
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 57 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 142811eb6
+
+Time (s): cpu = 00:01:27 ; elapsed = 00:01:02 . Memory (MB): peak = 6460.109 ; gain = 30.016 ; free physical = 3725 ; free virtual = 15764
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 6460.109 ; gain = 0.000 ; free physical = 3725 ; free virtual = 15764
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 142811eb6
+
+Time (s): cpu = 00:01:27 ; elapsed = 00:01:02 . Memory (MB): peak = 6460.109 ; gain = 30.016 ; free physical = 3725 ; free virtual = 15764
+Phase 9 Finalization | Checksum: 142811eb6
+
+Time (s): cpu = 00:01:27 ; elapsed = 00:01:02 . Memory (MB): peak = 6460.109 ; gain = 30.016 ; free physical = 3725 ; free virtual = 15764
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              60  |             335  |                                             65  |
+|  Constant propagation         |               0  |              16  |                                             47  |
+|  Sweep                        |               0  |              46  |                                           1002  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                             57  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 142811eb6
+
+Time (s): cpu = 00:01:27 ; elapsed = 00:01:02 . Memory (MB): peak = 6460.109 ; gain = 30.016 ; free physical = 3725 ; free virtual = 15764
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 5 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 5 newly gated: 0 Total Ports: 10
+Ending PowerOpt Patch Enables Task | Checksum: 20407e60f
+
+Time (s): cpu = 00:00:00.33 ; elapsed = 00:00:00.32 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3512 ; free virtual = 15793
+Ending Power Optimization Task | Checksum: 20407e60f
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:06 . Memory (MB): peak = 6564.160 ; gain = 104.051 ; free physical = 3511 ; free virtual = 15794
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 20407e60f
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3511 ; free virtual = 15794
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3511 ; free virtual = 15794
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+42 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:02:09 ; elapsed = 00:01:16 . Memory (MB): peak = 6564.160 ; gain = 192.094 ; free physical = 3511 ; free virtual = 15794
+# place_design
+Command: place_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xck26'
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3485 ; free virtual = 15809
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 11ef57e09
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3485 ; free virtual = 15809
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3485 ; free virtual = 15809
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 26a83e5ee
+
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3188 ; free virtual = 15777
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 29a3583c9
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:17 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3174 ; free virtual = 15781
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 29a3583c9
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:17 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3174 ; free virtual = 15781
+Phase 1 Placer Initialization | Checksum: 29a3583c9
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:17 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3174 ; free virtual = 15781
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+
+Phase 2.1.1 Partition Driven Placement
+
+Phase 2.1.1.1 PBP: Partition Driven Placement
+Phase 2.1.1.1 PBP: Partition Driven Placement | Checksum: 3096d8f11
+
+Time (s): cpu = 00:00:38 ; elapsed = 00:00:22 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3099 ; free virtual = 15739
+
+Phase 2.1.1.2 PBP: Clock Region Placement
+INFO: [Place 30-3162] Check ILP status : ILP-based clock placer completed successfully.
+Phase 2.1.1.2 PBP: Clock Region Placement | Checksum: 3096d8f11
+
+Time (s): cpu = 00:00:39 ; elapsed = 00:00:22 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3099 ; free virtual = 15738
+
+Phase 2.1.1.3 PBP: Compute Congestion
+Phase 2.1.1.3 PBP: Compute Congestion | Checksum: 3096d8f11
+
+Time (s): cpu = 00:00:48 ; elapsed = 00:00:25 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3033 ; free virtual = 15737
+
+Phase 2.1.1.4 PBP: UpdateTiming
+Phase 2.1.1.4 PBP: UpdateTiming | Checksum: 322ff2a0c
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3027 ; free virtual = 15737
+
+Phase 2.1.1.5 PBP: Add part constraints
+Phase 2.1.1.5 PBP: Add part constraints | Checksum: 322ff2a0c
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3027 ; free virtual = 15737
+Phase 2.1.1 Partition Driven Placement | Checksum: 322ff2a0c
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3027 ; free virtual = 15737
+Phase 2.1 Floorplanning | Checksum: 2e2b7e297
+
+Time (s): cpu = 00:00:50 ; elapsed = 00:00:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3027 ; free virtual = 15737
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 2e2b7e297
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3027 ; free virtual = 15737
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 2e2b7e297
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 3027 ; free virtual = 15737
+
+Phase 2.4 Global Place Phase1
+Phase 2.4 Global Place Phase1 | Checksum: 29f0a7f86
+
+Time (s): cpu = 00:02:12 ; elapsed = 00:00:56 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2850 ; free virtual = 15683
+
+Phase 2.5 Global Place Phase2
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 20d9a9729
+
+Time (s): cpu = 00:02:16 ; elapsed = 00:00:57 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2852 ; free virtual = 15688
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 52 LUTNM shape to break, 277 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 29, two critical 23, total 52, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 170 nets or LUTs. Breaked 52 LUTs, combined 118 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-1030] Pass 1. Identified 7 candidate driver sets for equivalent driver rewiring.
+INFO: [Physopt 32-661] Optimized 2 nets.  Re-placed 7 instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 2 nets or cells. Created 0 new cell, deleted 0 existing cell and moved 7 existing cells
+Netlist sorting complete. Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.07 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2852 ; free virtual = 15688
+INFO: [Physopt 32-1408] Pass 1. Identified 1 candidate net for high-fanout optimization.
+INFO: [Physopt 32-81] Processed net u_m/idx[3]. Replicated 7 times.
+INFO: [Physopt 32-232] Optimized 1 net. Created 7 new instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 1 net or cell. Created 7 new cells, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.2 ; elapsed = 00:00:00.2 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2852 ; free virtual = 15689
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1401] No candidate cells found for Shift Register optimization.
+INFO: [Physopt 32-677] No candidate cells for Shift Register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-526] No candidate cells for BRAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2852 ; free virtual = 15689
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |           52  |            118  |                   170  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Equivalent Driver Rewiring                       |            0  |              0  |                     2  |           0  |           1  |  00:00:03  |
+|  Very High Fanout                                 |            7  |              0  |                     1  |           0  |           1  |  00:00:01  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |           59  |            118  |                   173  |           0  |          10  |  00:00:04  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: 227f0d7d2
+
+Time (s): cpu = 00:02:23 ; elapsed = 00:01:02 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2851 ; free virtual = 15689
+Phase 2.5 Global Place Phase2 | Checksum: 224ce0929
+
+Time (s): cpu = 00:02:34 ; elapsed = 00:01:06 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2853 ; free virtual = 15690
+Phase 2 Global Placement | Checksum: 224ce0929
+
+Time (s): cpu = 00:02:34 ; elapsed = 00:01:06 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2853 ; free virtual = 15690
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 2087dec7e
+
+Time (s): cpu = 00:02:46 ; elapsed = 00:01:09 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2852 ; free virtual = 15690
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 19484b8c9
+
+Time (s): cpu = 00:02:49 ; elapsed = 00:01:11 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2851 ; free virtual = 15689
+
+Phase 3.3 Small Shape DP
+
+Phase 3.3.1 Small Shape Clustering
+Phase 3.3.1 Small Shape Clustering | Checksum: 191d42d3c
+
+Time (s): cpu = 00:03:00 ; elapsed = 00:01:14 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2833 ; free virtual = 15677
+
+Phase 3.3.2 Slice Area Swap
+
+Phase 3.3.2.1 Slice Area Swap Initial
+Phase 3.3.2.1 Slice Area Swap Initial | Checksum: 185e4a7e5
+
+Time (s): cpu = 00:03:05 ; elapsed = 00:01:18 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2846 ; free virtual = 15690
+Phase 3.3.2 Slice Area Swap | Checksum: 185e4a7e5
+
+Time (s): cpu = 00:03:05 ; elapsed = 00:01:18 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2846 ; free virtual = 15690
+Phase 3.3 Small Shape DP | Checksum: 18f0fb30c
+
+Time (s): cpu = 00:03:10 ; elapsed = 00:01:20 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2845 ; free virtual = 15690
+
+Phase 3.4 Re-assign LUT pins
+Phase 3.4 Re-assign LUT pins | Checksum: 1f4092202
+
+Time (s): cpu = 00:03:12 ; elapsed = 00:01:21 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2845 ; free virtual = 15689
+
+Phase 3.5 Pipeline Register Optimization
+Phase 3.5 Pipeline Register Optimization | Checksum: 256d27f7f
+
+Time (s): cpu = 00:03:12 ; elapsed = 00:01:21 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2845 ; free virtual = 15689
+Phase 3 Detail Placement | Checksum: 256d27f7f
+
+Time (s): cpu = 00:03:12 ; elapsed = 00:01:21 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2845 ; free virtual = 15689
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 294d2f8fa
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=2.706 | TNS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: 17868d51f
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.65 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2830 ; free virtual = 15693
+INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 291393107
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:01 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2830 ; free virtual = 15692
+Phase 4.1.1.1 BUFG Insertion | Checksum: 294d2f8fa
+
+Time (s): cpu = 00:03:53 ; elapsed = 00:01:33 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2830 ; free virtual = 15692
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=2.706. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 28d89fbc0
+
+Time (s): cpu = 00:03:53 ; elapsed = 00:01:33 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2830 ; free virtual = 15692
+
+Time (s): cpu = 00:03:53 ; elapsed = 00:01:33 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2830 ; free virtual = 15692
+Phase 4.1 Post Commit Optimization | Checksum: 25dca380e
+
+Time (s): cpu = 00:03:53 ; elapsed = 00:01:33 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2830 ; free virtual = 15692
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2809 ; free virtual = 15707
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 21d22c7ee
+
+Time (s): cpu = 00:04:05 ; elapsed = 00:01:38 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2809 ; free virtual = 15707
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ________________________________________________________________________
+|           | Global Congestion | Long Congestion   | Short Congestion  |
+| Direction | Region Size       | Region Size       | Region Size       |
+|___________|___________________|___________________|___________________|
+|      North|                1x1|                1x1|                4x4|
+|___________|___________________|___________________|___________________|
+|      South|                1x1|                1x1|                2x2|
+|___________|___________________|___________________|___________________|
+|       East|                1x1|                1x1|                4x4|
+|___________|___________________|___________________|___________________|
+|       West|                1x1|                1x1|                4x4|
+|___________|___________________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 21d22c7ee
+
+Time (s): cpu = 00:04:05 ; elapsed = 00:01:38 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2809 ; free virtual = 15706
+Phase 4.3 Placer Reporting | Checksum: 21d22c7ee
+
+Time (s): cpu = 00:04:05 ; elapsed = 00:01:38 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2809 ; free virtual = 15706
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2809 ; free virtual = 15706
+
+Time (s): cpu = 00:04:05 ; elapsed = 00:01:38 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2809 ; free virtual = 15706
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 2589f232d
+
+Time (s): cpu = 00:04:05 ; elapsed = 00:01:38 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2809 ; free virtual = 15706
+Ending Placer Task | Checksum: 1f7fc4b5f
+
+Time (s): cpu = 00:04:05 ; elapsed = 00:01:38 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2809 ; free virtual = 15706
+39 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:04:21 ; elapsed = 00:01:42 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2809 ; free virtual = 15707
+# route_design
+Command: route_design
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xck26'
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 8ae4e6f2 ConstDB: 0 ShapeSum: e7a74e41 RouteDB: 8570162c
+Nodegraph reading from file.  Time (s): cpu = 00:00:00.4 ; elapsed = 00:00:00.41 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2807 ; free virtual = 15707
+Post Restoration Checksum: NetGraph: c0ac048d | NumContArr: faeb18d | Constraints: 28959ff | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 1958d0ab6
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:04 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2790 ; free virtual = 15711
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 1958d0ab6
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:04 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2790 ; free virtual = 15711
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 1958d0ab6
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:04 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2790 ; free virtual = 15711
+
+Phase 2.3 Global Clock Net Routing
+ Number of Nodes with overlaps = 0
+Phase 2.3 Global Clock Net Routing | Checksum: 227d25b2e
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:05 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2790 ; free virtual = 15711
+
+Phase 2.4 Update Timing
+Phase 2.4 Update Timing | Checksum: 1fc69c629
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:08 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2790 ; free virtual = 15711
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=4.286  | TNS=0.000  | WHS=-0.057 | THS=-3.428 |
+
+
+Phase 2.5 Update Timing for Bus Skew
+
+Phase 2.5.1 Update Timing
+Phase 2.5.1 Update Timing | Checksum: 16b882c3f
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:15 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2791 ; free virtual = 15713
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=4.286  | TNS=0.000  | WHS=-0.041 | THS=-0.273 |
+
+Phase 2.5 Update Timing for Bus Skew | Checksum: 1f0e43744
+
+Time (s): cpu = 00:01:02 ; elapsed = 00:00:15 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2792 ; free virtual = 15714
+
+Phase 2.6 Soft Constraint Pins - Fast Budgeting
+Phase 2.6 Soft Constraint Pins - Fast Budgeting | Checksum: 1f0e43744
+
+Time (s): cpu = 00:01:03 ; elapsed = 00:00:15 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2797 ; free virtual = 15718
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.00128045 %
+  Global Horizontal Routing Utilization  = 0.00084957 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 30943
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 29610
+  Number of Partially Routed Nets     = 1333
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 1d887b9d1
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:16 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2799 ; free virtual = 15720
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 1d887b9d1
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:16 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2799 ; free virtual = 15720
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 17c8f11ef
+
+Time (s): cpu = 00:01:52 ; elapsed = 00:00:31 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2777 ; free virtual = 15724
+Phase 4 Initial Routing | Checksum: 1219f4236
+
+Time (s): cpu = 00:01:53 ; elapsed = 00:00:32 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2777 ; free virtual = 15724
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 9057
+ Number of Nodes with overlaps = 1015
+ Number of Nodes with overlaps = 163
+ Number of Nodes with overlaps = 25
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 3
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.422 | TNS=-2.466 | WHS=-0.013 | THS=-0.047 |
+
+Phase 5.1 Global Iteration 0 | Checksum: a2615748
+
+Time (s): cpu = 00:03:41 ; elapsed = 00:01:13 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2706 ; free virtual = 15698
+
+Phase 5.2 Global Iteration 1
+ Number of Nodes with overlaps = 72
+ Number of Nodes with overlaps = 23
+ Number of Nodes with overlaps = 6
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.210  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 5.2 Global Iteration 1 | Checksum: 132ea93d2
+
+Time (s): cpu = 00:03:57 ; elapsed = 00:01:20 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2655 ; free virtual = 15648
+Phase 5 Rip-up And Reroute | Checksum: 132ea93d2
+
+Time (s): cpu = 00:03:57 ; elapsed = 00:01:20 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2650 ; free virtual = 15643
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+Phase 6.1 Delay CleanUp | Checksum: 132ea93d2
+
+Time (s): cpu = 00:03:57 ; elapsed = 00:01:20 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2635 ; free virtual = 15627
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 132ea93d2
+
+Time (s): cpu = 00:03:57 ; elapsed = 00:01:20 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2603 ; free virtual = 15595
+Phase 6 Delay and Skew Optimization | Checksum: 132ea93d2
+
+Time (s): cpu = 00:03:58 ; elapsed = 00:01:20 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2603 ; free virtual = 15595
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=1.210  | TNS=0.000  | WHS=0.010  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 16953dcf0
+
+Time (s): cpu = 00:04:10 ; elapsed = 00:01:24 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2295 ; free virtual = 15288
+Phase 7 Post Hold Fix | Checksum: 16953dcf0
+
+Time (s): cpu = 00:04:10 ; elapsed = 00:01:24 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2290 ; free virtual = 15282
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 5.66875 %
+  Global Horizontal Routing Utilization  = 6.56769 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 8 Route finalize | Checksum: 16953dcf0
+
+Time (s): cpu = 00:04:11 ; elapsed = 00:01:24 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2239 ; free virtual = 15231
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 16953dcf0
+
+Time (s): cpu = 00:04:12 ; elapsed = 00:01:24 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2214 ; free virtual = 15207
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 16953dcf0
+
+Time (s): cpu = 00:04:14 ; elapsed = 00:01:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2135 ; free virtual = 15133
+
+Phase 11 Resolve XTalk
+Phase 11 Resolve XTalk | Checksum: 16953dcf0
+
+Time (s): cpu = 00:04:15 ; elapsed = 00:01:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2135 ; free virtual = 15133
+
+Phase 12 Post Process Routing
+Phase 12 Post Process Routing | Checksum: 16953dcf0
+
+Time (s): cpu = 00:04:15 ; elapsed = 00:01:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2135 ; free virtual = 15133
+
+Phase 13 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=1.210  | TNS=0.000  | WHS=0.010  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 13 Post Router Timing | Checksum: 16953dcf0
+
+Time (s): cpu = 00:04:15 ; elapsed = 00:01:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2134 ; free virtual = 15132
+Total Elapsed time in route_design: 86.27 secs
+
+Phase 14 Post-Route Event Processing
+Phase 14 Post-Route Event Processing | Checksum: 27320b6ab
+
+Time (s): cpu = 00:04:15 ; elapsed = 00:01:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2134 ; free virtual = 15132
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 27320b6ab
+
+Time (s): cpu = 00:04:16 ; elapsed = 00:01:26 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2126 ; free virtual = 15125
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+11 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:04:16 ; elapsed = 00:01:27 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 2111 ; free virtual = 15114
+# report_timing_summary -file /tmp/scan15_timing.rpt -max_paths 10
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2LV, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-436] There are set_bus_skew constraint(s) in this design. Please run report_bus_skew to ensure that bus skew requirements are met.
+report_timing_summary: Time (s): cpu = 00:00:28 ; elapsed = 00:00:07 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 1870 ; free virtual = 14966
+# set wns [get_property SLACK [lindex [get_timing_paths -max_paths 1 -nworst 1 -setup] 0]]
+# puts "PROG: WNS(setup) = $wns  (positive = timing MET at 25MHz)"
+PROG: WNS(setup) = 1.233  (positive = timing MET at 25MHz)
+# write_checkpoint -force $proj/post_route.dcp
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 1868 ; free virtual = 14966
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 1868 ; free virtual = 14966
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.05 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 1865 ; free virtual = 14974
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.3 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 1861 ; free virtual = 14985
+Wrote PlaceStorage: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.89 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 1820 ; free virtual = 14983
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.04 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 1816 ; free virtual = 14984
+Wrote Device Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 1813 ; free virtual = 14983
+Write Physdb Complete: Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 1813 ; free virtual = 14983
+INFO: [Common 17-1381] The checkpoint '/home/huckleberry/.cache/scan15_proj/post_route.dcp' has been generated.
+# puts "PROG: write_bitstream"
+PROG: write_bitstream
+# set_property SEVERITY {Warning} [get_drc_checks NSTD-1]
+# set_property SEVERITY {Warning} [get_drc_checks UCIO-1]
+# write_bitstream -force $proj/scan15.bit
+Command: write_bitstream -force /home/huckleberry/.cache/scan15_proj/scan15.bit
+Attempting to get a license for feature 'Vivado_Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Implementation' and/or device 'xck26'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+Integrating Hard IP ELF/MEM with the PDI.
+INFO: [Designutils 20-2272] Running write_bitstream with 8 threads.
+Initializing bitstream generation complete. Time (s): cpu = 00:00:00.39 ; elapsed = 00:00:00.41 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 533 ; free virtual = 13690
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream /home/huckleberry/.cache/scan15_proj/scan15.bit...
+Generate Bitstream complete. Time (s): cpu = 00:00:15 ; elapsed = 00:00:05 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 517 ; free virtual = 13624
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Vivado_Implementation
+8 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:27 ; elapsed = 00:00:37 . Memory (MB): peak = 6564.160 ; gain = 0.000 ; free physical = 540 ; free virtual = 13464
+# write_debug_probes -force $proj/scan15.ltx
+# puts "PROG: DONE-BITSTREAM bit=$proj/scan15.bit ltx=$proj/scan15.ltx"
+PROG: DONE-BITSTREAM bit=/home/huckleberry/.cache/scan15_proj/scan15.bit ltx=/home/huckleberry/.cache/scan15_proj/scan15.ltx
+INFO: [Common 17-206] Exiting Vivado at Wed Sep  9 18:35:28 2026...

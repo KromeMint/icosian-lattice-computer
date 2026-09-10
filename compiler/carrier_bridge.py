@@ -23,9 +23,9 @@ from pathlib import Path
 
 
 _HERE = Path(__file__).resolve().parent
-_ARCH = _HERE.parent / "Architecture"
-if str(_ARCH) not in sys.path:
-    sys.path.insert(0, str(_ARCH))
+_MACHINE = _HERE.parent / "machine"
+if str(_MACHINE) not in sys.path:
+    sys.path.insert(0, str(_MACHINE))
 
 import prime_exact as PE
 import Lattice_Machine_emulator as LM

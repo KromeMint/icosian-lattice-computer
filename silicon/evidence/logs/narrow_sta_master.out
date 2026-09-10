@@ -1,0 +1,18 @@
+### isolation removed (once) ###
+BRINGUP-DONE
+########## NARROW BREAK (DIV0 = 14,13,12,11; DIV1=1) ##########
+### d14 (0x01010E00) ###
+CLKSET 0x01010E00 -> 16846336
+FREQ_RESULT d14 samples=1024 match=916/1024 unknown=108 distinct=107/120 VERDICT=FAIL
+### d13 (0x01010D00) ###
+CLKSET 0x01010D00 -> 16846080
+FREQ_RESULT d13 samples=1024 match=1024/1024 unknown=898 distinct=15/120 VERDICT=FAIL
+### d12 (0x01010C00) ###
+CLKSET 0x01010C00 -> 16845824
+FREQ_RESULT d12 samples=1024 match=1024/1024 unknown=1016 distinct=1/120 VERDICT=FAIL
+### d11 (0x01010B00) ###
+CLKSET 0x01010B00 -> 16845568
+FREQ_RESULT d11 samples=1024 match=1024/1024 unknown=1016 distinct=1/120 VERDICT=FAIL
+########## STA CROSS-CHECK: re-implement at pl_clk0 = 200 MHz (5.0 ns) ##########
+sta vivado exit=124
+### NARROW-STA-DONE ###

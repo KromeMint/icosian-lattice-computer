@@ -1,0 +1,21 @@
+### isolation removed (once) ###
+BRINGUP-DONE
+### === d15 (regval 0x01010F00, pl_clk0=VCO/15) === ###
+CLKSET 0x01010F00 -> 16846592
+FREQ_RESULT d15 samples=1024 match=1024/1024 unknown=0 distinct=120/120 VERDICT=PASS
+### === d10 (regval 0x01010A00, pl_clk0=VCO/10) === ###
+CLKSET 0x01010A00 -> 16845312
+FREQ_RESULT d10 samples=1024 match=1024/1024 unknown=1016 distinct=1/120 VERDICT=FAIL
+### === d7 (regval 0x01010700, pl_clk0=VCO/7) === ###
+CLKSET 0x01010700 -> 16844544
+FREQ_RESULT d7 samples=1024 match=1024/1024 unknown=1024 distinct=0/120 VERDICT=FAIL
+### === d5 (regval 0x01010500, pl_clk0=VCO/5) === ###
+CLKSET 0x01010500 -> 16844032
+FREQ_RESULT d5 samples=1024 match=1024/1024 unknown=1024 distinct=0/120 VERDICT=FAIL
+### === d3 (regval 0x01010300, pl_clk0=VCO/3) === ###
+CLKSET 0x01010300 -> 16843520
+FREQ_RESULT d3 samples=1024 match=1024/1024 unknown=1024 distinct=0/120 VERDICT=FAIL
+### === d2 (regval 0x01010200, pl_clk0=VCO/2) === ###
+CLKSET 0x01010200 -> 16843264
+FREQ_RESULT d2 samples=1024 match=1024/1024 unknown=1024 distinct=0/120 VERDICT=FAIL
+### PUSH-DONE ###

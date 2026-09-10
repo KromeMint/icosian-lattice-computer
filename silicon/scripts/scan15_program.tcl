@@ -1,5 +1,7 @@
-set bit /home/user/.cache/scan15_proj/scan15.bit
-set ltx /home/user/.cache/scan15_proj/scan15.ltx
+set scripts_dir [file normalize [file dirname [info script]]]
+set silicon_root [file normalize [file join $scripts_dir ..]]
+set bit [expr {[info exists ::env(BITF)] ? $::env(BITF) : [file join $silicon_root bitstream scan15.bit]}]
+set ltx [expr {[info exists ::env(LTXF)] ? $::env(LTXF) : [file join $silicon_root bitstream scan15.ltx]}]
 
 puts "PROG: open hw manager"
 open_hw_manager

@@ -1,10 +1,11 @@
 # scan-15 silicon harness, stage 1: build block design + synth (fail fast).
 # PS supplies pl_clk0/reset; golden_machine is the DUT; VIO drives it, ILA observes.
 # JTAG bring-up (no PS software, no SD, no OS). Prints PROG markers for background diag.
+source [file join [file dirname [file normalize [info script]]] common.tcl]
 set part  xck26-sfvc784-2LV-c
 set board xilinx.com:kv260_som:part0:2.0
-set proj  /home/user/.cache/scan15_proj
-set src   "/home/user/PrimeFramework/Compute Model/Architecture/Emulation"
+set proj  [file join $vivado_root scan15_proj]
+set src   $repo_root
 
 puts "PROG: create_project"
 file delete -force $proj
@@ -17,7 +18,7 @@ add_files -norecurse [list \
   $src/rtl/golden_norm.sv $src/rtl/golden_norm_full.sv $src/rtl/golden_tick.sv \
   $src/rtl/golden_machine.sv]
 # BRAM/reg init image for the 120x9 file ($readmemh in golden_machine)
-add_files -norecurse [list $src/generated/machine_init.hex]
+add_files -norecurse [list $src/sim/generated/machine_init.hex]
 set_property file_type {Memory Initialization Files} [get_files machine_init.hex]
 
 puts "PROG: block design"
