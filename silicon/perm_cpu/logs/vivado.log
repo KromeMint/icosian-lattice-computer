@@ -1,0 +1,76 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 14-aug-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Fri Sep 11 15:54:04 2026
+# Process ID         : 270576
+# Current directory  : /home/user/Desktop/KV260-scan15/runs/perm-cpu-silicon
+# Command line       : vivado -mode batch -source pc_capture.tcl
+# Log file           : /home/user/Desktop/KV260-scan15/runs/perm-cpu-silicon/vivado.log
+# Journal file       : /home/user/Desktop/KV260-scan15/runs/perm-cpu-silicon/vivado.jou
+# Running On         : huckleberry-OMEN-30L-Desktop-GT13-1xxx
+# Platform           : Linuxmint
+# Operating System   : Linux Mint 22.3
+# Processor Detail   : AMD Ryzen 5 5600G with Radeon Graphics
+# CPU Frequency      : 4313.656 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 16594 MB
+# Swap memory        : 44703 MB
+# Total Virtual      : 61298 MB
+# Available Virtual  : 56403 MB
+#-----------------------------------------------------------
+source pc_capture.tcl
+# set dst /home/user/Desktop/KV260-scan15/runs/perm-cpu-silicon
+# open_hw_manager
+# connect_hw_server
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx cs_server v2026.1
+  **** Build Info : #60 | 2026-06-15 19:15 UTC | a9691a9
+    ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+# open_hw_target
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Xilinx/XFL1BXJ4KJR3A
+# set_property PARAM.FREQUENCY 1000000 [current_hw_target]
+# set dev ""
+# foreach d [get_hw_devices] { if {[string match -nocase *zu* $d] || [string match -nocase *ck26* $d]} {set dev $d} }
+# if {$dev eq ""} {set dev [lindex [get_hw_devices] end]}
+# current_hw_device $dev
+# refresh_hw_device -update_hw_probes false $dev
+INFO: [Labtools 27-2302] Device xck26 (JTAG device index = 0) is programmed with a design that has 1 ILA core(s).
+# set_property PROGRAM.FILE $dst/perm_cpu.bit $dev
+# set_property PROBES.FILE  $dst/perm_cpu.ltx $dev
+# puts "PROG: programming perm_cpu.bit"
+PROG: programming perm_cpu.bit
+# program_hw_devices $dev
+INFO: [Labtools 27-3164] End of startup status: HIGH
+program_hw_devices: Time (s): cpu = 00:01:03 ; elapsed = 00:01:03 . Memory (MB): peak = 1762.020 ; gain = 1.000 ; free physical = 8927 ; free virtual = 53137
+# refresh_hw_device $dev
+INFO: [Labtools 27-2302] Device xck26 (JTAG device index = 0) is programmed with a design that has 1 ILA core(s).
+# set ilas [get_hw_ilas -of_objects $dev -quiet]
+# puts "PROG: ILAs = $ilas"
+PROG: ILAs = hw_ila_1
+# if {$ilas eq ""} { puts "PROG: NO-ILA"; exit 1 }
+# set ila [lindex $ilas 0]
+# puts "PROG: probes = [get_hw_probes -of_objects $ila]"
+PROG: probes = <const0> <const0>_1 <const0>_10 <const0>_100 <const0>_101 <const0>_102 <const0>_103 <const0>_104 <const0>_105 <const0>_106 <const0>_107 <const0>_108 <const0>_109 <const0>_11 <const0>_110 <const0>_12 <const0>_13 <const0>_14 <const0>_15 <const0>_16 <const0>_17 <const0>_18 <const0>_19 <const0>_2 <const0>_20 <const0>_21 <const0>_22 <const0>_23 <const0>_24 <const0>_25 <const0>_26 <const0>_27 <const0>_28 <const0>_29 <const0>_3 <const0>_30 <const0>_31 <const0>_32 <const0>_33 <const0>_34 <const0>_35 <const0>_36 <const0>_37 <const0>_38 <const0>_39 <const0>_4 <const0>_40 <const0>_41 <const0>_42 <const0>_43 <const0>_44 <const0>_45 <const0>_46 <const0>_47 <const0>_48 <const0>_49 <const0>_5 <const0>_50 <const0>_51 <const0>_52 <const0>_53 <const0>_54 <const0>_55 <const0>_56 <const0>_57 <const0>_58 <const0>_59 <const0>_6 <const0>_60 <const0>_61 <const0>_62 <const0>_63 <const0>_64 <const0>_65 <const0>_66 <const0>_67 <const0>_68 <const0>_69 <const0>_7 <const0>_70 <const0>_71 <const0>_72 <const0>_73 <const0>_74 <const0>_75 <const0>_76 <const0>_77 <const0>_78 <const0>_79 <const0>_8 <const0>_80 <const0>_81 <const0>_82 <const0>_83 <const0>_84 <const0>_85 <const0>_86 <const0>_87 <const0>_88 <const0>_89 <const0>_9 <const0>_90 <const0>_91 <const0>_92 <const0>_93 <const0>_94 <const0>_95 <const0>_96 <const0>_97 <const0>_98 <const0>_99 halted halted_1 pc state tick_count
+# set_property CONTROL.TRIGGER_POSITION 0 $ila
+# run_hw_ila -trigger_now $ila
+INFO: [Labtools 27-1964] The ILA core 'hw_ila_1' trigger was armed at 2026-Sep-11 15:55:16
+# wait_on_hw_ila $ila
+INFO: [Labtools 27-1966] The ILA core 'hw_ila_1' triggered at 2026-Sep-11 15:55:16
+# write_hw_ila_data -force -csv_file $dst/capture_pc.csv [upload_hw_ila_data $ila]
+# puts "PROG: CAPTURED-CSV $dst/capture_pc.csv"
+PROG: CAPTURED-CSV /home/user/Desktop/KV260-scan15/runs/perm-cpu-silicon/capture_pc.csv
+# puts "PROG: DONE-CAPTURE"
+PROG: DONE-CAPTURE
+INFO: [Common 17-206] Exiting Vivado at Fri Sep 11 15:55:16 2026...

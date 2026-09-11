@@ -23,7 +23,27 @@ Corroboration worth recording: `tables/rom_tick.hex` is **byte-identical** to
 route that never touched this CPU. The tick ROM is the repository's own
 permutation table.
 
-## What is NOT verified — do not read past this
+## ⛑ SUPERSEDED 112122Z SEP 26 — THIS IS NOW ON SILICON
+
+The "not verified" list below was true when written and is **no longer the current state**. The
+permutation CPU has since been built, programmed and captured on the xck26. See
+`silicon/perm_cpu/` for the bitstream, ILA capture, timing and utilization.
+
+```
+on-chip capture, 1024 / 1024 ILA samples identical:
+    halted = 1    pc = 3    tick_count = 15    state = 0
+post-route:  WNS +1.568 ns, 0 of 5,177 endpoints failing
+             constraint 213.356 MHz  ->  fmax ~320.6 MHz
+             0 DSP, 1.3% LUT
+```
+
+The group action ran to the antipode in exactly fifteen ticks **as a loaded program**, and halted
+at state 0. That is `C^15 = -I` executed as software rather than as fixed logic.
+
+⚠ Still true from the list below: `perm_cpu_v2.sv` remains untested — the bench and the silicon
+build both instantiate `perm_cpu`, not v2.
+
+## What was NOT verified at the time of writing — kept for the record
 
 - **`rtl/perm_cpu_v2.sv` is untested here.** The testbench instantiates
   `perm_cpu`, not `perm_cpu_v2`, so nothing in this commit exercises v2.

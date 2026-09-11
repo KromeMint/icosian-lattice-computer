@@ -1,0 +1,74 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 14-aug-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Fri Sep 11 16:13:23 2026
+# Process ID         : 372946
+# Current directory  : /home/user/Desktop/KV260-scan15/runs/reg-cpu-silicon
+# Command line       : vivado -mode batch -source rc2_capture.tcl
+# Log file           : /home/user/Desktop/KV260-scan15/runs/reg-cpu-silicon/vivado.log
+# Journal file       : /home/user/Desktop/KV260-scan15/runs/reg-cpu-silicon/vivado.jou
+# Running On         : huckleberry-OMEN-30L-Desktop-GT13-1xxx
+# Platform           : Linuxmint
+# Operating System   : Linux Mint 22.3
+# Processor Detail   : AMD Ryzen 5 5600G with Radeon Graphics
+# CPU Frequency      : 4290.416 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 16594 MB
+# Swap memory        : 44703 MB
+# Total Virtual      : 61298 MB
+# Available Virtual  : 56419 MB
+#-----------------------------------------------------------
+source rc2_capture.tcl
+# set dst /home/user/Desktop/KV260-scan15/runs/reg-cpu-silicon
+# open_hw_manager
+# connect_hw_server
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx cs_server v2026.1
+  **** Build Info : #60 | 2026-06-15 19:15 UTC | a9691a9
+    ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+# open_hw_target
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Xilinx/XFL1BXJ4KJR3A
+# set_property PARAM.FREQUENCY 1000000 [current_hw_target]
+# set dev ""
+# foreach d [get_hw_devices] { if {[string match -nocase *zu* $d] || [string match -nocase *ck26* $d]} {set dev $d} }
+# if {$dev eq ""} {set dev [lindex [get_hw_devices] end]}
+# current_hw_device $dev
+# refresh_hw_device -update_hw_probes false $dev
+INFO: [Labtools 27-2302] Device xck26 (JTAG device index = 0) is programmed with a design that has 1 ILA core(s).
+# set_property PROGRAM.FILE $dst/reg_cpu.bit $dev
+# set_property PROBES.FILE  $dst/reg_cpu.ltx $dev
+# puts "PROG: programming reg_cpu.bit"
+PROG: programming reg_cpu.bit
+# program_hw_devices $dev
+INFO: [Labtools 27-3164] End of startup status: HIGH
+program_hw_devices: Time (s): cpu = 00:01:03 ; elapsed = 00:01:03 . Memory (MB): peak = 1760.918 ; gain = 0.000 ; free physical = 8775 ; free virtual = 53112
+# refresh_hw_device $dev
+INFO: [Labtools 27-2302] Device xck26 (JTAG device index = 0) is programmed with a design that has 1 ILA core(s).
+# set ilas [get_hw_ilas -of_objects $dev -quiet]
+# puts "PROG: ILAs = $ilas"
+PROG: ILAs = hw_ila_1
+# if {$ilas eq ""} { puts "PROG: NO-ILA"; exit 1 }
+# set ila [lindex $ilas 0]
+# set_property CONTROL.TRIGGER_POSITION 0 $ila
+# run_hw_ila -trigger_now $ila
+INFO: [Labtools 27-1964] The ILA core 'hw_ila_1' trigger was armed at 2026-Sep-11 16:14:35
+# wait_on_hw_ila $ila
+INFO: [Labtools 27-1966] The ILA core 'hw_ila_1' triggered at 2026-Sep-11 16:14:35
+# write_hw_ila_data -force -csv_file $dst/capture_rc.csv [upload_hw_ila_data $ila]
+# puts "PROG: CAPTURED-CSV $dst/capture_rc.csv"
+PROG: CAPTURED-CSV /home/user/Desktop/KV260-scan15/runs/reg-cpu-silicon/capture_rc.csv
+# puts "PROG: DONE-CAPTURE"
+PROG: DONE-CAPTURE
+INFO: [Common 17-206] Exiting Vivado at Fri Sep 11 16:14:35 2026...
