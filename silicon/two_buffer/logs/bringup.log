@@ -1,0 +1,29 @@
+attempting to launch hw_server
+
+****** Xilinx hw_server v2026.1
+  **** Build date : May 29 2026 at 20:56:35
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: hw_server application started
+INFO: Use Ctrl-C to exit hw_server application
+
+INFO: To connect to this hw_server instance use url: TCP:127.0.0.1:3121
+
+SEL   1  PS TAP
+     2  PMU
+     3  PL
+  4* PSU
+     5  RPU
+        6  Cortex-R5 #0 (Halted)
+        7  Cortex-R5 #1 (Lock Step Mode)
+     8  APU
+        9  Cortex-A53 #0 (Running)
+       10  Cortex-A53 #1 (Power On Reset)
+       11  Cortex-A53 #2 (Power On Reset)
+       12  Cortex-A53 #3 (Power On Reset)
+PSU_INIT /home/user/.cache/two_buffer_proj/tb.gen/sources_1/bd/bd/ip/bd_ps_0/psu_init.tcl
+RUN isolation_removal
+RUN pl_reset_config
+PL0REF_AFTER 17052160
+BRINGUP-DONE

@@ -27,3 +27,8 @@ venv/
 #   transcripts that back the measured claims. Added 102040Z SEP 26 after four of
 #   Tally's n=8 evidence logs were SILENTLY dropped by the ignore rule.
 !silicon/evidence/logs/*.log
+# ⛑ GENERALISED 112038Z SEP 26 — the single-folder exception above was written for
+#   silicon/evidence/logs/ and then silently ate silicon/two_buffer/logs/ the moment a
+#   new milestone used a new directory. Caught by `git check-ignore` at the pre-push gate,
+#   not by noticing. Any silicon/**/logs/ directory is committed evidence, not build cruft.
+!silicon/**/logs/*.log
