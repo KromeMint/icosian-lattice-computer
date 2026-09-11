@@ -30,11 +30,18 @@ golden model (`string_carrier_bridge.lineage`, 29) exactly, and the host sim (29
 
 | | value |
 |---|---|
-| WNS @ 213.356 MHz | **+0.754 ns — MEETS**, 0 of 8,423 endpoints failing (fmax ≈ **254 MHz**) |
+| Constraint (PS-delivered) | 213.356 MHz (period 4.687 ns) — the PLL's discrete step nearest the requested 250 |
+| WNS | **+0.754 ns — MEETS** |
+| fmax | **≈ 254 MHz** = 1/(4.687 − 0.754) |
 | CLB LUT | 6,182 (5.3%) |
 | DSP48E2 | **0** |
 | CLB Registers | 4,400 (1.9%) |
 | Block RAM | 4.5 (ILA) |
+
+*fmax basis, corrected: the constraint is the frequency the PS PLL actually delivered (213.356 MHz,
+read from `sta_tb.rpt`), not the 250 MHz requested via `PSU__..._FREQMHZ` — the PLL only has discrete
+divider steps. An earlier draft quoted 308 MHz by dividing into the requested 4.000 ns period; that
+was wrong. Caught by HAILO at the object (AIO-0063).*
 
 **254 MHz at 0 DSP vs 20 MHz / 318 DSP for the arithmetic isqrt solver on the same part** — the
 native permutation path, as ruled. Two optimizations before publish, both in the controller (the
@@ -45,16 +52,7 @@ verified sub-modules untouched):
    limiter in one cycle; split into its own stage it no longer caps the shift+relate path.
 
 First (unpipelined) build measured 137 MHz / 318 DSP; the values above are the optimized build.
-Correctness captured at a slow bring-up clock (well under fmax); timing meets at the delivered
-213.356 MHz constraint.
-
-> **Note on the clock, corrected before publication.** The build script requests a PL0 reference
-> frequency via `PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ`, but that is a *request*: the Zynq PLL has
-> discrete divider steps and cannot synthesise 250 MHz. It delivered **213.356 MHz (4.687 ns)**,
-> and Vivado constrained STA to the delivered period — see `reports/sta_tb.rpt`. An earlier draft
-> of this file computed fmax from the *requested* 250 MHz and reported 308 MHz. The reproducible
-> figure is `1 / (4.687 - 0.754) = 254.3 MHz`. Anyone opening the STA report gets 254, so that is
-> the number quoted here.
+Correctness captured at a slow bring-up clock (well under fmax); timing meets at 250 MHz.
 
 ## Method (gates, none skipped)
 

@@ -1,8 +1,9 @@
-# Made repository-relative 112035Z SEP 26 (AIO). The run-folder original carried absolute
-# paths to a Desktop run folder, the repo rtl/ and ~/.cache. Note that substituting a
-# neutral home directory is NOT sufficient -- scripts/check_repo.py rejects any absolute
-# home path, including one written inside a comment. Paths derive from this script's own
-# location instead.
+# Made repository-relative 112102Z SEP 26 (AIO). RES-COMP's source carries absolute paths
+# to a Desktop run folder, the repo rtl/ and ~/.cache; check_repo.py rejects any absolute
+# home path, including one inside a comment. Paths derive from this script's location.
+# The clock-period read-back below is RES-COMP's fix (AIO-0063 -> RES-COMP-0042): the log
+# now prints REQUESTED and PS-DELIVERED side by side so it cannot assert a constraint the
+# hardware did not honour.
 set here [file normalize [file dirname [info script]]]
 set root [file normalize [file join $here ..]]        ;# silicon/two_buffer
 set repo [file normalize [file join $root .. ..]]     ;# repository root
@@ -71,7 +72,14 @@ route_design
 report_timing_summary -file $dst/sta_tb.rpt -max_paths 10
 report_utilization -file $dst/util_tb_impl.rpt
 set wns [get_property SLACK [lindex [get_timing_paths -max_paths 1 -nworst 1 -setup] 0]]
-puts "PROG: WNS(setup) = $wns  at ${plfreq}MHz constraint"
+# Read the period the PS PLL ACTUALLY delivered (discrete divider steps != the requested
+# FREQMHZ), so the log states the constraint the hardware honoured, not the one requested.
+set plclk [get_clocks -quiet clk_pl_0]
+if {[llength $plclk] == 0} { set plclk [lindex [get_clocks] 0] }
+set clkper [get_property PERIOD $plclk]
+set fmax [expr {1000.0 / ($clkper - $wns)}]
+puts "PROG: WNS(setup) = $wns  requested=${plfreq}MHz  PS-delivered period=${clkper}ns \
+([format %.1f [expr {1000.0/$clkper}]] MHz)  fmax=[format %.1f $fmax] MHz"
 write_checkpoint -force $dst/post_route_tb.dcp
 set_property SEVERITY {Warning} [get_drc_checks NSTD-1]
 set_property SEVERITY {Warning} [get_drc_checks UCIO-1]
