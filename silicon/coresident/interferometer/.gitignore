@@ -3,3 +3,14 @@ obj_dir/
 tb_vsim
 tb_top_bin
 tb_scan_bin
+tb_v2
+tb_inj
+tb_lagb
+tb_tc
+tb_pip
+tb_cc
+# duplicated ROM tables (canonical copies live in compiler/perm_cpu/tables + silicon/reg_cpu/programs)
+cayley.hex
+inv.hex
+rom_tick.hex
+prog_fact.hex

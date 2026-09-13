@@ -1,0 +1,6 @@
+=== tick_cpu datapath primitives (verilator) ===
+-- inject-vs-base --
+P1 fold  : res_diff=120 (want 120)  z=0 (want 0)
+P2 ident : res_diff=0 (want 0)    z=1 (want 1)
+P3 inject: res_diff=1 (want >0)   z=0 (want 0)
+RESULT: PASS  (tick_cpu ISA: LAG/READ/INJECT/HALT drive the datapath)
