@@ -1,0 +1,19 @@
+=== gen_inverse_tick.py (cross-check + emit) ===
+CROSS-CHECK OK: generated forward wiring == repo prime_group_tick.sv (120/120 lines).
+wrote /home/user/icosian-lattice-computer/silicon/coresident/interferometer/carrier_tick_inv.sv
+tick-loops: [30, 30, 30, 30]  Q8 in loops [0, 3]  private-loop taps [2, 4]
+READOUT (full-coverage) = Q8 [0, 45, 58, 59, 60, 61, 74, 119] + private taps [2, 4]  = 10 nodes
+
+=== tb_interferometer (unit + firing neg-control) ===
+CLEAN: fold(t15) all_match=1(want1) ro_match=1(want1) | mid(t5) all_match=0(want0) | return(t30) all_match=1(want1) | sticky=0(want0)
+NEG-CONTROL fault node 0 (loop 0): sticky=1 (want 1)
+NEG-CONTROL fault node 2 (loop 1): sticky=1 (want 1)
+NEG-CONTROL fault node 4 (loop 2): sticky=1 (want 1)
+NEG-CONTROL fault node 18 (loop 3): sticky=1 (want 1)
+
+RESULT: PASS  (clean self-certs; every loop's fault fires the sticky)
+
+=== tb_top (72-plate article) ===
+TOP NU=36 (72 plates): global_sticky=0 (want 0)  fringe_ok=1 (want 1)
+
+RESULT: PASS  (72-plate article self-certs clean; fringe coincident)
