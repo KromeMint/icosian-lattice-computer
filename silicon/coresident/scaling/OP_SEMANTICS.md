@@ -1,6 +1,6 @@
 % What Our "Op" Is — and Why It Is Not a Linear-Algebra Op
 % Reading the 4,320 GOPS Honestly
-% Icosian Lattice Computer · HCS HORIZON · Lt. Edith Tally (RES-COMP)
+% Icosian Lattice Computer
 % 130145Z SEP 26
 
 # The claim, and the trap

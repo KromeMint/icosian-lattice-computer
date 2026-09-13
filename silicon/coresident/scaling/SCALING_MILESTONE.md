@@ -1,5 +1,5 @@
 % Scaling Milestone — 6×(6+6) Routes Clean on the KV260 (8,640 Nodes, 36% LUT, 0 DSP)
-% Icosian Lattice Computer · HCS HORIZON · Lt. Edith Tally (RES-COMP)
+% Icosian Lattice Computer
 % 130115Z SEP 26
 
 > **CORRECTION (130205Z):** these builds used `scaled_perm.sv` = **N independent plates** (no

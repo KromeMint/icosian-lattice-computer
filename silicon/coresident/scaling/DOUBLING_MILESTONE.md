@@ -1,6 +1,6 @@
 % Milestone — The Doubling Routes: 144 Plates / 17,280 Nodes on One KV260
 % Forward + Inverse, Clean Place-and-Route, 64% LUT, 0 DSP, ~1.3 W Fabric
-% Icosian Lattice Computer · HCS HORIZON · Lt. Edith Tally (RES-COMP)
+% Icosian Lattice Computer
 % 130130Z SEP 26
 
 > **CORRECTION (130205Z):** this build used `scaled_perm.sv` = **144 independent plates** (no
