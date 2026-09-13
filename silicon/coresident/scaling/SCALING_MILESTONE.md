@@ -2,6 +2,11 @@
 % Icosian Lattice Computer · HCS HORIZON · Lt. Edith Tally (RES-COMP)
 % 130115Z SEP 26
 
+> **CORRECTION (130205Z):** these builds used `scaled_perm.sv` = **N independent plates** (no
+> inter-plate wiring), a valid per-plate/capacity measurement — *not* the coupled machine. The coupled
+> seam-crossing build (`scaled_perm_coupled.sv`) is now measured and confirms **identical resources /
+> clean routing** (coupling is intrinsic and ~free). See `COUPLED_CONFIRMATION_AND_CORRECTION.md`.
+
 # The milestone
 
 The full **6 × (6+6) engine complex — 72 permutation plates, 8,640 carrier nodes — places, routes,

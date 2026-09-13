@@ -3,6 +3,12 @@
 % Icosian Lattice Computer · HCS HORIZON · Lt. Edith Tally (RES-COMP)
 % 130130Z SEP 26
 
+> **CORRECTION (130205Z):** this build used `scaled_perm.sv` = **144 independent plates** (no
+> inter-plate wiring), a valid per-plate/capacity measurement — *not* the coupled machine. The coupled
+> seam-crossing build (`scaled_perm_coupled.sv`) confirms **identical resources / clean routing** at 72
+> plates (coupling is intrinsic and ~free); the coupled 144-plate build closes this claim. See
+> `COUPLED_CONFIRMATION_AND_CORRECTION.md`.
+
 # The milestone
 
 The **doubled complex — the full 6×(6+6) engine array *plus its inverse mirror*, 144 permutation
