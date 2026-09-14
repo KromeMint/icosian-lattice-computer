@@ -1,0 +1,22 @@
+CAPSTONE co-resident top -- the corpus's named #1 ("WHERE and WHAT in one C, not two stories"), in sim.
+Each carrier node holds a GOLDEN DATUM (8 Z[phi] lanes + scale), and the SINGLE arithmetic tick golden_tick
+(C = g5 q g6, normalized) advances every datum in place. On vertex data the arithmetic tick reproduces the
+permutation (WHERE); on general golden data it is the exact value transform (WHAT) -- one engine. This is
+memory (persistence via C^30=I) and compute (the arithmetic fold C^15=-I) on the SAME carrier.
+
+Reproduce:
+  verilator --binary --timing --top-module tb_capstone -Wno-WIDTH -Wno-UNOPTFLAT -Wno-CASEINCOMPLETE \
+    -Wno-BLKANDNBLK -Wno-TIMESCALEMOD -y ../../../rtl --Mdir od_cap -o cap \
+    tb_capstone.sv capstone_top.sv ../../../rtl/golden_tick.sv && ./od_cap/cap
+
+tb_capstone (N=8 golden datums = carrier vertices 0..7, seeded, RUN):
+  FOLD  (t=15, value == -seed): coord mismatches = 0 / 64
+  RECALL(t=30, value == +seed): coord mismatches = 0 / 64
+  VERDICT: PASS -- WHERE=WHAT in one C: memory (recall) and compute (the arithmetic fold) co-resident, value-exact.
+  lint-clean at N=120 (the full carrier).
+
+Note: this is the ARITHMETIC operator (golden_tick, with golden_norm_full -> exact) as the store's engine,
+so the fold/recall are visible in the VALUE, not just a routed tag. Ties together: golden_tick (signed
+C^15=-I / C^30=+I over all 120 vertices at W=16 and W=32), the memory substrate, and the chiral/antipode
+work. Remaining to hook (corpus): the compiler front-end emitting programs onto this datapath, and a
+carrier-native reciprocal opcode; both sim-side, listed in the compute model as open.
