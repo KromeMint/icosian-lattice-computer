@@ -53,4 +53,6 @@ the silicon window matches the 7/11/13-extended target exactly.
 
 - **Software-proven** end-to-end (recurrence + 7/11/13 + scaling + 0 false-neg), and it maps 1:1 onto the
   H30 dynamic memory discovered this session.
-- **RTL not yet built** — that is the next build (and it is the memory-safe one: 8 cells, not 8,640).
+- **RTL BUILT + BIT-EXACT ON SILICON (142247Z SEP 26):** `sieve_recur_core.sv` / `sieve_recur_top.sv`,
+  count=1664/chk=0x086f on KV260/xck26 — **1.2% LUT (~8× smaller than spatial), no OOM, ~3.0×10⁸
+  candidates/J sustained (~30× the spatial)**. See `silicon/rtl/RECURRENCE_SIEVE_ON_SILICON.md`.
