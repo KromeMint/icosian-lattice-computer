@@ -1,0 +1,35 @@
+BOARD READINESS -- what is SIGNED/MEASURED in sim (do not re-derive), and what genuinely needs the KV260.
+Verilator is bit-identical to silicon for exact logic, so everything "signed in sim" below is a settled fact
+on-silicon; only timing/power/physical-execution are board-gated.
+
+SIGNED / MEASURED IN SIM (settled -- carry these onto the board, do not rebuild):
+  * C^15 = -I on the ARITHMETIC tick (golden_tick, normalized) -- ALL 120 vertices, exact at W=32 AND W=16
+    (tb_c15_sign). The "unnormalised W=16 hole" concern is closed for the normalized operator.
+  * C^15 = antipode and C^30 = I at the PERMUTATION level (gen_chiral asserts; antipode_mesh 120/120).
+  * The fold-parity (op_FOLD) free per-node ECC: up[X]==down[-X] holds every tick, single-cell fault
+    detected (antipode_mesh, tb_sieve_integrity).
+  * Benchmark #1 wheel-30 sieve exact vs an independent primality oracle: M0 590/590, M3 92/92, zero false
+    negatives; RTL mark lane bit-exact vs the reference (M1); lint-clean at 8,640 (72 plates).
+  * Chiral sector: 7200 two-sided ops, A5=60 magnitude sector, conjugation engine, parity/antipode meshes.
+  * Throughput STRUCTURE: filter is 1 clock for the whole batch (compute-peak = B candidates/filter-cycle);
+    sustained (serial 1-wide I/O) measured 0.494 cand/cycle -- the gap is candidate I/O, not the filter.
+
+BOARD-GATED (cannot be done in sim -- the only things waiting):
+  1. Real f_clk: one-plate STA / timing closure on XCK26 (needs Vivado; not installed).
+  2. Real power P: Vivado power report or on-board measurement.
+  3. Physical execution: build the bitstream, run a real window on the fabric.
+  4. Real SUSTAINED candidates/s and candidates/J: measured with the actual I/O port and survivor readout
+     (the design lever); combine with (1)+(2). Sim gives the floor (I/O-bound) and the ceiling (compute).
+  5. LUT/area fit: a true Vivado utilization (yosys generic ~6,842 cells/720 FF per plate is only indicative;
+     prior 72-plate compute routed ~36% LUT is the best current evidence).
+
+BRING-UP CHECKLIST when the board is live (in order):
+  a. Install/enable Vivado; synth one sieve plate (sieve_top NCAND=120) -> utilization + STA -> f_clk.
+  b. Read the power report at that utilization -> P.
+  c. Program one plate; run window [2,4322); confirm survivors == sim (must match exactly, it is deterministic).
+  d. Measure sustained candidates/s WITH real survivor readout; compute candidates/J = R_sustained / P.
+  e. Only then quote candidates/J as MEASURED; until then it is the labeled estimate in SIEVE_METRICS.txt.
+
+REMAINING SIM ITEM (optional, not board-gated): the capstone co-resident top -- fuse the arithmetic tick
+(golden_tick) + select_cpu + magnitude_cpu + the memory store + the sieve mark lane into ONE artifact
+(the corpus's named #1 "hook the compiler to the operator"). Buildable in sim now; sizeable.
