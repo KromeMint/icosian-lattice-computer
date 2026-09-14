@@ -10,7 +10,7 @@ create_project sieve72 $proj -part $part
 set_property board_part xilinx.com:kv260_som:part0:2.0 [current_project]
 
 puts "PROG: add sources"
-add_files -norecurse [list $silicon_root/rtl/sieve72_top.sv]
+add_files -norecurse [list $silicon_root/rtl/sieve72_core.sv $silicon_root/rtl/sieve72_top.sv]
 add_files -norecurse [list $silicon_root/rtl/sieve72_seed.hex]
 set_property file_type {Memory Initialization Files} [get_files sieve72_seed.hex]
 
