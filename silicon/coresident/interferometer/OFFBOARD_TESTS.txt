@@ -1,0 +1,28 @@
+OFFBOARD TESTS — exact computations from the icosian carrier (no board). Algebra values vs classical bounds.
+Reproduce: python3 offboard_quantum.py ; python3 tiebreak_full.py ; python3 offboard_ks_ent.py
+
+distinct icosian measurement axes: 31
+
+[#2 CHSH]  classical/value-definite bound = 2.0
+           icosian-native max S = 2.7819   (Tsirelson ceiling = 2.8284)
+           -> EXCEEDS classical bound (nonlocal in the algebra); reaches 98.4% of Tsirelson from the carrier's own axes.
+
+[#5 Leggett-Garg]  macrorealist bound = 1.0
+           icosian-tick max K3 = 1.4781   (quantum ceiling = 1.5)  at tick spacings (12, 13)
+           -> VIOLATES macrorealism (temporal, in the algebra); the tick drives the qubit past the classical temporal bound.
+
+[#3 full tiebreak]  nodes=4320 (all 72 plates); seam cross-link nodes=432
+  AGREE vs t (full-array count==N means global re-sync):
+   t0:4320 t1:0 t7:0 t14:0 t15:4320 t16:0
+  GLOBAL re-agreement ticks over ALL 4320 nodes: [0, 15]  (fold survives on the full array)
+  contested seam samples=12096
+  sigma-fixed (Q8) UNIQUELY decides: 2880/12096 = 23.81%  (both-Q8=0, neither=9216)
+  -> full-seam figure DIFFERS from the 4-tap on-die 14.3%
+
+[#1 KS] carrier rays=31  orthogonal triads (bases)=5
+        KS coloring exists? True  -> COLORABLE (not KS by itself)
+
+[#4 entanglement] CHSH S=2.7819 > 2 device-independently CERTIFIES entanglement.
+        implied concurrence C = sqrt((S/2)^2-1) = 0.9668  (1 = maximally entangled)
+        -> the two-layer correlation structure is entangled in the algebra (S>2 is impossible
+           for any separable/value-definite state).
