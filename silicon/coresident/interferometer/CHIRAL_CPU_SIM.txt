@@ -1,0 +1,37 @@
+chiral_cpu -- the LEFT engine and the RIGHT engine, co-resident on ONE carrier store.
+The carrier (unit quaternions, S^3) carries two independent commuting actions: SO(4) = SU(2)_L x SU(2)_R.
+  LEFT  step:  q -> gL * q   (left-multiply by a SELECTABLE generator gL; default G5 = node1, ord 5)
+  RIGHT step:  q -> q  * gR   (right-multiply by a SELECTABLE generator gR; default G6 = node87, ord 6)
+The ordinary carrier tick C = G5*q*G6 is exactly the DIAGONAL: one LEFT-by-G5 + one RIGHT-by-G6.
+
+Framework-native throughout: the multiply/inverse tables are exact Z[phi] group products (gen_chiral.py),
+cross-checked against rom_tick.hex and inv.hex; no floats in the operator path.
+
+WHY chirality is a real degree of freedom (honest):
+  * With the tick's OWN generators (ord 5, ord 6, coprime) the (left-lag,right-lag) torus is 5*6 = 30 cells
+    and the diagonal tick already covers all 30 (CRT: every G5^a*q*G6^b = C^k). So independent LAGS on the
+    tick's two generators add nothing new.
+  * The new dof is PROGRAMMABILITY: gL,gR range over the whole group. The full two-sided operation set
+    q -> gL*q*gR has 7200 = 120^2/|{+-1}| members vs 120 one-sided. A left-generator sweep (gR=G6) shows
+    110/120 left generators land OFF the diagonal orbit. That is a left-frame x right-frame the single
+    tick cannot reach.
+
+Reproduce:
+  python3 gen_chiral.py     # writes rom_left/right.hex, rom_leftmul/rightmul.hex (14400 ea), rom_inv.hex
+  verilator --binary --timing --top-module tb_chiral -Wno-WIDTH -Wno-UNOPTFLAT -Wno-CASEINCOMPLETE \
+    -Wno-BLKANDNBLK --Mdir od_chir -o chir \
+    tb_chiral.sv chiral_cpu.sv magnitude_cpu.sv ../../../rtl/golden_mul.sv && ./od_chir/chir
+
+gen_chiral.py:
+  diagonal check: R[L[n]] == L[R[n]] == rom_tick[n] for all 120 nodes  -> OK (L,R commute)
+  period(LEFT)=ord(G5)=5   period(RIGHT)=ord(G6)=6   diagonal tick period=30
+  two-sided transforms q->g*q*h : 7200  (one-sided 120; 120^2/2 = 7200)
+  LEFT-generator sweep (gR=G6): 110/120 give an op OFF the diagonal orbit; e.g. gL=node2.
+
+tb_chiral (DUT shadowed by an independent software model on the same tables):
+  A) diagonal (30x LEFT G5 + RIGHT G6 = C^30 -> written image):  recall errors=0  self-cert fails=0  la=30 ra=30
+  B) commute (2 LEFT + 3 RIGHT, order [LRLRR] vs [RRLRL]):  store differences=0  -> L,R INDEPENDENT (commute)
+  C) programmable (LEFT gen G5 -> node2, same LEFT+RIGHT):  model errors=0  self-cert fails=0
+     store differs from the diagonal tick in 120/120 nodes -> a NEW two-sided op (off-diagonal, still golden).
+  VERDICT: PASS -- LEFT & RIGHT engines co-resident, independent (commute), diagonal = the tick,
+           left/right frames programmable over the group (7200 two-sided ops vs 120 one-sided).
