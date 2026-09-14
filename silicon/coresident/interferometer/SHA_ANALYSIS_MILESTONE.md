@@ -38,6 +38,22 @@ In `silicon/coresident/interferometer/` (each self-contained, `python3 <file>`):
 `sha_cliff.py` (N=2e5 cliff), `sha_lag_spectrum.py`, `sha_lag_cov.py`, `sha_nest_probe.py`,
 `sha_quat_probe.py`, `sha_single_shot.py`, `sha_relate_probe.py` (the relater + R64 control).
 
+## Control + honest revision (the relater has no accuracy edge)
+
+A which-bit-flipped classifier on the **pure bit-differential** (non-quaternionic output XOR) was run as a
+control. It **also peaks at R=4** and reaches **99.7% (128× chance)** there — vs the golden lens's ~5×. So:
+- The **R=4 peak is SHA's diffusion**, not quaternionic (the bit basis peaks at 4 too); the "4 ↔ quaternion"
+  match is coincidence. The interior peak is the generic *separability sweet-spot* of SHA's round schedule
+  (rise to max distinguishability, wash out by ~R8), visible in both bases.
+- The golden relater is **real but strictly inferior** to trivial bit-differential (5× vs 128×): the
+  nearest-node map is lossy and discards the clean per-bit characteristic. **The golden basis offers no
+  cryptanalytic accuracy advantage** — it neither breaks full SHA (null past R9) nor relates reduced-round
+  better than conventional methods.
+- **Honest net:** the deliverable is (a) a novel *exact* independent randomness test SHA-256 **passes**, and
+  (b) a *direction* — the strong, clean reduced-round differential is a target to translate into a faithful
+  quaternion + nesting-tree encoding for **native carrier execution**, and (for reach past the cliff) into a
+  **propagation / internal-state** model, not another output statistic.
+
 ## Next
 
 Reduced-round relater as its own tool (associative/similarity on reduced/partial functions); internal-state
