@@ -126,3 +126,13 @@ assert fixes_real, "conjugation must fix the real part on every node"
 assert len(conjperms)==60, f"expected 60 distinct conjugations (A5), got {len(conjperms)}"
 with open(os.path.join(HERE,"rom_conj.hex"),"w") as f: f.write("\n".join(f"{v:02x}" for v in CJ)+"\n")
 print(f"wrote rom_conj.hex (14400): conjugation sector -- fixes real part={fixes_real}, distinct={len(conjperms)} (=A5, 60)")
+
+# --- ANTIPODE q->-q : the cross-plate path (= the fold C^15), central & tick-stable ---
+neg=[idx[fp([gn(c) for c in Q[i]])] for i in range(120)]
+assert all(neg[neg[q]]==q for q in range(120)) and all(neg[q]!=q for q in range(120)), "antipode must be a fixed-point-free involution"
+C15=list(range(120))
+for _ in range(15): C15=[C[C15[i]] for i in range(120)]
+assert C15==neg, "the fold C^15 must equal the antipode q->-q"
+assert all(C[neg[q]]==neg[C[q]] for q in range(120)), "antipode must commute with the tick (central)"
+with open(os.path.join(HERE,"rom_neg.hex"),"w") as f: f.write("\n".join(f"{v:02x}" for v in neg)+"\n")
+print(f"wrote rom_neg.hex (120): antipode q->-q; fold C^15==antipode={C15==neg}, central & tick-stable (60 pairs)")

@@ -1,0 +1,39 @@
+THE ANTIPODAL CROSS-PLATE PATH -- what it means for the memory substrate (probed + built + verilated).
+
+The carrier's antipode q -> -q is not an extra feature; it is the FOLD. Exact (antipode_crossplate.py):
+  * q -> -q is fixed-point-free: 60 antipodal pairs; -1 = node0.
+  * C^15 == (q -> -q) as a permutation -> the FOLD is the antipodal map.
+  * -1 is CENTRAL: C(-q) = -C(q) -> an antipodal cross-link is STATIC, never re-routes under the tick.
+  * 2I/{+-1} = 60 = A5 (= the conjugation / magnitude-preserving sector's index; = the 600-cell KS rays).
+  * NATIVE overlap is antipode-blind: <-q,r> = -<q,r>, |<.>|^2 identical.
+
+What it means for memory (honest):
+  1. A FREE, EXACT, TICK-STABLE bridge between the paired plates -- the fold wires up<->down at no routing
+     cost; the pair is one connected store, not two isolated 120-stores.
+  2. The PLATE is the top address bit: up/down = the two sheets of the spin double cover 2I -> I(A5). Because
+     we SET the magnitude per node (select_cpu konst[node,s]), q and -q are independent cells, so "which
+     sheet" is a real, physically-separated address dimension (the spinor sign).
+  3. PHASE tells you which plate: at t=15 the up plate holds exactly what the down plate held at t=0 (the
+     fold swaps them). Recall map (node, plate) = f(home, t) is fully deterministic.
+  4. A FREE PER-NODE PARITY/ECC layer: seed the down plate as the antipodal mirror of the up plate; because
+     -1 is central the two copies stay antipodal partners at EVERY tick with no cross-plate transport. The
+     invariant up[X] == down[-X] holds forever; any single-plate fault breaks it -> detected. Anchored at the
+     fold (the consensus point).
+  5. So the antipode is a CAPACITY-vs-INTEGRITY DIAL, not a capacity loss. Spend the pair on 2x independent
+     cells (full 8,640 across 72) OR on a self-checking mirror (4,320 logical words + per-node parity). The
+     bridge is free either way. (CORRECTION: magnitude here is the WRITTEN constant, not the fixed native
+     overlap -- the antipode is blind only to the geometry self-cert, not to the payload we set. Storage
+     stays 120/plate.)
+
+antipode_mesh (tb_antipode_mesh), NPAIR=2 (4 plates, 480 nodes):
+  INVARIANT up[X]==down[-X] after 7 ticks: violations=0  -> free per-node parity holds
+  FOLD at t=15: up-plate == down's t=0 contents in 120/120 nodes  -> the fold swapped the plates (C^15=antipode)
+  RECALL at t=30 (C^30=I): mismatches vs seed = 0
+  FAULT (down node5 corrupted): invariant violations=1  -> single-plate fault DETECTED
+  VERDICT: PASS.  lint-clean at NPAIR=36 (72 plates = 36 up + 36 down).
+
+Reproduce:
+  python3 gen_chiral.py            # + rom_neg.hex (120): antipode; asserts C^15==antipode, central
+  python3 antipode_crossplate.py
+  verilator --binary --timing --top-module tb_antipode_mesh -Wno-WIDTH -Wno-UNOPTFLAT -Wno-CASEINCOMPLETE \
+    -Wno-BLKANDNBLK --Mdir od_amesh -o amesh tb_antipode_mesh.sv antipode_mesh.sv && ./od_amesh/amesh
