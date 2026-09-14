@@ -1,0 +1,10 @@
+select_cpu -- addressable tunable-constant mesh. bank<-magnitude/lag, cell<-perm, radial page<-s,
+data=tunable constant, write=delta-perm, read=magnitude/self-cert. Capacity = 120 x N_s.
+Reproduce: verilator --binary --timing --top-module tb_select -o selb \
+  tb_select.sv select_cpu.sv magnitude_cpu.sv ../../../rtl/golden_mul.sv && ./obj_dir/selb
+
+select_cpu capacity test (RB=3 -> N_s=8):
+  addressable locations covered = 960 / 960   (= 120 angular x 8 radial pages)
+  per-location read-back errors = 0
+  magnitude self-cert over sweep =   OK
+  VERDICT: PASS -- capacity = 120 x N_s = 960 cells (N_s bounded by stably-distinguishable radial scales)
