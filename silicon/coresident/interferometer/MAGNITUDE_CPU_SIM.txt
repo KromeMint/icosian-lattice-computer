@@ -1,0 +1,31 @@
+magnitude_cpu -- the native magnitude/Born engine (fifth carrier view). Exact golden overlap
+4*Re<U_i,U_j> classified into the golden alphabet; tuned by lag k=C^k. Reproduce:
+  verilator --binary --timing --top-module tb_magnitude -o tb_mag_bin \
+    tb_magnitude.sv magnitude_cpu.sv ../../../rtl/golden_mul.sv && ./obj_dir/tb_mag_bin
+
+lag |  mag0(0)  mag1(1/4phi^2)  mag2(1/4)  mag3(phi^2/4)  mag4(1) | in_alph
+  0 |      0          0           0          0       120   |     OK
+  1 |     30         30          30         30         0   |     OK
+  2 |     30         30          30         30         0   |     OK
+  3 |      0        120           0          0         0   |     OK
+  4 |     30         30          30         30         0   |     OK
+  5 |      0          0         120          0         0   |     OK
+  6 |      0          0           0        120         0   |     OK
+  7 |     30         30          30         30         0   |     OK
+  8 |     30         30          30         30         0   |     OK
+  9 |      0          0           0        120         0   |     OK
+ 10 |      0          0         120          0         0   |     OK
+ 11 |     30         30          30         30         0   |     OK
+ 12 |      0        120           0          0         0   |     OK
+ 13 |     30         30          30         30         0   |     OK
+ 14 |     30         30          30         30         0   |     OK
+ 15 |      0          0           0          0       120   |     OK
+NORM self-cert (k=0, <U_i,U_i>=1 -> mag 1 on all 120): PASS (0 fails)
+ALPHABET self-cert over full sweep: PASS (0 out-of-alphabet)
+
+THE SQUARE LAW (magnitude = cos^2 theta = Malus = Born, icosian-quantized):
+  overlap = cos(theta) ; magnitude = |overlap|^2 = cos^2(theta)
+  theta in {0,36,60,72,90} deg  ->  magnitude in {1, phi^2/4, 1/4, 1/(4phi^2), 0}
+  This is the projective square law (Malus's law = the Born probability) native to the carrier.
+  Per Field-Equations F1 the Born overlap is 'the ground for every later quadrature' -- the
+  square law seeds the field-equation quadratures (physical square laws = a further, unshown step).

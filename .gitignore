@@ -33,3 +33,4 @@ venv/
 #   not by noticing. Any silicon/**/logs/ directory is committed evidence, not build cruft.
 !silicon/**/logs/*.log
 obj_dir_pm/
+obj_dir_mag/
