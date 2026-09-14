@@ -1,0 +1,40 @@
+BENCHMARK #1 -- WHEEL-30 RESIDUE SIEVE, ON REAL SILICON (KV260 / xck26).  141138Z SEP 26.
+One plate (NCAND=120), window [2,122). Self-seeding FSM harness (sieve_silicon_top) seeds a baked ROM
+(sieve_seed.hex), pulses the wheel-30 SIEVE, scans the mark lane into a 120-bit bitmap + survivor count,
+and holds; the ILA captures {bitmap, count}. PS supplies pl_clk0 (25 MHz); JTAG bring-up, no PS software.
+
+FUNCTIONAL (the headline): the on-silicon result is BIT-EXACT to simulation.
+  ILA capture build/silicon/sieve_capture.csv (mirror: sieve_capture_silicon.csv):
+    bitmap = ff75d77f7ddf5df5f7dd77d7dd75d4   (== reference, bit-for-bit over all 120 candidates)
+    count  = 0x1e = 30 survivors              (== sim; the 8 wheel-30 spokes coprime to 30030 + the small primes)
+  VERDICT: PASS -- the sieve computes on the fabric exactly as in sim (exact => sim == silicon, confirmed).
+
+UTILIZATION (post-synth, xck26, one plate):
+  CLB LUTs      3,648  (3.11%)   |  LUT as Logic 3,375  (2.88%)
+  CLB Registers 4,741  (2.02%)   |  CARRY8 18 (0.12%)  |  BRAM 4.5 tiles (3.13%)  |  DSP 0
+  -> a sieve plate is ~3% LUT; ~30 such plates fit one xck26 (heavier than the tick cell due to mod logic).
+
+TIMING: MET at 25 MHz, WNS(setup) = +14.069 ns  (period 40 ns -> critical path ~25.9 ns -> fmax ~= 38 MHz).
+  Unpipelined; the constant-divisor mod (%3,%5,%7,%11,%13) combinational path is the limiter. Pipelining
+  the residue read would lift fmax (as it did 30->90 MHz for the tick).
+
+POWER: Total On-Chip 2.511 W (Dynamic 2.212, Static 0.299), Tj 30.8 C.
+  HONEST LABEL: this is Vivado's VECTORLESS power estimate on the placed/routed design -- grounded in the real
+  netlist, but NOT a wattmeter reading (default toggle rates). A measured number needs the board's on-die
+  power sensors read while running (board is at U-Boot; no Linux up to read them).
+
+CANDIDATES/JOULE -- now grounded in the real (P, f) instead of assumed:
+  P = 2.511 W (above), f = 25 MHz (closed timing; ~38 MHz achievable).
+  compute-peak (one plate, filter = whole batch in 1 clock): 120 * 25e6 / 2.511 ~= 1.2e9 candidates/J
+  sustained (serial 1-wide I/O, sim-measured 0.494 cand/cycle):  0.494 * 25e6 / 2.511 ~= 4.9e6 candidates/J
+  The truth sits between, set by candidate I/O port width (the design lever). At fmax ~38 MHz, scale x1.5.
+  These use a REAL power estimate and REAL closed frequency -- the earlier SIEVE_METRICS.txt numbers were
+  assumed P/f; these supersede them for the one-plate design.
+
+REPRODUCE (board live, Vivado 2026.1 at /tools/Xilinx):
+  source /tools/Xilinx/2026.1/Vivado/settings64.sh
+  # JTAG bring-up: unbind FT4232 iface0 from ftdi_sio + chmod the raw usb node (see kv260 bring-up note)
+  vivado -mode batch -source silicon/scripts/sieve_build.tcl          # synth->impl->bitstream (~7 min)
+  xsdb silicon/scripts/bringup.tcl                                    # start PL clock (mwr 0xFF5E00C0)
+  BITF=silicon/bitstream/sieve.bit LTXF=silicon/bitstream/sieve.ltx CSVOUT=build/silicon/sieve_capture.csv \
+    vivado -mode batch -source silicon/scripts/scan15_capture.tcl     # program + ILA capture
