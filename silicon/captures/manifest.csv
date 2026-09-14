@@ -28,3 +28,4 @@ sweep_50MHz.csv,base-legacy,50MHz,PASS,valid capture not used for edge claim
 sweep_67MHz.csv,base-legacy,67MHz,PASS,valid capture not used for edge claim
 sweep_100MHz.csv,base-legacy,100MHz,PASS,valid capture not used for edge claim
 capture_n8.csv,n8-simd,100MHz,PASS,N=8 SIMD parallel correctness on silicon
+capture_cores.csv,coresident,100MHz,PASS,co-resident 4-CPU self-cert (sigma=C) on silicon
