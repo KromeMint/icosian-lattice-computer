@@ -37,3 +37,5 @@ obj_dir_mag/
 od_sel/
 od_mem/
 od_memb/
+obj_dir/
+silicon/clockInfo.txt

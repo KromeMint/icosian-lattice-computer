@@ -65,3 +65,32 @@ conserved), linear (superposition), phase-bearing, and interferes; coherent mult
   elided.
 - The Hilbert/amplitude layer is the **interferometer** object, deliberately distinct from the exact
   golden-arithmetic compute payload. They are not conflated.
+
+## Abstract route, quantified on the carrier's own contexts (14 SEP 26, later)
+
+Route A was run computationally on the framework's native measurement contexts — the **75 orthogonal
+tetrads** (4D orthonormal bases) of the 600-cell's 60 rays. Scripts: `born_abstract.py`, `born_deep.py`,
+`born_exotic_id.py`. Results, verified (clean SVD gaps), stated honestly:
+
+- **Born is a valid frame function, and it equals the cold route exactly.** `Σ_tetrad (ψ·e)² = 1` for every
+  tetrad and every state (max dev 4.4e-16 = Parseval), and the abstract frame-function value equals the cold
+  `|Re(āb)|²` to 0.0 (in ℝ⁴, `Re(āb)=a·b`, so `(ψ·e)²` *is* the cold overlap). The two routes coincide.
+- **But Gleason's *uniqueness* does NOT close on the finite carrier — and positivity does not rescue it.**
+  The frame functions consistent with all 75 tetrads form an **18-dim** space; the Born density-operator
+  family is only **9** of those dimensions. A positivity LP **exhibits a concrete non-negative, properly
+  normalized measure** (min f≈0, every tetrad-sum = 1) with residual 2.27 off the quadratic family — a
+  genuine **non-Born** probability measure the carrier's contexts fail to exclude. Gleason needs the
+  *continuum* of bases; 75 discrete tetrads under-determine it, even with 0 ≤ f ≤ 1.
+- **KS-uncolorable but Gleason-incomplete — independent facts.** The *same* 75 tetrads admit no {0,1}
+  coloring (contextuality holds, `ks_4d.py`) yet do not force Born. Contextuality YES; Born-uniqueness NO.
+- **The 9-dim non-Born ("exotic") space is not any inverse of Born.** Conjugate/quaternion-inverse, and the
+  left(5)/right(6)/diagonal(30) chiral + lag actions **all preserve the Born↔exotic split** (Born→Born 1.000,
+  Born→exotic 0.000 in every case). The exotic is a **degree-≥6 harmonic** companion (orthogonal to all
+  polynomials of degree ≤4 on the rays) — a higher overtone of the degree-2 Born fundamental, acted on
+  *within* by the chiral/lag machinery, not reached *from* Born.
+
+**Net (sharpening the honest status above):** Route A reconstructs Born as *a* consistent, contextual measure
+that matches the cold value — but **not as the unique one** from the carrier's own finite contexts. So Route A
+is provisional not merely at the "K=ℂ" uniqueness step but already at **Gleason-completeness of the discrete
+context set**, now with an explicit counterexample measure. **Route B (cold `|Re(āb)|²`) is unaffected** — it
+derives Born from the unique invariant inner product directly, with no Gleason dependency, and remains closed.
