@@ -1,0 +1,40 @@
+Benchmark #1 -- candidate-search throughput and candidates/joule.  HONEST SPLIT: what is MEASURED in sim vs
+what is an ESTIMATE that needs the board.  (Discipline: no fabricated silicon numbers -- the corpus itself
+grades all silicon figures ESTIMATE, and the observe fabric, not compute, is the known wall.)
+
+MEASURED (verilator, bit-identical to silicon for exact logic):
+  * The SIEVE pulse is COMBINATIONAL across every resident cell -> the whole batch is filtered by
+    {2,3,5} u {7,11,13} in ONE clock. Compute filter throughput = B candidates / cycle (fully parallel).
+  * The RECURRENCE advances all residues by +1 in one tick (no divisibility recompute): 1 cycle / wheel-step.
+  * Exactness (M0-M3): 0 false negatives; survivors' final test == ground-truth primes (590/590, 92/92).
+  * Current testbench candidate I/O is SERIAL (one seed per cycle) -- a TB artifact, not a compute limit;
+    the honest bottleneck for a streaming sieve is candidate/survivor bandwidth (the observe fabric), which
+    is exactly the wall measured elsewhere -- NOT the filter.
+
+THROUGHPUT MODEL (candidates/second):
+  compute-peak (B-strided streaming, one candidate advanced+filtered per stripe per cycle):
+     R = B * f_clk         [candidates/s]
+  sustained is min(R, survivor-readout-bandwidth). The filter is not the limiter; I/O is.
+
+CANDIDATES/JOULE = R / P_watts.  This needs f_clk and P -- both BOARD figures (timing closure + a Vivado or
+on-board power measurement). Vivado is not installed and the KV260 is off the bus, so the following are
+ESTIMATES with explicit assumptions, NOT measurements:
+
+  assume compute-peak, capacity mode B = 8,640 (72 plates x 120), f_clk = 100 MHz:
+     R = 8,640 * 1e8 = 8.64e11 candidates/s (compute-peak)
+  candidates/joule at a few plausible whole-fabric power points:
+     P = 5 W  ->  ~1.7e11 cand/J     (ESTIMATE)
+     P = 10 W ->  ~8.6e10 cand/J     (ESTIMATE)
+     P = 19 W ->  ~4.5e10 cand/J     (ESTIMATE; 19 W is the corpus's GPU-comparison power point)
+  integrity mode (B = 4,320) halves R (and candidates/J): the price of the free per-node parity.
+
+CAVEATS (load-bearing):
+  * These are COMPUTE-PEAK estimates. Sustained candidates/s is bounded by survivor readout bandwidth, which
+    is unmeasured and is the real ceiling. Do not quote candidates/J as sustained.
+  * f_clk and P are assumed, not measured. Real numbers require STA (timing) + a power report on XCK26.
+  * Wheel-30030 (primes up to 13) leaves composites with least factor > 13 among survivors; the final exact
+    test is off-machine and its cost is NOT in these numbers (it runs on the small survivor set).
+
+WHAT WOULD MAKE IT REAL (M4, board-gated): synthesize one plate on XCK26, close timing (get f_clk), read the
+power report (get P), run a real window, and measure sustained candidates/s including survivor readout. Then
+candidates/J is measured, not estimated.
