@@ -1,0 +1,41 @@
+Q8/phi SEAM — CONFIRMED ON SILICON (xck26 / KV260), forward-vs-inverse interferometer
+=====================================================================================
+
+Readout path: ILA-sweep console (ila_sweep_top.sv), arms frozen at the seed, a fabric FSM sweeps
+lag k = 0..15 over all 120 nodes; the ILA captures {rd_lag, rd_inj, rd_base, node, lag} per (k,node).
+The forward arm at k ticks is measured directly on the die (rd_lag @ lag=k = C^k of the seed). The
+inverse arm is the exact group-inverse of the SILICON-MEASURED tick T (T = the k=1 permutation read
+off the fabric), so the fringe C^k vs C^-k is forward-measured, inverse-exact.
+
+Reproduce (self-contained; sweep_capture_silicon.csv is the on-die capture, machine_init.hex the carrier):
+    python3 interfere_seam.py sweep_capture_silicon.csv    # the forward/inverse seam
+    python3 seam_loops.py     sweep_capture_silicon.csv    # loop partition + self-overlap (loop-symmetric)
+
+RESULT (interfere_seam.py):
+    barrel C^k == iterated silicon tick T^k for k=0..15?  True     # readout self-consistent
+    loops = 4  sizes = [30,30,30,30]     Q8 occupies loop-ids [0,3] # C order-30 orbit structure, framework-exact
+    fold @ k=15  ->  +1.0                                          # C^15 = -1 for BOTH arms => they re-coincide
+                                                                  #   (constructive echo/refocus at the fold, period 15)
+    Q8-loop  fringe alphabet : [-0.809, -0.5, 0.0, 0.309, 0.5, 0.809, 1.0]
+    phi-loop fringe alphabet : [-0.809, -0.5, -0.309, 0.0, 0.309, 0.5, 1.0]
+    ONLY in Q8-loops : [ 0.809]        # = phi/2  = cos 36 deg
+    ONLY in phi-loops: [-0.309]        # = -(phi-1)/2 = cos 108 deg
+    SEAM (alphabet differs by loop-class)? True   sym-diff = [-0.309, 0.809]
+    CONTROL: random 60/60 split differs in 0/200 trials (structural, not an artifact)
+
+READING: the two tick-loops that contain the Q8 sigma-fixed set carry +0.809 and never -0.309; the two
+phi-lane loops carry -0.309 and never +0.809. The seam is the presence/absence of the two golden
+cosines, split exactly by loop-class. The overlap alphabet is otherwise the full 9-value icosahedral
+set {+-1, +-phi/2, +-1/2, +-(phi-1)/2, 0}. This confirms, via an independent trustworthy readout, the
+scalar seam first measured by the two-arms-in-fabric interferometer (interferometer_top.sv).
+
+TRAPS CLEARED (why an earlier pass read a false null):
+  1. pl_clk0 was never brought up (isolation removed, clock left at raw default) -> ILA "slow/no clock".
+     Fix: write the design's own PL0_REF_CTRL value (mwr 0xFF5E00C0 0x01010B02, RPLL/11 ~ 100 MHz),
+     NOT the slow /200 value 0x01043200.
+  2. ILA probe0 was declared 31 bits but the field concat is 32 (7+7+7+7+4) -> the MSB of rd_lag was
+     silently truncated -> vertex labels >= 64 wrapped -> garbage lag arm on the high-index nodes
+     (incl. Q8's 74 and 119) -> a FAKE seam-negative. Fix: probe0 [31:0] and ILA C_PROBE0_WIDTH = 32.
+  3. Wrong observable: the tick C (order 30) does NOT fix Q8 pointwise, so "Q8 invariant across lag"
+     is a meaningless null, and the self-overlap <n|C^k n> is loop-symmetric (both classes carry all
+     9 values). The seam lives in the forward-vs-inverse observable, not self-overlap.

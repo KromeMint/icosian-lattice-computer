@@ -24,8 +24,8 @@ venv/
 
 # ⛔ EVIDENCE LOGS ARE NOT BUILD CRUFT. The *.log rule above exists for Vivado's
 #   working files; silicon/evidence/logs/ holds the committed build and capture
-#   transcripts that back the measured claims. Added 102040Z SEP 26 after four of
-#   Tally's n=8 evidence logs were SILENTLY dropped by the ignore rule.
+#   transcripts that back the measured claims. Added after four of an n=8 evidence-log
+#   set were SILENTLY dropped by the ignore rule.
 !silicon/evidence/logs/*.log
 # ⛑ GENERALISED 112038Z SEP 26 — the single-folder exception above was written for
 #   silicon/evidence/logs/ and then silently ate silicon/two_buffer/logs/ the moment a

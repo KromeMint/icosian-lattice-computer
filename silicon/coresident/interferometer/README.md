@@ -35,7 +35,40 @@ verilator --binary --timing --top-module tb_top -o tb_top_bin \
   tb_top.sv interferometer_top.sv interferometer_unit.sv carrier_tick_inv.sv ../../../rtl/prime_group_tick.sv && ./obj_dir/tb_top_bin
 ```
 
-## Manipulation console + tick_cpu (this milestone)
+## Q8/φ seam — CONFIRMED ON SILICON (this milestone)
+
+The scalar seam is now measured on the die through a trustworthy readout. `ila_sweep_top.sv` is an
+ILA-based readout console: the arms are frozen at the seed and a fabric FSM sweeps `lag k = 0..15`
+across all 120 nodes while the ILA captures `{rd_lag, rd_inj, rd_base, node, lag}`. The forward arm at
+`k` ticks is read directly (`rd_lag@lag=k` = `C^k` of the seed); the inverse arm is the exact
+group-inverse of the **silicon-measured** tick, so the `C^k` vs `C^-k` fringe is forward-measured /
+inverse-exact.
+
+- `interfere_seam.py` — the forward/inverse seam. **Result (on-die capture `sweep_capture_silicon.csv`):**
+  Q8-loops carry **+0.809 (=φ/2) and never −0.309**; φ-lane loops carry **−0.309 (=cos108°) and never
+  +0.809** (symmetric difference = the two golden cosines). **Q8 occupies loop-ids {0,3}** (4 tick-loops
+  of 30 — the order-30 orbit structure, framework-exact), fold @k=15 → **+1.0** (constructive
+  echo/refocus, period 15), `barrel C^k == iterated silicon tick` ✓, **random-split control 0/200**.
+- `seam_loops.py` — loop partition + the self-overlap observable, which is **loop-symmetric** (both
+  classes carry all 9 icosahedral values) — a worked example that the seam is a *forward/inverse*
+  observable, not self-overlap.
+- `SEAM_ON_SILICON.txt` — full result + the three traps cleared to get a trustworthy read (pl_clk0
+  never brought up; a 1-bit `rd_lag` probe truncation that faked a null; the wrong observable).
+
+This confirms, via an independent readout, the scalar seam of the two-arms-in-fabric interferometer.
+
+Reproduce (self-contained — CSV is the on-die capture, `machine_init.hex` the carrier):
+```
+python3 interfere_seam.py sweep_capture_silicon.csv
+python3 seam_loops.py     sweep_capture_silicon.csv
+```
+
+Readout-console build/bringup notes (host paths omitted): build `ila_sweep_top` with an ILA of
+`C_PROBE0_WIDTH=32, C_DATA_DEPTH=2048`; bring `pl_clk0` up to the design value
+(`PL0_REF_CTRL = 0x01010B02`, ~100 MHz) — **not** a slow divider and **not** left at raw default;
+program + `trigger_now` capture, then score with the scripts above.
+
+## Manipulation console + tick_cpu (prior milestone)
 - `tick_cpu.sv` — dynamics CPU: loadable tick-ISA (STEP/LAG/INJECT/READ/JNZ/JZ/HALT) over base+inject
   arms + `lag_barrel` (dialable C^k) + comparator. Sim-verified (fold, identity, injection).
 - `perm_inv_pair.sv` — forward `perm_cpu_v2` + inverse, on-die composition self-cert (W·W^-1=E).
