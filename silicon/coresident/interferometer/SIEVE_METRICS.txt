@@ -11,6 +11,18 @@ MEASURED (verilator, bit-identical to silicon for exact logic):
     the honest bottleneck for a streaming sieve is candidate/survivor bandwidth (the observe fabric), which
     is exactly the wall measured elsewhere -- NOT the filter.
 
+MEASURED SUSTAINED (tb_sieve_stream.sv, 4 windows x 120 = 480 candidates, one plate, serial 1-wide I/O):
+  cycles: seed=484  filter~1/window  readout=480  total=972
+  COMPUTE-PEAK    = 120 candidates / filter-cycle (the whole batch filters in ONE clock; fully parallel)
+  SUSTAINED       = 480 / 972 = 0.494 candidates / cycle   (serial 1-wide seed + full-scan readout)
+  => the ~240x gap between peak and sustained is ENTIRELY candidate I/O (seed 484 + readout 480 vs filter ~4).
+     Widening the port (parallel seed, survivor-only readout, per-plate ports) moves sustained toward peak.
+     The filter is never the limiter -- the observe/load fabric is. (Consistent with the known routing wall.)
+
+RESOURCE (yosys generic synth, INDICATIVE only -- not a Vivado fit): one 120-cell plate ~= 6,842 generic
+  cells, 720 registers, dominated by per-cell mod/compare/mux. A true LUT/fit number needs Vivado (board-
+  gated, not installed). Best available fit evidence: the 72-plate compute fabric already routed at ~36% LUT.
+
 THROUGHPUT MODEL (candidates/second):
   compute-peak (B-strided streaming, one candidate advanced+filtered per stripe per cycle):
      R = B * f_clk         [candidates/s]
@@ -27,6 +39,10 @@ ESTIMATES with explicit assumptions, NOT measurements:
      P = 10 W ->  ~8.6e10 cand/J     (ESTIMATE)
      P = 19 W ->  ~4.5e10 cand/J     (ESTIMATE; 19 W is the corpus's GPU-comparison power point)
   integrity mode (B = 4,320) halves R (and candidates/J): the price of the free per-node parity.
+
+  SUSTAINED FLOOR (measured serial 1-wide I/O, one plate, f=100 MHz): R_sus = 0.494 * 1e8 = 4.9e7 cand/s;
+  at P=10 W -> ~4.9e6 cand/J. The TRUTH lies between this I/O-bound floor and the compute-peak ceiling,
+  set by the candidate I/O port width -- which is the design lever the board run should exercise.
 
 CAVEATS (load-bearing):
   * These are COMPUTE-PEAK estimates. Sustained candidates/s is bounded by survivor readout bandwidth, which
