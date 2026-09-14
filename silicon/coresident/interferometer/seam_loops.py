@@ -18,7 +18,7 @@ def uvec(L):
 U=[uvec(L) for L in verts]
 def ov(a,b): return round(sum(U[a][k]*U[b][k] for k in range(4)),4) if (a<120 and b<120) else None
 
-fn=sys.argv[1] if len(sys.argv)>1 else "sweep_capture.csv"
+fn=sys.argv[1] if len(sys.argv)>1 else "sweep_capture_silicon.csv"
 rows=list(csv.DictReader(open(fn)))
 def col(name):
     for k in rows[0]:

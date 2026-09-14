@@ -12,5 +12,7 @@ tb_cc
 # duplicated ROM tables (canonical copies live in compiler/perm_cpu/tables + silicon/reg_cpu/programs)
 cayley.hex
 inv.hex
-rom_tick.hex
 prog_fact.hex
+# rom_tick.hex is committed here (not ignored): the analysis scripts (gen_dual_ring.py, tiebreak_full.py,
+# order_and_tiebreak.py, perturbative_wave.py, tb_magnitude.sv) open it locally and must reproduce from a
+# clean clone. It is byte-identical to compiler/perm_cpu/tables/rom_tick.hex.
