@@ -1,0 +1,29 @@
+Benchmark #1 -- Wheel-30 residue sieve on the icosian carrier.  M0 (software reference) + M1 (one-plate RTL).
+Native wheel-30 (2,3,5) rides the tick phase (period 30 = the chiral 5x6 clock; phi = n mod 30 = (n mod 2,
+n mod 3, n mod 5) by CRT); carried counters c7,c11,c13 extend the wheel (engineered, not carrier holonomy).
+One TICK increments every residue by +1 (the recurrence -- advance to the next integer, no divisibility
+recompute). Composite marking = a reversible OR into a flag lane (no erasure, respects COH-1). Integrity mode
+= antipodal fold-parity (op_FOLD; demonstrated generically in antipode_mesh). Architecture demonstrator:
+exactness + integrity, NOT a CPU wall-clock claim.  (Per CO: the per-plate-width "impossible" is a PHYSICS
+coherent-null-measurement limit, not a compute limit -- exact digital residues have no null to swamp.)
+
+M0  sieve_ref.py  (python3 sieve_ref.py):
+  1. RECURRENCE  tick == increment-to-next-integer over 200 samples: mismatches=0 -> exact
+  2. SIEVE  window [2,4322) = 4320 candidates
+     wheel-30 (2,3,5) struck 3165 (73% for free); survivors after {2,3,5}u{7,11,13} = 834
+     FALSE NEGATIVES (primes wrongly struck) = 0
+     final test on survivors -> 590 primes; ground-truth primes in window = 590; match = True
+  3. FOLD-PARITY  invariant violations pre-fault=0; post single-cell fault=1 -> DETECTED
+  VERDICT: PASS
+
+M1  sieve_top.sv + tb_sieve.sv  (verilator --binary --timing --top-module tb_sieve -Wno-WIDTH -Wno-UNOPTFLAT
+    -Wno-CASEINCOMPLETE -Wno-BLKANDNBLK --Mdir od_sieve -o sieve tb_sieve.sv sieve_top.sv && ./od_sieve/sieve):
+  M1 SIEVE  candidates [2,122): mark-lane mismatches vs reference = 0; survivors (unmarked) = 30
+  M1 RECURRENCE  after one TICK, phase == (n+1) mod 30 for all cells: mismatches = 0
+  VERDICT: PASS -- RTL sieve mark lane matches the reference bit-for-bit; the tick is the residue recurrence.
+  lint-clean at NCAND=8640 (72 plates) with --unroll-count 20000.
+
+NEXT: M2 integrity-mode RTL (antipodal pairing + fold-parity check + fault injection on the sieve state);
+M3 replicate to 72 plates and run a real window vs ground truth; M4 (gated) the C^15=-I scan-15 hardware
+signing. Corpus tie-in: this builds the reversible update/mark primitive the compute model says is unbuilt,
+exercises the arithmetic (WHAT) tick path via the carried counters, and runs the prescribed fold-parity.
