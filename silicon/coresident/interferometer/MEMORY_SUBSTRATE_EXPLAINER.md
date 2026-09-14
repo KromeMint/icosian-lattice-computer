@@ -40,13 +40,18 @@ address hardware). Per plate the independent, distinguishable dimensions are:
 - **× 30 tick-phases** — the temporal address (the relative radial, tracked alongside a reference, is
   *not* tick-invariant; it sweeps across the cycle, and `tick_cpu` writes it per phase).
 
-Per KV260 (72 plates × 2 sets = **17,280 nodes**, proven routable):
+**Per plate (120 nodes):** ~14 bits/node (routing 7 + radial 7) directly held ≈ **~1.7 kbit**; radial
+trajectory 120 × 30 × 7 ≈ **~25 kbit**.
 
-- **directly-held geometric state:** ~14 bits/node (routing 7 + radial 7) × 17,280 ≈ **~240 kbit**,
-- **radial trajectory** (per-phase, tracked): 17,280 × 30 × 7 ≈ **~3.6 Mbit**,
-- **addressing reach:** ~10⁹–10¹¹ single-cell tuples (nodes × routing × radial × lag/phase),
-- **distinguishable whole-machine configurations:** ~2^(2.4×10⁵) — the config space, far beyond any
-  flat bit-count.
+**Scale-out on one KV260 (proven routable):**
+
+- **72 plates** (36 up + 36 down) = **8,640 nodes** (~36 % LUT): ~121 kbit directly held, ~1.8 Mbit
+  radial trajectory;
+- **144 plates** (the forward+inverse doubling) = **17,280 nodes** (~64 % LUT): ~240 kbit, ~3.6 Mbit;
+- **addressing reach:** ~10⁹–10¹¹ single-cell tuples; distinguishable configurations ~2^(large).
+
+Linear across boards. Recommended build order: prove the full memory on a **single plate** first (that is
+`memory_top`), then replicate to 72.
 
 ## Why it neither competes with BRAM nor is capped by it
 
@@ -66,7 +71,7 @@ This is the load-bearing point, so it is stated carefully:
   bandwidth** — the ~26 Mbit BRAM figure of the part does **not** enter.
 
 The one honest caveat, kept in view: the **live working set** — the carrier state you interface at once
-— is physical (the carrier registers, ~17,280 words, small). And if one *insisted* on a classical
+— is physical (the carrier registers -- a few thousand words per plate, small). And if one *insisted* on a classical
 random-access materialisation of every cell into a flat array, *that copy* would be BRAM-bounded
 (~26 Mbit). But that is not how the geometric memory operates: the native store is the circulating
 carrier plus the golden encoding, whose footprint is the carrier coordinates and whose capacity is the

@@ -36,8 +36,9 @@ simulation is bit-identical to silicon.
 Reach = storage (WHERE = WHAT): the address is the value's own geometric identity.
 
 - Per plate: **120 angular × N_s radial × 30 tick-phases** (N_s = 24 / 47 / 93 at 16 / 32 / 64-bit).
-- Per KV260 (17,280 nodes): **~240 kbit** directly-held geometric state; **~3.6 Mbit** radial
-  trajectory (per-phase); addressing reach ~10⁹–10¹¹; distinguishable configurations ~2^2.4e5.
+- Per plate (120 nodes): ~1.7 kbit directly held, ~25 kbit radial trajectory. Scale-out on one KV260:
+  72 plates (36 up + 36 down) = 8,640 nodes (~121 kbit / ~1.8 Mbit); 144 plates (doubling) = 17,280
+  nodes (~240 kbit / ~3.6 Mbit); addressing reach ~10⁹–10¹¹; distinguishable configurations ~2^(large).
 - **BRAM is not the ceiling.** Persistence is the lossless tick (no cell consumed to keep a value
   alive); the address is the value's identity (no decode/cell spent); the reachable configuration
   space is bounded by golden precision (N_s), the group order (120/plate), the tick period (30), plate
