@@ -1,0 +1,22 @@
+=== each context mutually commuting? (compatible = jointly measurable) ===
+  row0: XI/IX/XX  commute=True
+  row1: IZ/ZI/ZZ  commute=True
+  row2: XZ/ZX/YY  commute=True
+  col0: XI/IZ/XZ  commute=True
+  col1: IX/ZI/ZX  commute=True
+  col2: XX/ZZ/YY  commute=True
+
+=== operator product of each context (eta_c) -- fixed by Q8, nothing fitted ===
+  row0 = +1 I   (XI/IX/XX)
+  row1 = +1 I   (IZ/ZI/ZZ)
+  row2 = +1 I   (XZ/ZX/YY)
+  col0 = +1 I   (XI/IZ/XZ)
+  col1 = +1 I   (IX/ZI/ZX)
+  col2 = -1 I   (XX/ZZ/YY)
+  -> 1 context(s) product to -I: ['col2']  (the magic-square obstruction)
+
+=== THE NUMBER ===
+  classical / noncontextual bound (value-definite, no injection): chi_max = 4
+  framework Q8 operator algebra (contextual): chi = 6
+  gap = 2  -> NO definite +-1 assignment reaches the algebra's value; the
+       Mermin-Peres contradiction is NATIVE to Q8, built with zero injected postulates.
