@@ -114,3 +114,15 @@ with open(os.path.join(HERE,"rom_leftmul.hex"),"w")  as f: f.write("\n".join(f"{
 with open(os.path.join(HERE,"rom_rightmul.hex"),"w") as f: f.write("\n".join(f"{v:02x}" for v in RM)+"\n")
 with open(os.path.join(HERE,"rom_inv.hex"),"w")      as f: f.write("\n".join(f"{v:02x}" for v in inv)+"\n")
 print(f"wrote rom_leftmul.hex, rom_rightmul.hex (14400 each), rom_inv.hex (120)  ident={ident} G5={G5i} G6={G6i}")
+
+# --- CONJUGATION table: CJ[g*120+x] = g*x*g^-1 (the magnitude-preserving inner-automorphism sector = A5) ---
+# CJ[g][x] = (g*x)*g^-1 = RM[g^-1][ LM[g][x] ].  The framework's distinguished chiral sector: fixes the real
+# part (Born/norm invariant), and there are exactly |2I|/|center| = 60 of them (= A5, icosahedral rotations).
+realp=lambda i: gv(Q[i][0])
+CJ=[RM[inv[g]*120 + LM[g*120+x]] for g in range(120) for x in range(120)]
+conjperms={tuple(CJ[g*120:(g+1)*120]) for g in range(120)}
+fixes_real=all(abs(realp(CJ[g*120+x])-realp(x))<1e-9 for g in range(120) for x in range(120))
+assert fixes_real, "conjugation must fix the real part on every node"
+assert len(conjperms)==60, f"expected 60 distinct conjugations (A5), got {len(conjperms)}"
+with open(os.path.join(HERE,"rom_conj.hex"),"w") as f: f.write("\n".join(f"{v:02x}" for v in CJ)+"\n")
+print(f"wrote rom_conj.hex (14400): conjugation sector -- fixes real part={fixes_real}, distinct={len(conjperms)} (=A5, 60)")

@@ -1,0 +1,41 @@
+CHIRAL SECTOR -- what the framework invites, built and sim-verified. The carrier is SO(4)=SU(2)_L x SU(2)_R:
+every motion is a DOUBLE ROTATION (independent left & right angle). Framework-native throughout (exact Z[phi]
+group tables; no floats in the operator path).
+
+chiral_invites.py -- let the carrier show its structure (exact):
+  A) FOLD is chiral: C^15 = G5^15 * q * G6^15 with ord(G5)=5, ord(G6)=6.
+     G5^15 = identity (LEFT closed, 15=3*5); G6^15 = -1 (RIGHT half-turn, 15 mod 6 = 3 = ord6/2).
+     -> the fold's -1 is the left-closure / right-half-turn coincidence.
+  B) PHASE clock factors: the 30 tick-phases are 30 distinct (G5^k, G6^k) pairs = a LEFT(5) x RIGHT(6)
+     product (CRT). The temporal address is a left-clock x right-clock, not one dial.
+  C) MAGNITUDE sector: exactly 60 of the 7200 two-sided ops fix the real part (the Born/norm invariant) --
+     the conjugations q->g*q*g^-1 (inner automorphisms) = |2I|/center = 60 = A5 (icosahedral rotations).
+  INVITATION: left & right are the two chiralities of one double rotation; the tick is their diagonal; the
+  norm-preserving sector is A5 (60 conjugations); the mesh gets a PARITY axis (left<->right) alongside the
+  dual ring's TIME axis (C vs C^-1).
+
+conjugation_cpu (tb_conjugation) -- the distinguished sector as a CPU: one knob g drives q->g*q*g^-1 (A5,
+magnitude-preserving); recall by rotating back; parity mirror = rotate by g^-1.
+  A) recall  ROTATE g=G5 x3 then g^-1 x3 (conj_a.conj_b=conj_ab -> id):  errors=0  self-cert fails=0
+  B) magnitude-preserving: self-cert fails through rotations = 0 (rom_conj asserted to fix Re, 60=A5)
+  C) parity mirror (rotate G5 vs G5^-1=node12):  store differences=110  -> distinct mirror rotations
+  VERDICT: PASS
+
+chiral_mesh (tb_chiral_mesh) -- NP plates of the chiral store, replicated (transport only, self-cert spot unit).
+  NP=4 (480 nodes): seed identity + per-plate marker, 30 diagonal ticks (C^30=I), recall: mismatches=0.
+  lint-elaborates clean at NP=72 (8,640 nodes). Replication is linear (no cross-plate transport wiring).
+
+parity_mesh (tb_parity_mesh) -- the mesh RE-PAIRED as up/down parity mirrors: up conj_g, down conj_{g^-1}.
+  NPAIR=2 (4 plates): MIRROR after 2 rotations up vs down differ 110/120 (opposite handedness);
+  RECALL after 5 rotations (ord conj_G5) all plates == identity seed, mismatches=0.  lint clean at NPAIR=36
+  (72 plates = 36 up + 36 down).  VERDICT: PASS.
+
+Reproduce:
+  python3 gen_chiral.py        # + rom_conj.hex (14400): conjugation sector, fixes Re, 60=A5
+  python3 chiral_invites.py
+  verilator --binary --timing --top-module tb_conjugation  -Wno-WIDTH -Wno-UNOPTFLAT -Wno-CASEINCOMPLETE \
+    -Wno-BLKANDNBLK --Mdir od_conj  -o conj  tb_conjugation.sv conjugation_cpu.sv magnitude_cpu.sv ../../../rtl/golden_mul.sv && ./od_conj/conj
+  verilator --binary --timing --top-module tb_chiral_mesh  -Wno-WIDTH -Wno-UNOPTFLAT -Wno-CASEINCOMPLETE \
+    -Wno-BLKANDNBLK --Mdir od_cmesh -o cmesh tb_chiral_mesh.sv chiral_mesh.sv && ./od_cmesh/cmesh
+  verilator --binary --timing --top-module tb_parity_mesh  -Wno-WIDTH -Wno-UNOPTFLAT -Wno-CASEINCOMPLETE \
+    -Wno-BLKANDNBLK --Mdir od_pmesh -o pmesh tb_parity_mesh.sv parity_mesh.sv && ./od_pmesh/pmesh
