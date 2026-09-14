@@ -1,0 +1,8 @@
+memory_top -- integrated programmable geometric memory. Carrier word-store circulated by C
+(persistent, C^30=I); select-addressed (bank,cel)->node; INJECT write, RUN circulate, READ recall;
+magnitude_cpu self-cert. Reproduce: verilator --binary --timing --top-module tb_memory -o memb \
+  tb_memory.sv memory_top.sv magnitude_cpu.sv ../../../rtl/golden_mul.sv && ./obj_dir/memb
+
+memory_top: wrote 12 values, circulated 30 ticks (C^30=I), recalled at same addresses.
+  recall errors = 0   self-cert (in_alph) fails = 0
+  VERDICT: PASS -- write / persist-through-circulation / recall, memory in the geometry
