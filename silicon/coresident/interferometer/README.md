@@ -34,3 +34,16 @@ verilator --binary --timing --top-module tb_interferometer -o tb_vsim \
 verilator --binary --timing --top-module tb_top -o tb_top_bin \
   tb_top.sv interferometer_top.sv interferometer_unit.sv carrier_tick_inv.sv ../../../rtl/prime_group_tick.sv && ./obj_dir/tb_top_bin
 ```
+
+## Manipulation console + tick_cpu (this milestone)
+- `tick_cpu.sv` — dynamics CPU: loadable tick-ISA (STEP/LAG/INJECT/READ/JNZ/JZ/HALT) over base+inject
+  arms + `lag_barrel` (dialable C^k) + comparator. Sim-verified (fold, identity, injection).
+- `perm_inv_pair.sv` — forward `perm_cpu_v2` + inverse, on-die composition self-cert (W·W^-1=E).
+- `coresident_complex.sv` — four CPUs (perm pair + tick_cpu + reg_cpu) on one top, one 32-bit
+  `status` word. **On silicon: status=0x3c3c6aed, bit-exact to sim, all verdicts correct, <5% LUT.**
+- `manip_top.sv` — VIO-driven manipulation datapath (lag/inject/run/reset + addressed sampler
+  rd_node->rd_base/inj/lag) for an interactive console (`manip_console.tcl`) + off-chip
+  `fringe_score.py`. Datapath sim-sound; ⚠ the live VIO readout is blocked on a Vivado 2026.1 VIO
+  IP width bug (synthesized probe widths != requested, migrates by index, segfaults on association) —
+  reliable readout is via ILA (as used for the co-resident + scalar-seam captures). Console
+  build/drive scripts live in the KV260 run folder.
