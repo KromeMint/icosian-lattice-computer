@@ -1,0 +1,5 @@
+encode check: img[0]=49434f53 ('ICOS')
+  recalled message: "ICOSIAN MEMORY LIVES IN THE GEOMETRY AND PERSISTS THROUGH THE FOLD  "
+memory_top BIG: 120 x 32-bit image, 90 ticks (3 periods), recalled.
+  bit-exact recall errors = 0   self-cert fails = 0
+  VERDICT: PASS -- larger + complex data stored and recalled through the geometry
