@@ -68,6 +68,35 @@ Readout-console build/bringup notes (host paths omitted): build `ila_sweep_top` 
 (`PL0_REF_CTRL = 0x01010B02`, ~100 MHz) — **not** a slow divider and **not** left at raw default;
 program + `trigger_now` capture, then score with the scripts above.
 
+## Quantum-like battery (geometric-phase analogs) — on silicon
+
+`quantum_like_battery.py` (+ `inject_decoherence.py` for T6, `inject_sweep_top.sv` its bitstream) runs
+six geometric-phase analogs off the trustworthy captures — **not** quantum benchmarks (no qubits, so no
+T2/XEB/Quantum-Volume/Bell). Each carries a firing negative control. See `BATTERY_ON_SILICON.txt`.
+
+- **T1 Ramsey** — fringe visibility full & equal (0.905) = coherent, non-decaying; the seam is
+  *spectral* (Q8↔+0.809/never −0.309; φ↔−0.309/never +0.809), control 0/200.
+- **T2 Rabi** — the tick as drive; each node oscillates with period 15, traces carry the seam.
+- **T3 Hahn echo** — global fold refocus (all nodes → +1 at k=15); control k=7 has 4 values.
+- **T4 Holonomy** — zero decay (period-15 exact repeat, C³⁰=I closure) — geometric, no envelope.
+- **T5 Fidelity** — the on-die self-cert status word (exact, 1024/1024).
+- **T6 Decoherence** — on-die inject path: a fault is confined to its injection node's tick-loop
+  (Q8-class vs φ-class), cross-seam leakage 0.
+
+## 72-plate dual-ring consensus machine — on silicon
+
+The real architecture: **36 forward-ring plates (C) + 36 inverse-ring plates (C⁻¹)** cross-linked at the
+Q8 seams, testing the framework flow **apply → agree → tiebreak → advance**. Both rings are clean
+permutations (no hardcoded arbiter); the cross-links are read taps, so the tiebreak is left to emerge
+from measurement. `gen_dual_ring.py` emits `coupled_ring_fwd.sv`/`coupled_ring_inv.sv` (F∘I=identity
+verified); `consensus_top.sv` is the readout; `consensus_seam.py` scores it. See `CONSENSUS_ON_SILICON.txt`.
+
+- Routes at **40.7% LUT, 0 failed nets**.
+- **The C¹⁵ fold survives the coupling:** forward and inverse rings re-agree at all 144 seams **only at
+  t=0 and t=15**, globally and exactly (control 0/200) — the fold is the consensus/advance point.
+- σ-fixed/Q8 uniquely arbitrates **14.3%** of per-seam contests; the full per-seam rule is open (this
+  observable reads only 4 Q8 taps).
+
 ## Manipulation console + tick_cpu (prior milestone)
 - `tick_cpu.sv` — dynamics CPU: loadable tick-ISA (STEP/LAG/INJECT/READ/JNZ/JZ/HALT) over base+inject
   arms + `lag_barrel` (dialable C^k) + comparator. Sim-verified (fold, identity, injection).

@@ -1,0 +1,32 @@
+72-PLATE DUAL-RING CONSENSUS MACHINE — on silicon (xck26 / KV260)
+=================================================================
+Architecture: 36 forward-ring plates (tick C) + 36 inverse-ring plates (C^-1), same per-plate identity
+seed, cross-linked at the Q8 seams (ring seam routes 12 nodes/plate to the next plate). Both rings are
+CLEAN permutations (no hardcoded arbiter); the forward<->inverse cross-links at the Q8 seams are READ
+taps, so the tiebreak rule is left to EMERGE from measurement. F o G = identity verified in the
+generator (gen_dual_ring.py). One-shot contest injected on the forward ring at t=0.
+Fit: 40.7% LUT, 26.7% FF, 0 failed nets. Reproduce: python3 consensus_seam.py
+
+Tested framework flow (CO):  apply | agree -> tiebreak | advance
+  apply   = the tick (both rings advance one C / C^-1 per tick).
+  agree   = forward value == inverse value at a Q8 seam tap.
+  tiebreak= where they differ (the contest); which value should advance.
+  advance = re-reach consensus and continue.
+
+RESULT (consensus_seam.py, taps {0,58,61,119} x 36 pairs x ticks 0..29):
+  AGREE vs t: full agreement (144/144 seams) at t=0 AND t=15 ONLY; 0/144 at every tick between.
+              -> the C^15 FOLD SURVIVES the ring coupling: the whole 72-plate array re-synchronizes
+                 globally and exactly at the fold, period 15. CONTROL (random label-shuffle) reproduces
+                 the two full-agreement ticks in 0/200 trials -> structural.
+  CONTEST:    all 36 pairs disagree at every intermediate tick (the tiebreak-needed regime is real
+              and everywhere between folds).
+  TIEBREAK:   the sigma-fixed / Q8 rule UNIQUELY decides 576/4032 = 14.3% of per-seam contests (exactly
+              where one side's value is Q8; symmetric 288 fwd / 288 inv). The other 85.7% are neither-Q8,
+              so "sigma-fixed wins" is NOT the complete per-seam rule. UNRESOLVED by this observable
+              (only 4 Q8 taps read) -- next: read the full seam set + other candidate rules.
+
+READING: on the real architecture the machine does not need a per-seam arbiter to stay consistent --
+the FOLD globally re-synchronizes forward and inverse every 15 ticks. That reframes self-CERTIFICATION
+as self-CORRECTION anchored on the fold: apply -> (disagree) -> advance-to-fold -> consensus. The
+"advance/agree" half is measured and control-verified; the full per-seam "tiebreak" rule is partial and
+open. Honest status tracked, not asserted.

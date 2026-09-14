@@ -1,0 +1,29 @@
+QUANTUM-LIKE BATTERY — geometric-phase analogs on silicon (xck26 / KV260)
+=========================================================================
+NOT quantum benchmarks: no qubits, so NO T2/XEB/Quantum-Volume/Bell. These are geometric-phase
+analogs on the exact icosian substrate. Forward arm C^k is MEASURED on the die (ILA sweep); the
+inverse arm C^-k is the exact group-inverse of the silicon-measured tick. Each test carries a firing
+negative control. Reproduce: python3 quantum_like_battery.py   (+ inject_decoherence.py for T6)
+
+T1 RAMSEY   fringe visibility (contrast) Q8-loops=0.9045, phi-loops=0.9045 -> full & equal = coherent,
+            non-decaying. SPECTRAL SEAM: Q8 carries +0.809 (frac .125)/never -0.309; phi carries
+            -0.309/never +0.809. CONTROL 0/200. (coherence full; the seam is a spectral feature.)
+T2 RABI     the tick as the drive; each node's fringe oscillates over k, period 15; the traces
+            themselves carry the seam (a Q8 node hits +0.809, a phi node hits -0.309).
+T3 HAHN ECHO fold @k=15 refocus: all 120 nodes -> +1 (single value = global refocus); CONTROL non-fold
+            k=7 has 4 distinct values (no refocus). C^15=-1 sends both arms to -q -> they re-coincide.
+T4 HOLONOMY period-15 exact-repeat max deviation over 2 periods = 0.0; C^30=I closure holds for all
+            nodes. Geometric non-decay: unlike a T2 envelope, there is none, ever.
+T5 FIDELITY on-die self-cert (co-resident complex) status word 0x3c3c6aed, 1024/1024 identical,
+            bit-exact to sim -> process fidelity exact (1.0).  [separate capture]
+T6 DECOHERENCE (inject_decoherence.py, on-die inject path exercised): a one-shot fault injected at
+            t=0->1; per class the fault is CONFINED to its injection node's tick-loop -- inject at Q8
+            node 60 -> footprint stays in Q8-class loop-id 3; inject at phi node 65 -> phi-class
+            loop-id 2; cross-seam leakage 0 (built-in control). Honest edge: single-carrier statement
+            (seam as BOUNDARY); cross-PLATE spanning is a coupled-array property (see CONSENSUS_ON_SILICON).
+
+READING: the fringe is fully coherent (full visibility) AND geometric (zero decay) -- T1+T4 together
+are the geometric-phase signature: contrast that never dephases. The Q8/phi seam is spectral (which
+quantized values appear), and faults respect it. This is a classical geometric-phase layer, honestly
+scoped -- the framework's quantum-holonomic content is a derived destination a genuinely quantum test
+would have to earn; it is not claimed here.
