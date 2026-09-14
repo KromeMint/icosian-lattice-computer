@@ -23,7 +23,17 @@ M1  sieve_top.sv + tb_sieve.sv  (verilator --binary --timing --top-module tb_sie
   VERDICT: PASS -- RTL sieve mark lane matches the reference bit-for-bit; the tick is the residue recurrence.
   lint-clean at NCAND=8640 (72 plates) with --unroll-count 20000.
 
-NEXT: M2 integrity-mode RTL (antipodal pairing + fold-parity check + fault injection on the sieve state);
-M3 replicate to 72 plates and run a real window vs ground truth; M4 (gated) the C^15=-I scan-15 hardware
-signing. Corpus tie-in: this builds the reversible update/mark primitive the compute model says is unbuilt,
+M2  tb_sieve_integrity.sv  (two mirrored planes UP + antipodal DOWN, reuses sieve_top):
+  M2 FOLD-PARITY (pre-fault): up==down violations = 0 -> mirror holds
+  M2 FOLD-PARITY (post single-cell fault on down cell 50): violations = 1 -> DETECTED
+  VERDICT: PASS -- integrity-mode sieve: mirrored planes, fold-parity holds clean and catches a single-cell fault.
+
+M3  tb_sieve_scale.sv  (end-to-end RTL at NCAND=480 = 4 plates, checked vs a ground-truth primality oracle):
+  M3 SCALE  window [2,482) = 480 candidates (RTL, 4 plates)
+     survivors=97  ground-truth primes=92  survivors-that-are-prime=92  false negatives=0
+  VERDICT: PASS -- RTL sieve at scale: zero false negatives, off-machine test on survivors recovers every prime.
+  (the 97-92 = 5 extra survivors are composites whose least prime factor > 13 -- resolved by the final test.)
+
+NEXT: M4 (board-gated) the C^15=-I scan-15 hardware-signing testbench; on-silicon run when the board returns.
+Corpus tie-in: this benchmark builds the reversible update/mark primitive the compute model says is unbuilt,
 exercises the arithmetic (WHAT) tick path via the carried counters, and runs the prescribed fold-parity.
