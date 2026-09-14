@@ -56,12 +56,39 @@ BITF=$PWD/bitstream/sieve72.bit LTXF=$PWD/bitstream/sieve72.ltx \
   vivado -mode batch -source scripts/scan15_capture.tcl              # program + ILA capture
 ```
 
-# Honest status / what is NOT yet here
+# Measured on the placed/routed design (xck26)
 
-- **Functional exactness: done** (count=2307, chk=0x0b42, done=1, bit-exact).
-- **Power / timing / candidates-per-joule: NOT yet computed** for the 72-plate — that is the next step,
-  from the impl reports (`build/vivado/reports/sieve72_*.rpt`), scaled like the one-plate figures
-  (~1.2×10⁹ candidates/J compute-peak, ~4.9×10⁶ sustained, at a measured P and closed f). This note will
-  be updated with the measured 72-plate numbers.
+**Utilization (impl):**
+
+| Resource      | Used   | Avail   | %     |
+|---------------|--------|---------|-------|
+| CLB LUTs      | 11,802 | 117,120 | 10.1  |
+| CLB Registers | 23,038 | 234,240 |  9.8  |
+| Block RAM     |  1 tile|     144 |  0.69 |
+| DSP           |  0     |   1,248 |  0.0  |
+
+The 72-plate costs **~3.2× the one-plate's 3.1% LUT — not 72×**: the resource scaling is **sublinear**
+(lean self-seed cells + constant-folded / shared wheel logic), the concrete payoff of the geometry.
+
+**Timing:** all constraints met at the constrained **24.8 MHz** (period 40.312 ns) with **+32.4 ns worst
+setup slack** → critical path ≈ 7.9 ns → **fmax ≈ 126 MHz achievable** (unpipelined). The sequential
+reduction removed the long combinational path that capped the one-plate at ~38 MHz.
+
+**Power:** **2.517 W** total on-chip (2.217 dynamic / 0.299 static), Tj 30.8 °C.
+*Honest label:* Vivado **vectorless** estimate (default toggle rates) — grounded in the real netlist,
+**not a wattmeter**. A measured number needs the board's on-die INA sensors (board at U-Boot; no Linux up).
+
+**Candidates / joule** (N = 8,640, P = 2.517 W):
+
+- **Compute-peak** (whole batch filtered in one SIEVE clock): 8640 × 24.8×10⁶ / 2.517 ≈ **8.5×10¹⁰ cand/J**
+  — ~72× the one-plate's 1.2×10⁹.
+- **Sustained** (~1 cand/cycle over the serial reduction readout): ≈ **9.9×10⁶ cand/J** — the honest,
+  I/O-bound figure; the compute-peak assumes the batch, not the readout.
+- At the achievable ~126 MHz (5× the constrained clock): scale ~5× → ~4.3×10¹¹ peak / ~5×10⁷ sustained.
+
+# Honest status
+
+- **Functional exactness: done** — count=2307, chk=0x0b42, done=1, bit-exact to reference over 8,640 candidates.
+- **Power is an estimate, not a measurement** (see label above); the sustained candidates/J is the honest headline.
 - Build hardening note: this build completed through a host memory event that bottomed at 164 MiB of
   headroom; the synth process was protected and rode it out. No cgroup wrap was used.
