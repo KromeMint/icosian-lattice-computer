@@ -29,7 +29,7 @@ only timing / power / physical execution are board-gated.
 | **Persistent memory substrate** (write → circulate → recall) | **verified in sim** | bit-exact recall after C³⁰=I; a 120-word × 32-bit image + ASCII message over 3 periods |
 | **Chiral sector** SU(2)_L × SU(2)_R | **verified in sim** | 7200 two-sided ops; the magnitude-preserving sub-sector is A₅ (60 conjugations) |
 | **Fold-parity ECC** (free per-node integrity) | **verified in sim** | antipodal `q ↔ −q` invariant holds every tick; single-cell faults detected |
-| **Benchmark #1** — wheel-30 residue sieve | **verified in sim** | exact vs an independent primality oracle (0 false negatives); native residues ride the tick |
+| **Benchmark #1** — wheel-30 residue sieve | **verified on silicon** | KV260/xck26: ILA mark-bitmap bit-exact to sim, 30/30 survivors; 3.1% LUT, timing MET @25 MHz (fmax ~38), 2.51 W |
 | **Capstone** — WHERE = WHAT on one C | **verified in sim** | golden datums transported by the arithmetic tick; value folds at t=15, recalls at t=30 |
 | A programmable machine (register ISA + control flow) | **runs in emulation** | factorial / fibonacci on the golden ALU |
 | A declarative exact-algebra language (PRIME) | **runs in emulation** | x²=1+x → φ, quadratics, √2, exactly |
