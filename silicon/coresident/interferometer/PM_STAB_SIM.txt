@@ -1,0 +1,7 @@
+Peres-Mermin measurement in RTL (verilator sim; board down). 2 qubits = 2 layers;
+inject = measurement back-action. Reproduce: verilator --binary --timing --top-module pm_stab \
+  -o pm_stab_bin pm_stab.sv && ./obj_dir/pm_stab_bin
+
+PM eta signs: 1 1 1 1 1 -1
+chi  (back-action ON,  inject=collapse) = 6   [expect 6]
+chi  (value-definite control, no update) = 4   [expect <=4]

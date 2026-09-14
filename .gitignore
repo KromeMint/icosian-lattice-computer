@@ -32,3 +32,4 @@ venv/
 #   new milestone used a new directory. Caught by `git check-ignore` at the pre-push gate,
 #   not by noticing. Any silicon/**/logs/ directory is committed evidence, not build cruft.
 !silicon/**/logs/*.log
+obj_dir_pm/
