@@ -38,7 +38,7 @@ def lagvec(dA,dB):
     nA=nds(dA);nB=nds(dB)
     return [sum(dot(nA[i],Ck[k][nB[i]]) for i in range(32))/32.0 for k in range(30)]
 def flip(m,p): return bytes(mb^(1<<(p%8)) if k==p//8 else mb for k,mb in enumerate(m))
-random.seed(909); NB=128; N_tr=400; N_te=4000
+random.seed(31337); NB=128; N_tr=400; N_te=4000
 print(f"'HASH & RELATE' <R=8: classify which of {NB} input bits flipped from the golden lag-signature. baseline=1/{NB}={100.0/NB:.2f}%")
 print(f"{'R':>3} {'accuracy':>9} {'x baseline':>11}")
 for R in [2,4,6,8,64]:
