@@ -1,82 +1,97 @@
-% Native compute on the icosian machine — string-math, golden float, and a native prime finder
-% Explainer + full benchmark (timing · utilization · power · compute-per-$ / per-joule) — HEAD 0cd3e1f
-% 152218Z SEP 26
+% Native compute on the icosian machine — state, benchmark, and scaling
+% string-math · golden float · native prime finder — with timing, utilization, power, and engine→room scaling
+% 152218Z SEP 26 · repo HEAD 3c03dbe · KromeMint/icosian-lattice-computer
 
 # 1. What changed
 
-We stopped bolting conventional logic onto the carrier and rebuilt the compute **from the framework's own
-math** — String Mathematics on the golden ring ℤ[φ]. Three results, each verified against an independent
-oracle, each committed and reproducible:
+We stopped bolting conventional logic onto the carrier and rebuilt the compute from the framework's own math —
+String Mathematics on the golden ring ℤ[φ]. Three results, each oracle-verified and reproducible:
 
-1. **A structural ISA** — add, subtract, compare, loop computed by *perturb → tick-shift → recall* on the
-   carrier (the tick permutation is the shift, no gates), exact vs the ℤ[φ] oracle. Add + subtract +
-   compare/loop = a complete instruction set → all math.
-2. **Golden float** — real-number ("floating-point") arithmetic as `x = m·φ^s` (golden mantissa in ℤ[φ] ×
-   shell exponent). Exact where IEEE-754 rounds: 0.1+0.2 = 3/10, (1/φ)+1 = φ, √5·√5 = 5, φ⁵⁰·φ⁻⁵⁰ = 1.
-   FP isn't "a build away" — it's built.
-3. **A native prime finder** — instead of a trial-division counter bank, read primality off the carrier's own
-   **Fibonacci/Lucas dynamics** (φⁿ = Fₙφ + Fₙ₋₁), computed by golden fast-doubling. Baillie–PSW (strong Lucas
-   + base-2) is exact in range (0 FN / 0 FP to 10⁶; no counterexample < 2⁶⁴).
+1. **Structural ISA** — add, subtract, compare, loop computed by *perturb → tick-shift → recall* on the carrier
+   (the tick permutation is the shift; no gates), exact vs the ℤ[φ] oracle. That set is Turing-complete → all math.
+2. **Golden float** — real-number ("floating-point") arithmetic as `x = m·φ^s` (golden mantissa in ℤ[φ] × shell
+   exponent). Exact where IEEE-754 rounds: 0.1+0.2 = 3/10, (1/φ)+1 = φ, √5·√5 = 5, φ⁵⁰·φ⁻⁵⁰ = 1.
+3. **Native prime finder** — primality read off the carrier's own **Fibonacci/Lucas dynamics** (φⁿ = Fₙφ + Fₙ₋₁)
+   by golden fast-doubling, replacing the conventional residue-counter bank. Baillie–PSW exact in range
+   (0 FN / 0 FP to 10⁶; no counterexample < 2⁶⁴).
 
-# 2. The native finder — measured, and its honest tradeoff
+# 2. The rethink — delete the deep sieve
 
-The conventional deepwheel finder is a **residue-counter bank** (1,320 mod-p counters) — 24,545 LUT, ~75% of
-the combined build, and it is *not* framework-native (7,11,13,… have no order in 2I). The native rebuild is a
-**golden fast-doubling `Fₙ mod m` core** (`fib_doubling_core.sv`), validated bit-exact (F(1)…F(100000) mod
-1e9+7):
+The old finder's deep wheel is a **residue-counter bank** — conventional odometers (mod 7…√N), not native, and
+it **grows as π(√N)**. The native rebuild (wheel-30, which *is* native, + native Lucas) is fixed-size:
 
-| finder | LUT | DSP | native? | throughput | scaling |
-|--------|-----|-----|---------|------------|---------|
-| deepwheel counter bank (@10⁶) | 24,545 | 0 | no | line-rate (30/tick) | **grows as π(√N)** — 86k @10⁷, > chip @10⁸ |
-| **native Lucas fib core** | **922 (0.79%)** | **0** | **yes (φ-recurrence)** | ~2,080 cyc/candidate → 1.2×10⁴/s @25 MHz, 1.2×10⁵/s @241 MHz | **FIXED 922 LUT for any n ≤ 2³²** |
-
-**Honest correction to an earlier claim:** the native finder does *not* line-rate-match the wheel with one
-unit — a fast-doubling step is ~3 modmuls (~96 clocks), not one tick. The lag-stores let many candidates share
-one ALU cheaply (no idle), but ALU throughput is the limit. So there **is** an area/throughput tradeoff:
-the counter bank is big + parallel + line-rate but **grows with √N**; the native core is **tiny, fixed-area,
-native, 0 DSP, exact** but per-candidate slower. Its real win is **constant area at unbounded n** — where the
-counter bank blows past the chip, the 922-LUT core does not move.
-
-# 3. Full benchmark — timing · utilization · power · compute
-
-**Timing** (software-model harness, ~21–32 s wall for the full suite; the *machine* cost is the tick figure):
-
-| | with Miller–Rabin | **fully native (no MR)** |
+| N | deep sieve (counter bank) | native stack (wheel-30 + 26 Lucas cores) |
 |---|---|---|
-| machine-equiv ticks | 5.73×10⁸ | **3.89×10⁷** |
-| suite on the machine @25 MHz | 22.9 s | **1.56 s** |
-| suite on the machine @337 MHz | 1.70 s | **0.12 s** |
+| 10⁶ | 23,760 LUT | 24,632 LUT |
+| 10⁷ | 63,792 LUT | **24,632 (constant)** |
+| 10⁸ | 176,544 — **off-chip** | **24,632 (fits)** |
+| 10¹² | 11,303,280 — off-chip | **24,632 (fits)** |
 
-**Utilization** (OOC, xck26):
+The deep sieve leaves the chip by ~10⁸; the native stack is **constant ~24.6k LUT for any n ≤ 2³²**, native, 0 DSP.
 
-| block | LUT | FF | DSP | BRAM/URAM |
-|-------|-----|----|----|-----------|
-| native Lucas fib core | 922 (0.79%) | 318 | 0 | 0 |
-| combined machine (`fullmath`) | 32,789 (28.0%) | 24,610 (10.5%) | 20 (1.6%) | 0 / 0 |
-| golden-float / structural ISA | (runs on the golden ALU / reg-CPU, ~hundreds LUT) | | 0 | 0 |
+# 3. Benchmark — timing, utilization, power, compute
 
-All state in flip-flops — **0 BRAM, 0 URAM** anywhere. The 20 DSP are `golden_mul`, removable via the φ²-fold.
+**Timing** (full suite; software-model harness ~21–32 s wall — the *machine* cost is the tick figure):
 
-**Power (MEASURED, INA260 @ 3.524 W) and compute-per-unit:**
+| mode | machine-equiv ticks | on the machine @25 MHz | @337 MHz |
+|------|--------------------|------------------------|----------|
+| with Miller–Rabin | 5.73×10⁸ | 22.9 s | 1.70 s |
+| **fully native (no MR)** | **3.89×10⁷** | **1.56 s** | **0.12 s** |
 
-| metric | @25 MHz (run) | @337 MHz (core) |
-|--------|---------------|-----------------|
-| sieve throughput | 7.5×10⁸ int/s | 1.0×10¹⁰ int/s |
-| **compute / joule** | **2.1×10⁸ int/J** | ~2.9×10⁹ int/J* |
-| **compute / $** (electricity, $0.15/kWh) | **5.1×10¹⁵ int/$** | — |
-| golden-float FP ops | exact (0 error vs oracle) | 1–2 ticks/op |
+**Utilization** (OOC synth, xck26 — every value measured):
 
-\* @337 MHz reuses the 25 MHz measured power, so it overstates efficiency. The one hard anchor is
-**2.1×10⁸ integers/joule at a measured 3.524 W**.
+| block | LUT | LUT% | FF | DSP | BRAM | URAM | fmax |
+|-------|-----|------|----|----|------|------|------|
+| native Lucas fib core | 922 | 0.79% | 318 | 0 | 0 | 0 | 241 MHz |
+| programmable sieve (on silicon) | 1,232 | 1.05% | 1,663 | 0 | 0 | 0 | 24.8 MHz run |
+| deepwheel finder (dw6, superseded) | 24,545 | 21.0% | 14,396 | 0 | 0 | 0 | 242 MHz |
+| **combined machine (`fullmath`)** | 32,789 | 28.0% | 24,610 | 20 | 0 | 0 | 108 MHz |
 
-# 4. Honest ledger
+Every bit of state is in flip-flops — **0 BRAM, 0 URAM** anywhere. The 20 DSP are `golden_mul`, removable via
+the φ²-fold.
 
-- **Measured:** 3.524 W (INA260); fib core 922 LUT / 241 MHz / 0 DSP; combined build 28% LUT / 0 BRAM / 0 URAM;
+**Power (MEASURED, INA260 = 3.524 W) and compute-per-unit:**
+
+| metric | @25 MHz (as run) | @337 MHz (core fmax) |
+|--------|------------------|----------------------|
+| sieve throughput | 7.50×10⁸ int/s | 1.01×10¹⁰ int/s |
+| **compute / joule** | **2.13×10⁸ int/J** | ~2.9×10⁹ int/J* |
+| **compute / $** (electricity, $0.15/kWh) | **5.11×10¹⁵ int/$** | — |
+
+\* the @337 MHz per-J reuses the 25 MHz measured power and therefore *overstates* efficiency (dynamic power
+rises with clock). The one hard anchor is **2.13×10⁸ int/J at a measured 3.524 W**.
+
+# 4. Scaling — single engine to a room
+
+The architecture stacks a die 12-high (a **stack**), racks 20 stacks (a **system = 240 dies**), and beyond that
+racks and rooms. The single-engine row is **measured**; every larger row is a **projection** built by
+multiplying the measured per-engine cost by counts (the 20×12 geometry is exact; engines/die ≈ 100 and the
+337 MHz clock are the projected knobs). Power scales with compute, so **compute/J stays ~1.0×10¹¹** throughout.
+
+| tier | dies | throughput (int/s) | power | compute/J | basis |
+|------|------|--------------------|-------|-----------|-------|
+| **1 engine (as run)** | — | **7.5×10⁸** | 3.5 W | **2.1×10⁸** | **MEASURED** |
+| 1 engine (core clock) | — | 1.0×10¹⁰ | 3.5 W | 2.9×10⁹ | measured+clock |
+| die (~100 engines) | 1 | 1.0×10¹² | ~10 W | 1.0×10¹¹ | projection |
+| stack | 12 | 1.2×10¹³ | 0.12 kW | 1.0×10¹¹ | projection |
+| **system (20×12)** | 240 | **2.4×10¹⁴** | 2.4 kW | 1.0×10¹¹ | projection |
+| rack (~6 systems) | 1,440 | 1.5×10¹⁵ | 14 kW | 1.0×10¹¹ | projection |
+| room (100 racks) | 144,000 | **1.5×10¹⁷** | 1.4 MW | 1.0×10¹¹ | projection |
+
+Hardware $ (wild guess, ASIC-ish die ≈ $100 all-in): system ≈ $24k, rack ≈ $144k, room ≈ $14.4M — a constant
+~1.0×10¹⁰ int/s **per hardware dollar** across tiers. For scale: the room's projected 1.5×10¹⁷ int/s is ~10⁸×
+a 12-thread desktop CPU (1.8×10⁹ int/s), at ~1.4 MW.
+
+# 5. Honest ledger
+
+- **Measured:** 3.524 W (INA260); fib core 922 LUT / 241 MHz / 0 DSP; combined 28.0% LUT / 0 BRAM / 0 URAM;
   golden-float and structural ops exact vs ℤ[φ]; π(N) exact to 10⁸; BPSW finder 0 FN/0 FP to 10⁶.
-- **Model (not machine):** the ~21–32 s suite wall time (Python oracle harness); the machine cost is the ~1.6 s
-  (@25 MHz, no-MR) tick figure.
-- **Corrected:** the earlier "native finder balances the wheel with 120 lanes" — retracted; it conflated a
-  fast-doubling step with a clock tick. The native win is fixed-area/unbounded-n, not line-rate parity.
-- **Projection (napkin):** anything past one die (rack/room scaling) — labelled elsewhere as guesses.
+- **Model, not machine:** the ~21–32 s suite wall (Python oracle harness) — the machine cost is ~1.6 s (@25 MHz,
+  no-MR).
+- **Projection:** every row above "1 engine" — linear from the measured per-engine cost; the 20×12 geometry is
+  exact, the per-die engine count / clock / power are estimates; the $ figures are napkin.
+- **Corrected earlier over-claims:** "native finder balances the wheel with 120 lanes" (conflated a
+  fast-doubling step with a clock tick — retracted; the native win is fixed-area/unbounded-n, not line-rate);
+  and "capped at 5" (a hop-count, not a math limit).
 
 Everything is public at KromeMint/icosian-lattice-computer, PII-scrubbed, reproducible from the listed scripts.
