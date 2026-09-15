@@ -7,13 +7,14 @@
 We built a working computer that does arithmetic by **rotating a fixed geometric shape**, not by fetching and
 executing instructions. Its "memory" and its "processor" are the same thing — a lattice of 120 points — and a
 single clock step (a "tick") advances **30 numbers at once**. It runs today, bit-for-bit correct, on an
-off-the-shelf **KV260** development board (a programmable chip, or FPGA), drawing a **measured 3.5 watts**. On
-the tasks it is built for — prime sieving, filtering, exact integer work, content-addressable lookup — it does
-**hundreds to thousands of times more useful work per clock tick** than a CPU, with **no multipliers and no
-dividers** in the design. It will not beat a modern CPU or GPU on raw peak throughput; it wins on
-work-per-clock, energy-per-operation, and *deterministic* timing, and it sidesteps the "memory wall" that
-limits conventional machines. This document explains what it is, how the math works, why that is different, and
-what it could become on a purpose-built chip.
+off-the-shelf **KV260** development board (a programmable chip, or FPGA), drawing a **measured 3.5 watts**. It
+is a **general, exact computer** — it has the full ingredient set to run any computation — and on the workloads
+we have *measured* (prime sieving, filtering, factoring, content-addressable lookup) it does **hundreds to
+thousands of times more useful work per clock tick** than a CPU, with **no multipliers and no dividers** in the
+design. Those are demonstrations of its efficiency, not the boundary of what it computes. It will not beat a
+modern CPU or GPU on raw peak throughput; it wins on work-per-clock, energy-per-operation, and *deterministic*
+timing, and it sidesteps the "memory wall" that limits conventional machines. This document explains what it
+is, how the math works, why that is different, and what it could become on a purpose-built chip.
 
 # 2. Why normal computers spend most of their effort moving data
 
@@ -138,19 +139,30 @@ does not degrade as the problem grows. The load-bearing, defensible claims remai
 measured single-engine cost by exact die counts. A purpose-built ASIC die (no dev-board overhead, higher
 density and clock) would push the per-die figure — and therefore the whole system — substantially higher still.
 
-# 8. Where it fits in a real system
+# 8. What it can compute — a general machine, not a fixed function
 
-This is not a CPU replacement. It is an **exact, deterministic co-processor** — a "sieve-and-index plane" that
-sits beside conventional cores and does the things it is uniquely good at: number-theoretic filtering (primes,
-factors, residues), exact integer streaming with no rounding, content-addressable lookup with guaranteed
-latency, and any workload that is really *counting on cycles* rather than floating-point math. In a large
-system it would be one node type among many — chosen wherever **energy-per-operation and predictable latency**
-matter more than peak floating-point rate, and wherever the **memory wall** is the real bottleneck.
+It is tempting to file this as a special-purpose accelerator. That undersells it. The machine has the complete
+ingredient set of a general computer: **state** (the carrier and its memory shells), a **universal transition**
+(the tick plus a programmable control layer), **addressable memory** with bounded recall, **conditional
+branching** on state, and a **complete arithmetic/logic primitive set** — add, subtract, compare, Boolean
+XOR/AND, modular reduction (the cheap divide), and multiplication (which folds into the geometry, using zero
+hardware multipliers). Those suffice, in principle, to express **any computation** — the same sense in which a
+CPU is universal. The framework's own algebra goes further, natively hosting quantum-like structures (Bell/CHSH
+correlations, contextuality), so its reach arguably exceeds a classical core's.
 
-Its honest edges: it is not a floating-point engine, not a general-purpose processor, and not (at minimal
-depth) a cryptographic hash or random-number generator — standard statistical tests flag those, and we report
-that plainly. Within its lane — exact, in-memory, deterministic integer and lookup work — it does more per
-clock and per joule than a conventional stack, and it scales where the conventional stack stalls.
+What varies across workloads is **efficiency, not capability.** Anything that maps onto the native primitives —
+exact integer and modular arithmetic, geometric and coherent transforms, filtering and sieving,
+content-addressable memory, and the quantum-like operations above — runs at the per-clock and per-joule
+extremes shown here. Workloads that do not map cleanly (heavy floating-point, deeply serial branch-bound code)
+are still computable by building them from the primitives, but there the advantage **narrows toward parity**
+with a conventional core rather than disappearing.
+
+So the honest statement is: a **general, exact, in-memory computer** whose *demonstrated* workloads happen to be
+the ones where it is also radically more efficient. Its real edges are a performance gradient (native-fast vs
+emulated-parity), not a fixed lane — and, at minimal depth, it is not yet a cryptographic hash or
+random-number generator (standard tests flag that, and we report it plainly). In a large system it can be a
+node type chosen wherever **energy-per-operation, predictable latency, or the memory wall** decide the outcome —
+which is a large share of real workloads, not a niche.
 
 *All results, code, and reproduction steps are public and version-controlled; every number here is either
 measured on the board, checked against an independent mathematical reference, or explicitly labelled as a

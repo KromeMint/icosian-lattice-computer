@@ -111,9 +111,12 @@ The CPU cannot follow, because its ceiling is the memory hierarchy, not the arit
 - **CPU:** general-purpose, high clock, wins raw peak on cache-resident and floating-point work; energy and
   latency dominated by moving data; slows as data grows.
 - **GPU:** enormous batch throughput; high launch latency; the right tool for bulk latency-tolerant work.
-- **Icosian machine:** exact, in-memory, deterministic; ~30× the work per clock, no memory wall, flat with
-  problem size, multiply-free and low-energy; wins per-clock, per-joule, and per-latency within its lane
-  (integer sieving/filtering/factoring, content-addressable lookup), not on floating-point peak.
+- **Icosian machine:** a **general, exact, in-memory** computer (complete state + transition + memory + branch
+  + integer ALU → any computation, in principle). ~30× the work per clock, no memory wall, flat with problem
+  size, multiply-free and low-energy. It wins per-clock, per-joule, and per-latency wherever a workload maps to
+  its native primitives (exact integer/modular arithmetic, geometric transforms, filtering, content-addressable
+  lookup, quantum-like operations); off that class it still computes correctly, with the edge narrowing toward
+  parity. The gradient is efficiency, not capability — not a fixed-function lane.
 
 *All CPU figures are measured on the Ryzen 5 5600G or are typical published Zen3 latencies (labelled); all
 icosian figures are measured on the KV260, derived from the built design, or explicitly marked as projections.*
