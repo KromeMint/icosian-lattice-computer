@@ -89,6 +89,26 @@ so zero DSP means the only runtime ops are add / conditional-subtract / compare 
 seeds `n mod p` are compile-time constants, never computed in fabric). A full prime finder with **no divider,
 no multiplier, no modulo** — the cheap divide is literally `c ← (c+step ≥ p) ? c+step−p : c+step`.
 
+**Scaling law (measured, OOC synth across NMAX; verilator-validated π at 10⁴/10⁵/10⁶):**
+
+| range | counter-primes π(√N)−3 | LUT | LUT/counter | fmax | DSP |
+|-------|------------------------|-----|-------------|------|-----|
+| 10⁴ | 22  | 2,340  | 106 | 301 MHz | 0 |
+| 10⁵ | 62  | 8,285  | 134 | 264 MHz | 0 |
+| 10⁶ | 165 | 24,545 | 149 | 242 MHz | 0 |
+| 10⁷ | 443 | 86,294 (74% of chip) | 195 | 192 MHz | 0 |
+
+Fabric grows ~linearly in the counter count (which is π(√N)), **0 DSP at every scale** (native confirmed
+across the curve). The mild superlinearity in LUT/counter and the fmax drift (301→192 MHz) are the widening
+per-spoke strike-OR fan-in.
+
+**Known inefficiency — an 8× redundancy (fixable).** Every counter-prime is currently instantiated **once per
+spoke** (443 × 8 = 3,544 physical counters at 10⁷, ≈24 LUT each). But all 8 spokes advance by the same +30 step
+and sit at fixed offsets, so per prime only **one** base counter + 8 cheap fixed-offset comparisons are needed,
+not 8 full counters. De-duplicating collapses the counter adders/registers ~8× (net ~3–4× LUT after the
+compares/OR), and an OR-tree pipeline recovers fmax. Estimated 10⁷ point after de-dup: ~20–30k LUT (from 86k),
+fmax back toward ~300 MHz. This is the next optimization, not yet built.
+
 # Honest status
 
 - **Measured (this pass):** OOC utilization + timing (fmax) for all four cores; per-module vectorless power;
