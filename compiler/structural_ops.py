@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Compute from STRUCTURE, not logic circuits: perturb the golden state onto the carrier,
 transport by the tick permutation (a pure routing shift, no gates), recall the result, and
-verify EXACT against the Golden ℤ[φ] oracle. Once add / subtract / compare / loop verify from
-structure, that is a Turing-complete ISA -> all math.
+verify EXACT against the Golden ℤ[φ] oracle.
+
+NOT a new ISA. This is a DEMONSTRATION over the *existing* native relations in
+``string_carrier_bridge`` (SUM/DIFFERENCE/RATIO/PRODUCT/TUNED) — it defines no opcodes. The
+machine's instruction set is the register-CPU in ``silicon/reg_cpu`` (LOADI/CMP/JZ/GMUL/GSUB/
+JMP/HALT, factorial=120 on silicon). This harness shows that native relation layer is
+op-complete: add / subtract / compare / loop verify from structure, hence (Turing-complete) all math.
 
 Also probes WHERE +1 / +2 / -4 / x3 / x7 live: additive ops as a sum/shell residence, integer
 multiply as a Zeckendorf φ-power shell-set (built from adds = shell hops)."""
@@ -100,5 +105,6 @@ for k in (3, 7):
 
 print("\n"+"="*78)
 print(f"STRUCTURAL-OPS {'PASS — add/sub/compare/loop from structure, exact' if PASS else 'FAIL'}")
-print("  add + subtract + compare/loop, verified exact from the carrier structure = a complete ISA.")
+print("  add+sub+compare/loop verified exact using the EXISTING native relations = op-complete (all math).")
+print("  (Not a new ISA — the machine's ISA is silicon/reg_cpu; this is a structural demonstration.)")
 print("="*78)
