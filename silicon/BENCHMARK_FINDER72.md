@@ -46,6 +46,26 @@ fmax **269 MHz** (WNS +1.289 ns at the 200 MHz probe). Each core ≈ 2,080 cycle
 | compute/J (fabric-power est) | 1.0×10⁷ confirms/J |
 | compute/J (measured-anchor power) | 2.6×10⁶ confirms/J |
 | compute/$ (capital, $249 board) | 3.7×10⁴ confirms/s per $ |
+| **compute/$ (electricity, $0.15/kWh)** | **6.3×10¹³ confirms/$** (measured-anchor power) · 2.5×10¹⁴ (fabric-est) |
+| integers scanned/$ (electricity) | 3.3×10¹⁴ (measured) · 1.3×10¹⁵ (fabric-est) |
+
+Electricity basis: 1 kWh = 3.6×10⁶ J → 2.4×10⁷ J per $ at $0.15/kWh. At the measured 2.6×10⁶ confirms/J the
+finder does **~6.3×10¹³ primality confirmations per dollar of electricity** (≈ $1.6×10⁻¹⁴ per prime test).
+
+# Dynamic memory (tick-evolved working state)
+
+Each engine holds a small block of **dynamic memory** — the recurrence state the tick advances (the Fibonacci
+pair a=Fₖ, b=Fₖ₊₁, the fast-doubling intermediate, and the modmul working registers). Measured from the synth:
+
+| scope | dynamic memory | note |
+|-------|----------------|------|
+| per engine | 318 FF ≈ **40 bytes** | Fibonacci-pair recurrence + modmul regs |
+| whole 72 engines | 22,904 FF ≈ **2.80 KB** | 72 candidates' full primality state in flight |
+
+All of it is **flip-flops — 0 BRAM, 0 URAM.** The machine keeps 72 complete primality tests live in ~2.8 KB of
+tick-evolved memory. (For reference, the carrier's *native* dynamic-memory substrate — if the shells were used
+instead of flip-flops — is 30 lag-stores × 4 loops × 93 φ-shells = 11,160 golden-field cells per carrier; this
+build uses flip-flop state, not the shell substrate.)
 
 # Prime results (exact)
 
