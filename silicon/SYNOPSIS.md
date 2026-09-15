@@ -119,17 +119,24 @@ The numbers below are **extrapolations** from the measured per-engine cost, not 
 in one hard fact: the engine is tiny, multiply-free, and its power is dominated by fixed platform overhead, so
 throughput scales almost linearly with engine count × clock.
 
-| configuration | engines | clock | throughput (numbers/s) | notes |
-|---|---|---|---|---|
-| KV260 today, as run | 1 | 25 MHz | 7.5 × 10⁸ | **measured**, 3.5 W |
-| KV260 fully packed | ~100 | 25 MHz | ~7.5 × 10¹⁰ | est., ~10 W |
-| KV260 fully packed | ~100 | 340 MHz | ~1 × 10¹² | est., timing-supported clock |
-| **dedicated ASIC** (same logic, modern node) | 10⁴–10⁵ | 1–2 GHz | **~10¹³ – 10¹⁴** | projection only |
-| multi-chip node set | N × above | — | linear × N | exact, independent units |
+The target **full architecture** is concrete: a die = "whatever fits on one KV260," stacked **12 dies to a
+stack**, **20 stacks** to the system = **240 dies**. The 12× and 20× are exact; the per-die engine count and
+clock are the projection (anchored to the measured single-engine cost).
 
-The ASIC line is a projection, not a promise: it says only that logic this small and this regular, on a real
-process at a real clock, replicated to the transistor budget of a modern chip, lands in that band. The
-load-bearing, defensible claims remain the KV260 rows and the measured 3.5 W and 2.1 × 10⁸ /joule.
+| configuration | engines | clock | throughput (numbers/s) | power | basis |
+|---|---|---|---|---|---|
+| KV260 today, as run | 1 | 25 MHz | 7.5 × 10⁸ | 3.5 W | **measured** |
+| one die, packed | ~100 | 25 MHz | ~7.5 × 10¹⁰ | ~10 W | est. |
+| one die, packed | ~100 | 337 MHz | ~1.0 × 10¹² | ~10 W | est. (timing-supported clock) |
+| one stack | 12 dies | 337 MHz | ~1.2 × 10¹³ | ~120 W | est. |
+| **full system — 240 dies** | **20 × 12** | **337 MHz** | **~2.4 × 10¹⁴** | **~2.4 kW** | projection |
+
+For scale: the full architecture's projected **2.4 × 10¹⁴ numbers/s at ~2.4 kW (~10¹¹ per joule)** is roughly
+**130,000× the throughput and 3,700× the throughput-per-watt of a 12-thread CPU** — and, unlike the CPU, it
+does not degrade as the problem grows. The load-bearing, defensible claims remain the *measured* KV260 rows
+(3.5 W, 2.1 × 10⁸ /joule, bit-exact); the die/stack/system rows are projections built by multiplying the
+measured single-engine cost by exact die counts. A purpose-built ASIC die (no dev-board overhead, higher
+density and clock) would push the per-die figure — and therefore the whole system — substantially higher still.
 
 # 8. Where it fits in a real system
 
