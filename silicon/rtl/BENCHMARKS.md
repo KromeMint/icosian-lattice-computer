@@ -63,6 +63,25 @@ value 664,579. The machine's count was right; the recited constant was the error
 A pairwise workload the sieve/finder had not been put to: every even number in the range decomposes into two
 primes drawn from the machine's own prime set, no exceptions.
 
+# The framework's native cheap divide — the finder needs no Miller-Rabin
+
+`n mod p` in this machine is a **recurrence counter** (add `(step mod p)`, wrap by conditional-subtract) —
+never a hardware divider. The c7/c11/c13 lanes already do this for 7/11/13. Carry a counter for **every prime
+p ≤ √N** and a survivor (coprime to all of them) is **prime by construction** — no primality test at all
+(`native_divide_finder.py`, exact 0 FN/0 FP):
+
+| N     | π(N)    | cheap-divide counters = π(√N)−3 |
+|-------|---------|---------------------------------|
+| 10⁴   | 1,229   | 22                              |
+| 10⁵   | 9,592   | 62                              |
+| 10⁶   | 78,498  | 165                             |
+
+Each counter is a ⌈log₂p⌉-bit register + adder + comparator; all advance in **parallel**, one wheel-turn
+(30 integers) per tick → **full sieve throughput**, no modexp. Counter count grows only as π(√N) (10⁸ → 1,229;
+10¹² → ~78,498). This **removes the 2,783-cyc/candidate MR** for bounded N: the finder is just a deeper wheel.
+`mr_iter_unit` remains the O(1)-area choice for unbounded / very-large N where π(√N) counters won't fit; for
+the machine's windowed regime, the native cheap divide is strictly better (exact + full throughput).
+
 # Honest status
 
 - **Measured (this pass):** OOC utilization + timing (fmax) for all four cores; per-module vectorless power;
