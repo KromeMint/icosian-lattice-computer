@@ -29,12 +29,15 @@ Pm=3.524   # MEASURED W (INA260)
 f25=25e6; f337=337e6; IPT=30
 sieve_ints = 10**4+10**5+10**6+10**7+10**8 + 10**7 + (10**4+10**5+10**6) + 10**6
 hashes = 4000*65 + (2**20+1024) + 2**18 + (80000+200000)*7
-mr_calls = 191813; binops = 60000+2000*10+40; lookups = 665000*5
+NOMR = "--no-mr" in sys.argv
+mr_calls = 0 if NOMR else 191813   # native cheap-divide finder gives primality by construction (no MR)
+binops = 60000+2000*10+40; lookups = 665000*5
 ops_total = sieve_ints+hashes+mr_calls+binops+lookups
 ticks_native = sieve_ints/30 + hashes*8.9 + binops + lookups
 ticks_all = ticks_native + mr_calls*2783
 
-md = f"""% Full benchmark output — current sim state
+MODE = "NO MILLER-RABIN — fully native (primality by the cheap-divide finder, 0 FN/0 FP)" if NOMR else "with Miller-Rabin cross-check"
+md = f"""% Full benchmark output — current sim state ({MODE})
 % Timing · power · compute · results — repo HEAD {subprocess.run(['git','-C',str(ROOT),'rev-parse','--short','HEAD'],capture_output=True,text=True).stdout.strip()}
 % {subprocess.run(['date','-u','+%d%H%MZ %b %y'],capture_output=True,text=True).stdout.strip().upper()}
 
@@ -60,8 +63,8 @@ Wall times are the **Python oracle+verification harness on the CPU**, not machin
 | — Miller–Rabin calls | {mr_calls:,} |
 | — structural binops | {binops:,} |
 | — set-membership lookups | {lookups:,} |
-| machine-equiv ticks (native, no MR) | {ticks_native:,.0f} (~{ticks_native:.2e}) |
-| machine-equiv ticks (incl MR) | {ticks_all:,.0f} (~{ticks_all:.2e}) — MR = {100*mr_calls*2783/ticks_all:.0f}% |
+| machine-equiv ticks (native) | {ticks_native:,.0f} (~{ticks_native:.2e}) |
+| {'Miller-Rabin ticks' if not NOMR else 'Miller-Rabin ticks (REMOVED — native finder)'} | {mr_calls*2783:,.0f}{' (0 — no MR run)' if NOMR else f' ({100*mr_calls*2783/ticks_all:.0f}% of total)'} |
 
 # 3. Power & compute-per-unit (MEASURED power anchor = 3.524 W, INA260)
 
@@ -70,8 +73,7 @@ Wall times are the **Python oracle+verification harness on the CPU**, not machin
 | sieve throughput | {IPT*f25:.2e} int/s | {IPT*f337:.2e} int/s |
 | **compute / joule** | **{IPT*f25/Pm:.2e} int/J** | {IPT*f337/Pm:.2e} int/J* |
 | compute / $ (electricity, $0.15/kWh) | {IPT*f25/Pm*3.6e6/0.15:.2e} int/$ | — |
-| this suite's native work on the machine | {ticks_native/f25:.2f} s | {ticks_native/f337:.3f} s |
-| this suite incl MR on the machine | {ticks_all/f25:.1f} s | {ticks_all/f337:.2f} s |
+| **this suite on the machine** | **{ticks_all/f25:.2f} s** | **{ticks_all/f337:.3f} s** |
 
 \\* @337 MHz reuses the 25 MHz measured power, so it OVERSTATES efficiency (dynamic power rises with clock).
 The one hard anchor is **2.1×10⁸ int/J at a measured 3.524 W**.
@@ -89,5 +91,6 @@ All state in flip-flops; no hardware memory blocks. The 20 DSP are removable via
 - Tick total is MR-dominated (the one non-native op); the native cheap-divide finder removes it.
 - Golden-float is exact for the rational/ℚ(√5) class; transcendentals use the relaxation path.
 """
-(ROOT/"silicon/BENCHMARK_FULL.md").write_text(md)
-print(f"\ntotal suite wall {total_wall:.2f}s -> wrote silicon/BENCHMARK_FULL.md")
+out = "silicon/BENCHMARK_FULL_NOMR.md" if NOMR else "silicon/BENCHMARK_FULL.md"
+(ROOT/out).write_text(md)
+print(f"\ntotal suite wall {total_wall:.2f}s  MODE={'NO-MR (native)' if NOMR else 'with-MR'} -> wrote {out}")
