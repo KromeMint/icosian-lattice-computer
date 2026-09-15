@@ -25,7 +25,9 @@ with an invariant and where it is verified:
 | **Tick** `C = g5·q·g6` | one step of the chiral phase clock | period 30 = 2·3·5; C¹⁵ = −1 (fold), C³⁰ = I |
 | **Fold** | antipode at C¹⁵ | global refocus; latitude-8 relation of the scheme |
 | **Chirality** | SU(2)_L × SU(2)_R, independent & commuting | two-sided orbit 7200 vs one-sided 120; tick uses the diagonal (30) |
-| **Cheap divide** | `n mod 2,3,5` *is* the tick phase (period 30); residue counters extend the form to larger p | native for 2/3/5 only; counters for p > 5 are engineered (120 = 2³·3·5 has no 7/11/13) |
+| **Golden-ring number system (String Mathematics)** | numbers are ℤ[φ] pairs; at φ (`x=1+1/x`) **addition = multiplication**; the cross identity **φ+ψ=1, φψ=−1** cancels irrationals so √5/powers reduce to integer recurrences | the substrate's *general* exact number system — not base-limited; unit group of ℤ[φ] is infinite |
+| **Quaternion packing** | a lineage's four difference-orders pack as `q = (W, ΔW, Δ²W, Δ³W)` | the String-Tree lineage **is** the quaternion **is** the icosian carrier |
+| **Cheap divide (2/3/5 only)** | `n mod 2,3,5` *is* the tick phase (period 30 = the sign-inclusive 60-clock's fold) | native for 2/3/5; residue counters for p > 5 are a *conventional sieve corner*, **not** a limit on the math (see golden ring above) |
 | **Association scheme** | 9 angular classes, Bose–Mesner closes | valencies = latitude ladder 1-12-20-12-30-12-20-12-1 (0 violations) |
 | **Dynamic memory** | H30 (4×30) × H6 (20×6) incidence; radial φ² shells | 30 lag × 4 loops × 93 shells; ≤30-tick bounded recall |
 
@@ -37,12 +39,14 @@ These are the *axioms*. Everything else is a derivation.
   by CRT — divisibility by 2/3/5 is the phase itself, advanced by recurrence.
 - **Prime finder ⇐ Cheap divide.** Carry a residue counter for every prime p ≤ √N; a survivor coprime to all
   is prime *by construction*. No Miller–Rabin, no divider — the finder is just a deeper wheel.
-  **Honest boundary:** only **mod 2/3/5** is *framework-native* — the tick's period is 30 = 2·3·5, so those
-  residues are the geometry itself. The counters for 7, 11, 13, …, √N are **engineered** odometers (the group
-  order 120 = 2³·3·5 contains no 7/11/13, so the carrier cannot produce those residues geometrically). They use
-  a framework-consistent recurrence form but are *not* framework-derived. The machine is *natively* a wheel-30
-  sieve; the deeper wheel is a conventional extension — which is exactly why the deepwheel's LUT cost grows like
-  ordinary logic past mod-5.
+  **Honest boundary — and its correction.** The residue *counters* for 7, 11, 13, …, √N are a **conventional
+  sieve corner** (odometers in a framework-consistent form; the group order 120 = 2³·3·5 has no 7/11/13, so
+  *period-divisibility* by them is not native). That is why the deepwheel's LUT cost grows like ordinary logic
+  past mod-5. **But this is NOT a ceiling on the machine's math** — an earlier draft wrongly read the {2,3,5}
+  hop-count as a math limit. The substrate's *general* native number system is the **golden ring / String
+  Mathematics** (above): addition = multiplication at φ, the cross identity φ+ψ=1 / φψ=−1 dissolves √5 and
+  powers into integer recurrences, and lineages pack into the quaternion carrier. The prime sieve is one worked
+  demonstration, not the boundary of what the substrate computes.
 - **Enumeration ⇐ Dynamic memory.** Each survivor descends one radial φ²-shell in a single tick and is recalled
   within the belt period; the stream never crosses the chip boundary.
 - **Two engines ⇐ Chirality.** Left and chiral-right multiplication commute, so two sieve engines run
