@@ -14,16 +14,19 @@ need a silicon refinement.
 | `sieve_recur_prog_core`    | 659    | 0.56% | 357    | 0.15% | 0   | 0    | 337 MHz  | 0.29 W          |
 | `sieve_twoengine_core` ×1  | 414    | 0.35% | 248    | 0.11% | 0   | 0    | 350 MHz  | 0.29 W          |
 | `sieve_enum_core`          | 12,931 | 11.0% | 36,735 | 15.7% | 0   | 0    | 87 MHz   | 0.34 W          |
-| `mr_unit` (1 MR consumer)  | 8,108  | 6.9%  | 248    | 0.11% | 12  | 0    | 15 MHz   | 0.39 W          |
+| `mr_unit` (1 MR, divider)  | 8,108  | 6.9%  | 248    | 0.11% | 12  | 0    | 15 MHz   | 0.39 W          |
+| `mr_iter_unit` (divider-free)| 376  | 0.32% | 333    | 0.14% | 0   | 0    | 283 MHz  | —               |
 
 **Reading it:**
 
 - **The sieve engines are tiny and fast.** The recurrence core and one two-engine half are <0.6% LUT and clock
   at ~340–350 MHz out-of-context — the 25 MHz we ran on silicon was the PL clock we asked for, not a core
   limit. Two engines ≈ 828 LUT, still <1%, for the validated 1.99× throughput.
-- **`mr_unit` needs a silicon modmul (flagged).** 8,108 LUT / 15 MHz is the 1-cycle `(a*b)%n` divider used for
-  the functional model. Silicon refinement = Montgomery or an iterative modmul: far fewer LUT, high fmax, at
-  the cost of ~W cycles/modmul (the finder-throughput math already carries this caveat).
+- **`mr_unit` divider replaced — flag CLOSED.** The 1-cycle `(a*b)%n` divider (8,108 LUT / 15 MHz / 12 DSP,
+  fails timing) is replaced by `mr_iter_unit`, a **divider-free double-and-add modmul**: **376 LUT (0.32%),
+  283 MHz, 0 DSP** — 21.6× smaller, 18.9× faster clock, timing-clean — at 2,783 cyc/candidate (vs 31). Net
+  **~4.5× better throughput per LUT** and ~21× more units per unit area. Same verdicts: 25/25 incl 7 Carmichael
+  numbers, 0 FN / 0 FP (`tb_mr_iter_unit`).
 - **`sieve_enum_core` shells want BRAM (flagged).** 36,735 FF is the 8×93-deep value+tick shell FIFOs
   synthesized as registers. Map the shells to BRAM/LUTRAM → the FF cost collapses to ~1–2 BRAM. The buffer
   envelope showed only **23 of 93 shells used** at belt cadence, so depth can also shrink (~32) — either fix
