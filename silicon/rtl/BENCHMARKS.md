@@ -65,6 +65,13 @@ primes drawn from the machine's own prime set, no exceptions.
 
 # The framework's native cheap divide — the finder needs no Miller-Rabin
 
+**Honesty boundary (first-principles):** only **mod 2/3/5 is framework-native** — the tick period is
+30 = 2·3·5, so those residues are the carrier geometry itself. Counters for **7, 11, 13, …, √N are engineered**
+(|2I| = 120 = 2³·3·5 has no 7/11/13; the carrier cannot produce those residues geometrically). They use a
+framework-consistent recurrence form but are conventional modular counters — which is why the deepwheel's LUT
+cost grows like ordinary logic past mod-5. The machine is *natively* a wheel-30 sieve; the deeper wheel is an
+engineered extension, valuable for demonstrations and clean oracles, not a native-math claim.
+
 `n mod p` in this machine is a **recurrence counter** (add `(step mod p)`, wrap by conditional-subtract) —
 never a hardware divider. The c7/c11/c13 lanes already do this for 7/11/13. Carry a counter for **every prime
 p ≤ √N** and a survivor (coprime to all of them) is **prime by construction** — no primality test at all
