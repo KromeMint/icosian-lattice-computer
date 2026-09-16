@@ -123,13 +123,22 @@ mask (already computed by the 1-cycle strike) is read out by **permuting it past
 cells' own FFs become the shift chain, NP=72 survivor bits stream out per cycle, no on-chip count or checksum
 (scalars are a *consumer-side* act). Measured, OOC synth on xck26:
 
-| readout | LUT | FF | latency | on-chip arithmetic |
-|---------|----:|---:|--------:|--------------------|
-| sequential scan | 11,802 | 23,038 | 8,641 cyc | yes (a `count+1` adder) |
-| adder/XOR fold  | 42,430 | 78,958 | 3 cyc | **yes — arithmetic + linear algebra** |
-| **permutation (tick/shift)** | 34,575 | 77,775 | 120 cyc | **none** |
+| readout | LUT | FF | WNS @25 MHz | power | latency | on-chip arithmetic |
+|---------|----:|---:|------------:|------:|--------:|--------------------|
+| sequential scan (routed) | 11,802 | 23,038 | +13.55 ns ✓ | 2.517 W | 8,641 cyc | yes (a `count+1` adder) |
+| adder/XOR fold (OOC only, rejected) | 42,430* | 78,958* | — | — | 3 cyc | **yes — arithmetic + linear algebra** |
+| **permutation (routed)** | **17,509** | **23,105** | **+13.47 ns ✓** | **2.518 W** | **120 cyc** | **none** |
+
+\* OOC-synth estimates; never routed (rejected as arithmetic + linear algebra). Note the trap: the permutation
+core's *OOC* synth read 34,575 LUT / 77,775 FF, but **place-and-route collapsed it to 17,509 LUT / 23,105 FF** —
+read the routed artifact, never the synth estimate.
 
 Validated bit-exact (`tb_sieve72_perm`): the streamed pattern reconstructs the reference count/checksum off-chip.
-The permutation readout is the one that stays in the framework — 72× faster than the scan, 0 arithmetic, 0 DSP.
-**Open optimization:** split the strike storage from a dedicated *pure* shift register so synth infers SRL16/32,
-dropping the readout LUT back toward the scan's footprint while keeping the speedup and the arithmetic-free property.
+Routed, the permutation readout costs **+48% LUT over the scan for identical FF, identical power (2.518 vs 2.517 W),
+and identical timing (MET)** — while being **72× faster and doing zero arithmetic**. That is the framework's readout.
+
+**Honest limit — this fixes the arithmetic, not the store.** The routed core still holds the 8,640 cells in
+**23,105 fabric flip-flops**, which is not native: IAM has its own store — the mass memory, 4 banks × 30 tick-lags
+× 93 φ²-shells = **11,160 golden cells per carrier** (`lag_barrel.sv` / `memory_top.sv`), which the tick already
+evolves. The native endpoint is to hold the sieve state *in the mass memory* and let the tick both strike and
+circulate it — the readout becomes literally the memory advancing under the tick. That is the real next build.
