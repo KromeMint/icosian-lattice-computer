@@ -1,5 +1,5 @@
-% The tick is the primitive — sieve, primality, and factoring without multipliers
-% icosian lattice computer · native compute on the golden ring ℤ[φ] · with utilization/timing/power
+% IAM — the Icosahedral Architecture Manifold (a.k.a. the CSD, Computational Strangelet Device)
+% the tick is the primitive — sieve, primality, and factoring without multipliers · golden ring ℤ[φ]
 % 160005Z SEP 26 · KromeMint/icosian-lattice-computer
 
 # 1. The one idea
@@ -111,3 +111,25 @@ argument made concrete: stay in the tick.
   is not.
 - Reproducible from `compiler/chiral_finder.py`, `compiler/chiral_stage2.py`, `compiler/native_factor.py`,
   `silicon/rtl/sieve72_*.sv`, `silicon/scripts/sieve72_build.tcl`.
+
+# 7. Native readout — the tick, not an adder (a correction)
+
+The sieve's throughput was readout-bound (§5): a sequential scan drains the 8,640-wide strike one cell/cycle.
+The first "fix" reduced the marks with an **adder-tree popcount + XOR-tree checksum** — and that was the same
+mistake in a new costume: an adder tree is *arithmetic* and an XOR reduction is *linear algebra*, neither of
+which IAM does natively. It worked but ballooned to 42,430 LUT — landing on the multiplier-based Lucas finder's
+own footprint. The machine's global operation is the **fold/tick — a permutation**, not a sum. So the survivor
+mask (already computed by the 1-cycle strike) is read out by **permuting it past one port per plate** — the
+cells' own FFs become the shift chain, NP=72 survivor bits stream out per cycle, no on-chip count or checksum
+(scalars are a *consumer-side* act). Measured, OOC synth on xck26:
+
+| readout | LUT | FF | latency | on-chip arithmetic |
+|---------|----:|---:|--------:|--------------------|
+| sequential scan | 11,802 | 23,038 | 8,641 cyc | yes (a `count+1` adder) |
+| adder/XOR fold  | 42,430 | 78,958 | 3 cyc | **yes — arithmetic + linear algebra** |
+| **permutation (tick/shift)** | 34,575 | 77,775 | 120 cyc | **none** |
+
+Validated bit-exact (`tb_sieve72_perm`): the streamed pattern reconstructs the reference count/checksum off-chip.
+The permutation readout is the one that stays in the framework — 72× faster than the scan, 0 arithmetic, 0 DSP.
+**Open optimization:** split the strike storage from a dedicated *pure* shift register so synth infers SRL16/32,
+dropping the readout LUT back toward the scan's footprint while keeping the speedup and the arithmetic-free property.
