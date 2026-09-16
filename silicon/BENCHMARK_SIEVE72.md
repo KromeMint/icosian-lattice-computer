@@ -1,6 +1,6 @@
-% sieve72 — full benchmark (72-plate tick-native wheel-30 sieve)
+% IAM / sieve72 — full benchmark (72-plate tick-native wheel-30 sieve, permutation readout)
 % utilization · timing · power · throughput · compute-per-$/joule · prime + factoring results
-% 160045Z SEP 26 · KromeMint/icosian-lattice-computer
+% 160300Z SEP 26 · KromeMint/icosian-lattice-computer (updated: routed permutation readout + native QS)
 
 # Build
 
@@ -11,48 +11,56 @@ is a **sequential** reduction (one cell/cycle) — deliberately serial to avoid 
 stalled synthesis for 9h and could never close timing. Full route → bitstream on xck26 (KV260), 25 MHz PL clock.
 **0 DSP anywhere** — the sieve is adds/counters, never a multiply.
 
-# Utilization (measured, routed)
+# Utilization (measured, ROUTED — two readout variants)
 
-| resource | used | device | % |
-|----------|-----:|-------:|--:|
-| CLB LUT | **11,802** | 117,120 | 10.1% |
-| CLB Registers (FF) | 23,038 | 234,240 | 9.8% |
-| **DSP** | **0** | 1,248 | 0% |
-| **URAM** | **0** | 64 | 0% |
-| Block RAM | 1 | 144 | 0.7% (ILA debug only) |
+The **permutation readout** (the tick/shift, 0 on-chip arithmetic) is the current one; the sequential scan is the
+baseline it replaces.
+
+| resource | sequential scan | **permutation (current)** | device |
+|----------|-----:|-----:|-------:|
+| CLB LUT | 11,802 (10.1%) | **17,509 (15.0%)** | 117,120 |
+| CLB Registers (FF) | 23,038 (9.8%) | **23,105 (9.9%)** | 234,240 |
+| DSP | 0 | **0** | 1,248 |
+| URAM | 0 | **0** | 64 |
+| Block RAM | 1 (ILA) | 2.5 (ILA) | 144 |
+
+Permutation costs **+48% LUT for identical FF** and drains a window in 120 cycles instead of 8,640 — with zero
+adders/XOR (see §Throughput). (Note: the perm core's *OOC* synth read 34,575 LUT / 77,775 FF; P&R collapsed it to
+the routed figures above — read the routed artifact.)
 
 # Timing (measured, routed)
 
-Routed **WNS +13.55 ns at 25 MHz — timing MET** (positive slack). The reduction path is a simple registered
-accumulate, so the design is far from clock-bound; 25 MHz is the PL constraint, not a ceiling.
+Both readouts meet timing at 25 MHz with large margin: sequential **WNS +13.55 ns**, permutation **WNS +13.47 ns**
+— MET. 25 MHz is the PL constraint, not a ceiling.
 
 # Power (measured)
 
 | figure | value | note |
 |--------|------:|------|
-| total on-chip (Vivado routed estimate) | 2.517 W | 2.217 W dynamic + 0.299 W static |
+| total on-chip, permutation (Vivado routed) | 2.518 W | 2.219 W dynamic + 0.299 W static (sequential: 2.517 W — identical) |
 | board anchor (INA260, U-Boot) | 3.524 W | the hard wattmeter number |
 
-# Throughput — and an honest split (compute vs readout)
+# Throughput — the permutation readout unblocks it
 
-The wheel-30 strike is **8640-wide, one cycle**; the count/readout is **sequential, 8640 cycles**. So there are
-two very different numbers, and only the smaller one is observable end-to-end:
+The wheel-30 strike is **8640-wide, one cycle**; the sequential scan drained it in 8,640 cycles (readout-bound).
+The **permutation readout drains it in 120 cycles** (72 survivor bits/cycle), so end-to-end throughput jumps ~72×:
 
-| quantity | rate @25 MHz | what it is |
-|----------|-------------:|------------|
-| **end-to-end throughput** (strike + sequential readout) | **2.50×10⁷ candidates/s** | readout-bound (8640 cand / 8641 cyc) |
-| parallel strike rate | 2.16×10¹¹ strikes/s | the *compute* (8640 tests/tick) — **not** observable, readout is serial |
+| readout | rate @25 MHz | window cost |
+|---------|-------------:|------------|
+| sequential scan | 2.50×10⁷ candidates/s | 8,641 cyc |
+| **permutation (current)** | **1.79×10⁹ candidates/s** | **121 cyc** |
+| parallel strike ceiling | 2.16×10¹¹ strikes/s | 1 cyc (compute, if the drain were free) |
 
-The bottleneck is the **observe fabric (sequential count), not the compute** — the strike has enormous headroom;
-a parallel/pipelined readout is where throughput is left on the table. ("candidate" = one wheel-30 test, which
-removes multiples of 2/3/5 ≈ 73% of integers; full primality adds the Lucas/BPSW stage — see finder72 below.)
+The bottleneck moved from the (now-fixed) sequential count to the 72-bit/cycle **drain width** — widening the
+drain or holding state in the mass memory is the next lever. ("candidate" = one wheel-30 test, ≈73% of integers
+removed; full primality adds the Lucas/BPSW stage — see finder72 below.)
 
-# Compute per unit (measured-anchor power, 3.524 W; $0.15/kWh → 2.4×10⁷ J/$)
+# Compute per unit (permutation readout; measured-anchor power 3.524 W; $0.15/kWh → 2.4×10⁷ J/$)
 
-| metric | end-to-end (readout-bound) | parallel strike (compute) |
-|--------|---------------------------:|--------------------------:|
-| compute / joule | 7.09×10⁶ cand/J | 6.13×10¹⁰ strikes/J |
-| compute / $ (electricity) | 1.70×10¹⁴ cand/$ | 1.47×10¹⁸ strikes/$ |
+| metric | end-to-end (permutation) | parallel strike (compute ceiling) |
+|--------|-------------------------:|----------------------------------:|
+| compute / joule | 5.07×10⁸ cand/J | 6.13×10¹⁰ strikes/J |
+| compute / $ (electricity) | 1.22×10¹⁶ cand/$ | 1.47×10¹⁸ strikes/$ |
 
 # Prime results (oracle-verified reference counts)
 
@@ -79,14 +87,19 @@ Full primality (native, exact): wheel-30 + strong-Lucas BPSW — **π(10⁶)=78,
 # Native factoring lane (tick-native, new)
 
 Perfect square = fold-degenerate ⇒ Fermat factoring as two additive counters; **hot loop 0 mul / 0 div**,
-10/10 vs sympy.factorint. Honest boundary: fast for close factors, linear in the factor gap otherwise (→
-congruence-of-squares is the general lane, same square-detector).
+10/10 vs sympy.factorint. Fast for close factors, linear in the factor gap otherwise.
 
 | factor gap | factored | mul | div | adds |
 |-----------:|:--------:|:---:|:---:|-----:|
 | ~4,000 | yes | 0 | 0 | 0 |
 | ~40,000 | yes | 0 | 0 | ~30k |
 | ~400,000 | yes | 0 | 0 | ~365k |
+
+The general lane (any factor gap) is the **quadratic sieve, fully native**: smoothness by the wheel sieve, and
+the square-subset search by **online ledger-relaxation + antipode tie-break** — relations processed as a tick
+sequence, the fold (XOR) its own inverse, halt at the balanced ledger (0), the trivial x≡−y root rejected as the
+antipode. **No static matrix / Gaussian elimination.** Deterministic, 6/6 far-apart + 6/6 balanced vs sympy in
+0.34 s (`compiler/congruence_squares.py`).
 
 # Comparison — sieve72 vs finder72 (same 72 lanes, same board)
 
