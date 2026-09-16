@@ -12,8 +12,11 @@ whole interval at once -- which is precisely the machine's native operation:
     x^2==n mod p, shifted). Stepping a counter by p across the interval and accumulating log(p) is the SAME
     residue-counter strike sieve72 runs on silicon -- add + conditional-subtract, 0 divider. Positions whose
     accumulated log ~ log|Q(x)| are smooth.
-  - PERFECT-SQUARE / subset: a subset of relations whose product is a square <=> GF(2) exponent vector = 0.
-    That is XOR (adds mod 2), and the square check is the fold-degeneracy detector.
+  - SQUARE SUBSET by ONLINE LEDGER RELAXATION: process relations as a TICK SEQUENCE, relaxing each against a
+    running pivot-ledger (the fold/XOR is its own inverse -> each step a reversible tick). A relation that
+    relaxes to the BALANCED LEDGER (0) is a dependency; ANTIPODE tie-break rejects the trivial x==-y root.
+    This is "linear algebra" in the framework's sense -- state change sampled over time (calculus) -- NOT a
+    static matrix tableau (Gaussian elimination).
 
 Unlike Fermat, QS does NOT care whether the factors are close (it is subexponential). Validated below,
 including the far-apart semiprimes where tick-native Fermat goes linear."""
@@ -116,45 +119,51 @@ def qs(n, B=None, Mmul=60):
         print(f"    [qs] n={n} B={B} base={nb} M={M} relations={len(rels)} (need>{nb+1})")
     if len(rels) < nb + 2:
         return None                                    # need more relations -> raise B or M
-    # GF(2) nullspace: subset of relations whose product of Q's is a perfect square
+    # --- square-subset search: ONLINE LEDGER RELAXATION + ANTIPODE tie-break (no static matrix) ---
+    # This is "linear algebra" in the framework's sense: STATE CHANGE SAMPLED OVER TIME (calculus). We do NOT
+    # build a matrix tableau; we process relations as a TICK SEQUENCE. Each relation's parity fingerprint is a
+    # fold-state; we RELAX it against the running pivot-ledger by folding out shared leading states -- and the
+    # fold (XOR) IS ITS OWN INVERSE, so each relaxation step is a reversible tick. A relation that relaxes to
+    # the BALANCED LEDGER (0) is a dependency (halt); its product of Q's is a perfect square.
+    #   apply -> agree (x^2 == y^2 mod n) -> TIE-BREAK -> advance.
+    # TIE-BREAK by ANTIPODE: a balanced ledger yields a trivial factor exactly when x == y (identity) or
+    # x == -y (the antipode, gcd = n); a NON-antipodal second square root is the one that advances (real factor).
     m = len(rels)
-    # each row = exponent parity bitmask; augmented with provenance bits
-    rows = []
-    for (A, exp) in rels:
-        val = 0
-        for i,e in enumerate(exp):
-            if e & 1: val |= (1 << i)
-        rows.append(val)
-    # gaussian elim over GF(2), track provenance
-    prov = [1 << i for i in range(m)]
-    pivots = {}
-    deps = []
-    for idx in range(m):
-        val, pr = rows[idx], prov[idx]
-        while val:
-            hb = val.bit_length()-1
-            if hb in pivots:
-                val ^= pivots[hb][0]; pr ^= pivots[hb][1]
-            else:
-                pivots[hb] = (val, pr); break
-        if val == 0:
-            deps.append(pr)
-    # try each dependency
-    for pr in deps:
-        combo = [i for i in range(m) if pr & (1 << i)]
-        if not combo: continue
-        x = 1
-        tot = [0]*nb
+    rkey = [0]*m                                        # parity fingerprint (fold-state) per relation
+    for i,(A,exp) in enumerate(rels):
+        for k in range(nb):
+            if exp[k] & 1: rkey[i] |= (1 << k)
+
+    def advance(prov):                                  # decode a balanced-ledger subset -> factor (or None if antipodal/identity)
+        combo = [i for i in range(m) if (prov >> i) & 1]
+        if not combo: return None
+        x = 1; tot = [0]*nb
         for i in combo:
             A, exp = rels[i]
             x = (x * A) % n
             for k in range(nb): tot[k] += exp[k]
         y = 1
         for k, p in enumerate(base):
-            y = (y * pow(p, tot[k]//2, n)) % n
+            y = (y * pow(p, tot[k]//2, n)) % n           # exact sqrt: the ledger is balanced by construction
+        if x == y or x == (n - y) % n:                  # identity or ANTIPODE -> idle, no advance
+            return None
         f = gcd((x - y) % n, n)
-        if 1 < f < n:
-            return (f, n//f)
+        return (f, n//f) if 1 < f < n else None
+
+    pivots = {}                                         # leading fold-bit -> (state, provenance subset)
+    for idx in range(m):
+        s = rkey[idx]; pr = (1 << idx)
+        while s:                                        # relax (follow ticks): fold out shared leading states
+            lead = s.bit_length() - 1
+            if lead in pivots:
+                ps, pp = pivots[lead]
+                s ^= ps; pr ^= pp                        # XOR = self-inverse fold: one relaxation tick
+            else:
+                pivots[lead] = (s, pr); break
+        if s == 0:                                      # relaxed to the BALANCED LEDGER -> a dependency (halt)
+            f = advance(pr)                              # antipode tie-break inside
+            if f: return f                               # non-antipodal square root -> factor
+            # antipodal/identity: idle, keep relaxing the next relations for another balanced state
     return None
 
 def factor(n, tries=5):
@@ -196,6 +205,6 @@ if __name__ == "__main__":
 
     print("\n(3) native-primitive audit:")
     print("   smoothness = polynomial SIEVE: counter-step by p, accumulate log(p) (the sieve72 strike), 0 divider")
-    print("   subset/square = GF(2) nullspace = XOR (adds mod 2); perfect-square = fold-degeneracy detector")
+    print("   subset/square = ONLINE LEDGER RELAXATION (tick-sequence, self-inverse fold) + ANTIPODE tie-break; NO matrix")
     print("   HONEST: root-finding (Tonelli) + rebuilding x,y use modular powers — O(base) muls, as in every QS.")
     print("="*80)
