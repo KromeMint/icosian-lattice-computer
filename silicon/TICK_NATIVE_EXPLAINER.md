@@ -73,7 +73,9 @@ r = a²−n by +2a+1, and a square-detector advances s² by +2s+1 — so the **h
 Honest boundary: Fermat is near-instant for close factors and linear in the factor gap otherwise — a native
 *primitive* + a factoring lane, not a general subexponential factorizer. The general version is
 **congruence-of-squares** (Dixon / quadratic sieve), which reuses this same native square-detector plus the native
-sieve for smoothness — and stays tick-native. That is the next build.
+sieve for smoothness — and stays tick-native. **Now built** (`compiler/congruence_squares.py`): a quadratic sieve
+— smoothness by the native polynomial sieve, subset-square by GF(2) XOR, factor by gcd — validated **6/6 on
+far-apart semiprimes** (where Fermat goes linear in the factor gap) and **6/6 balanced** vs `sympy.factorint`.
 
 # 5. Current silicon build — sieve72 (tick-native, 0 DSP)
 
