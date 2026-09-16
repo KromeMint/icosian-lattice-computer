@@ -105,11 +105,13 @@ antipode. **No static matrix / Gaussian elimination.** Deterministic, 6/6 far-ap
 
 | build | method | LUT | DSP | note |
 |-------|--------|----:|----:|------|
-| **sieve72** (this build) | tick-native wheel-30 | **11,802** | 0 | never multiplies |
+| sieve72 (sequential readout) | tick-native wheel-30 | 11,802 | 0 | never multiplies; 8,641-cyc readout |
+| **sieve72 (permutation readout, current)** | tick-native wheel-30 | **17,509** | 0 | 120-cyc readout, 0 arithmetic |
 | finder72 | Lucas fast-doubling (fixed-area tester) | 42,437 | 0 | imports the multiplier |
 
-**~3.6× less fabric** for the tick-native path. The finder's win is fixed-area/unbounded-n primality; the
-sieve's win is being the machine's actual primitive — adds, 0 DSP, parallel strike.
+**2.4–3.6× less fabric** than the multiplier-based finder (permutation vs sequential readout). The finder's win is
+fixed-area/unbounded-n primality; the sieve's win is being the machine's actual primitive — adds, 0 DSP, parallel
+strike, and now a 72× faster arithmetic-free readout.
 
 # Honest ledger
 
@@ -118,6 +120,9 @@ sieve's win is being the machine's actual primitive — adds, 0 DSP, parallel st
 - **Sim, exact vs oracle:** linear-tick 0-multiply; factoring 10/10; BPSW 0/0 to 10⁶ + 0 escapes on 64 hard
   composites; Frobenius-fold signature 2259/2259.
 - **Oracle (CPU segmented sieve):** the π/twin/cousin reference counts.
-- **Honest limit:** the sieve's observable throughput is **readout-bound** (sequential count), not
-  compute-bound; the parallel strike rate is real compute but not end-to-end observable. Fixing readout
-  (parallel/pipelined reduction) is the open throughput lever.
+- **Readout (fixed this build):** the sequential-count bottleneck is gone — the **permutation readout** drains
+  a window in 120 cycles (72×), routed at 17,509 LUT / same FF / same power / MET, zero arithmetic. The
+  remaining throughput lever is the **72-bit/cycle drain width** (widen it, or hold state in the mass memory so
+  the readout is the memory advancing under the tick).
+- **Still not native:** state lives in ~23k fabric FFs, not the mass memory (11,160 golden cells/carrier); that
+  migration is the next build.
