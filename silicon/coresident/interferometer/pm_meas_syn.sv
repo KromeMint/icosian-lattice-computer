@@ -34,7 +34,7 @@ module pm_meas_syn (
 
     // observables (constant): {x1,x0, z1,z0, p1+p0}; Y=i XZ per qubit (x=z=1,p=1)
     function automatic logic [5:0] mk(input logic x1,z1,p1,x0,z0,p0);
-        mk = { {x1,x0}, {z1,z0}, (p1+p0) };
+        mk = { {x1,x0}, {z1,z0}, ({1'b0,p1}+{1'b0,p0}) };  // FIX: 2-bit phase (p1+p0 self-determined to 1 bit truncated it)
     endfunction
     logic [5:0] OBS [0:8];
     // context observable indices and eta sign (+1 -> 0, -1 -> 1 as a bit)
@@ -96,26 +96,25 @@ module pm_meas_syn (
                   prod <= 2'sd1; t<=0; st<=RUN;
               end
               RUN: begin
-                  // measure the 3 observables of context c in this pass
-                  // (sequential over t; use blocking temporaries via a helper below)
+                  // measure the 3 observables of context c in this pass, one per cycle
                   st<=RUN;
                   begin
-                    logic signed [1:0] o; logic [5:0] s0v, s1v;
+                    logic signed [1:0] o; logic [5:0] s0v, s1v; logic signed [1:0] np;
                     s0v = ls0; s1v = ls1;
                     o = meas(OBS[CTX[c][t]], (pass==0), s0v, s1v);
                     ls0 <= s0v; ls1 <= s1v;
-                    prod <= prod * o;
+                    np = prod * o;                 // FIX: blocking product INCLUDES this (t-th) outcome
+                    prod <= np;
+                    if (t==2) begin
+                        // col2 (c==5) is the -I context: eta=-1
+                        if (c==5) acc[pass] <= acc[pass] - np;
+                        else      acc[pass] <= acc[pass] + np;
+                        if (c==5) begin
+                            if (pass==0) begin pass<=1; c<=0; st<=LOAD; end
+                            else st<=DONE_S;
+                        end else begin c<=c+1; st<=LOAD; end
+                    end else t<=t+1;
                   end
-                  if (t==2) begin
-                      // eta sign: product operator of the context -> compute once via constants below
-                      // col2 (c==5) is the -I context
-                      if (c==5) acc[pass] <= acc[pass] - prod*($signed(2'sd1)); // eta=-1 * prod, but prod not yet incl last? handled below
-                      else      acc[pass] <= acc[pass] + prod;
-                      if (c==5) begin
-                          if (pass==0) begin pass<=1; c<=0; st<=LOAD; end
-                          else st<=DONE_S;
-                      end else begin c<=c+1; st<=LOAD; end
-                  end else t<=t+1;
               end
               DONE_S: begin chi_ba<=acc[0]; chi_ctl<=acc[1]; done<=1; end
             endcase
