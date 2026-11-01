@@ -1,0 +1,9 @@
+A  one tick, all 720 nodes vs the netlist's own routes: 0 mismatches
+B  t=15 state vs reference: 0 mismatches
+   fold at 15: involution=1 free=1  (the antipode signature)
+C  t=30 recall to the t=0 state: 0 mismatches
+D  seam-crossing routes in the netlist: 12 of 120 per plate
+   routes leaving plate 0 in one tick: 12
+
+RESULT: ALL PASS — cell of 6, order 30, fold at 15, seam live
+- tb_cell6_coupled.sv:146: Verilog $finish

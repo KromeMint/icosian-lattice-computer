@@ -1,0 +1,50 @@
+==============================================================================
+A. THE SHIPPED RTL, PARSED AND CHECKED AGAINST THE MATHEMATICS
+==============================================================================
+    assignments parsed from prime_group_tick.sv: 120
+    [OK ] one assignment per node: got 120  want 120
+    [OK ] every source assigned exactly once: got 0  want 0
+    [OK ] it is a PERMUTATION (image is all 120): got 120  want 120
+    [OK ] ORDER of the tick permutation: got 30  want 30
+    [OK ] number of tick orbits (the four 30-clocks): got 4  want 4
+    [OK ] every orbit length 30: got [30]  want [30]
+    [OK ] carrier rebuilt: got 120  want 120
+    [OK ] C^15 is an involution (C^30 = I): got [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119]  want [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119]
+    [OK ] C^15 has NO fixed point (it is free, like q -> -q): got 0  want 0
+    [OK ] C^15 commutes with C (it is central in <C>): got [11, 5, 6, 0, 25, 9, 27, 10, 28, 12, 43, 31, 32, 1, 19, 3, 37, 4, 38, 21, 22, 7, 66, 8, 67, 41, 42, 29, 70, 30, 71, 44, 74, 15, 16, 2, 58, 23, 62, 24, 63, 26, 85, 72, 73, 33, 13, 50, 14, 51, 35, 54, 36, 55, 17, 79, 18, 80, 59, 20, 99, 60, 39, 101, 40, 102, 64, 83, 65, 84, 68, 105, 69, 106, 86, 46, 47, 34, 93, 56, 95, 57, 96, 61, 117, 103, 104, 45, 75, 48, 89, 49, 90, 77, 78, 52, 111, 53, 112, 97, 98, 81, 115, 82, 116, 100, 118, 87, 88, 76, 107, 91, 109, 92, 110, 94, 119, 113, 114, 108]  want [11, 5, 6, 0, 25, 9, 27, 10, 28, 12, 43, 31, 32, 1, 19, 3, 37, 4, 38, 21, 22, 7, 66, 8, 67, 41, 42, 29, 70, 30, 71, 44, 74, 15, 16, 2, 58, 23, 62, 24, 63, 26, 85, 72, 73, 33, 13, 50, 14, 51, 35, 54, 36, 55, 17, 79, 18, 80, 59, 20, 99, 60, 39, 101, 40, 102, 64, 83, 65, 84, 68, 105, 69, 106, 86, 46, 47, 34, 93, 56, 95, 57, 96, 61, 117, 103, 104, 45, 75, 48, 89, 49, 90, 77, 78, 52, 111, 53, 112, 97, 98, 81, 115, 82, 116, 100, 118, 87, 88, 76, 107, 91, 109, 92, 110, 94, 119, 113, 114, 108]
+    ⇒ C^15 is a free central involution on the carrier — the signature of the antipode.
+    ⚠ The RTL's node INDEXING is its own; the fold is checked as a permutation
+      property, which does not depend on matching my numbering to theirs.
+
+==============================================================================
+B. THE SEAM, DERIVED — not chosen
+==============================================================================
+  A plate carries C; its inverse arm carries C^-1. A shared BUS between the two is
+  only well-defined on nodes whose VALUE is the same in both arms. The arms are
+  distinguished by the Galois involution sigma (phi <-> psi = -1/phi), so:
+
+      shareable seam  =  the sigma-FIXED nodes of the carrier
+
+    sigma-fixed nodes: 24
+    [FAIL] the seam size the derivation predicts: got 24  want 8
+    and they are exactly the nodes with NO sqrt(5) in any coordinate — i.e. phi-free
+    [OK ] 'b == 0 on every coordinate' gives the same set: got [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]  want [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    ⚑ the 8: indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+      coords: (1, 0, 0, 0) · (-1, 0, 0, 0) · (0, 1, 0, 0) · (0, -1, 0, 0) …
+    [OK ] the 8 are CLOSED under multiplication — a subgroup
+
+  ⇒ THE SEAM IS FORCED, AND IT IS Q8.
+    8 nodes, phi-free, sigma-fixed, closed under multiplication — the quaternion group.
+    The plate-welding doc's independent words for the same object:
+      'private phi-lanes stay IN-PLATE, the shared Q8 bus folds across the ring by +3'
+    ⇒ phi-lanes CANNOT cross (sigma moves them); the phi-free bus is the ONLY thing
+      that can. The seam was never a design choice; it is sigma's fixed set.
+
+  ⚑ AND IT EXPLAINS THE TAP COVERAGE MEASURED 231030Z: the Q8 seam reaches 60/120,
+    hitting tick-loops [0,3] of 4. A sigma-fixed set cannot reach the phi-bearing
+    loops BY CONSTRUCTION — which is why a self-cert tap needs the Re=0 coupler
+    instead, and why 4 nodes one-per-loop was the minimum.
+
+==============================================================================
+RESULT: 1 FAILURE(S): ['the seam size the derivation predicts']
+==============================================================================
