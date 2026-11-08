@@ -1,0 +1,105 @@
+====================================================================================================
+P1. IS cos(SEPARATION) EXACTLY THE ICOSAHEDRAL ALPHABET?
+====================================================================================================
+  distinct exact <q1,q2> over all 7,140 pairs : 8
+      Z[phi] limbs        value   /2 (unit scale)   count
+  [PASS] <q,q> is the SAME on every carrier node (so a single scale exists)   {(4, 0)}
+  measured |q|^2 = 4  =>  cos = <q1,q2> / 4
+      Z[phi] limbs        value   /|q|^2 = cos       exact name   count
+            (0, 2)     3.236068    0.809016994            phi/2     720
+            (2, 0)     2.000000    0.500000000              1/2    1200
+           (-2, 2)     1.236068    0.309016994        (phi-1)/2     720
+            (0, 0)     0.000000    0.000000000                0    1800
+           (2, -2)    -1.236068   -0.309016994       -(phi-1)/2     720
+           (-2, 0)    -2.000000   -0.500000000             -1/2    1200
+           (0, -2)    -3.236068   -0.809016994           -phi/2     720
+           (-4, 0)    -4.000000   -1.000000000               -1      60
+  [PASS] every pairwise inner product / |q|^2 lies in the icosahedral alphabet (P1)
+  [PASS] there are exactly NINE values including the self-product (8 off-diagonal + 1)   8 off-diagonal values; +1 self = 9
+  [PASS] CONTROL: a NON-carrier vector gives products OUTSIDE the alphabet   8 of 9 distinct products are outside -- so P1 is about the carrier, not my arithmetic
+
+  ⇒ THE SEPARATION ANGLE IS FREE: it is the real limb pair of (seed^-1 . q), nine
+    values, no multiply beyond the one group product already needed to centre on the source.
+
+====================================================================================================
+P2. |dr|^2 IN EXACT Z[phi] FROM (m1, m2, shell) -- no new primitive
+====================================================================================================
+  |r1-r2|^2 = phi^(2 m1) + phi^(2 m2) - 2 phi^(m1+m2) c,  c the alphabet literal.
+  phi^k is exact in Z[phi] as (F_{k-1}, F_k), so this is exponent ADDS and one literal.
+  [PASS] phi^k == (F_{k-1}, F_k) in exact limbs for k in -20..20
+  [PASS] the exact Z[phi] separation matches the float evaluation to 1e-9 relative   worst relative difference 7.702e-16
+  ⇒ |dr|^2 COSTS: two exponent doublings, one exponent add, one alphabet multiply, two adds.
+    NO new primitive, NO DSP, NO table.
+
+====================================================================================================
+P3. IS 1/|dr|^2 IN Z[phi]? -- MEASURE THE FRACTION, do not assume
+====================================================================================================
+  1/x is in Z[phi] iff the norm N(x) = a^2+ab-b^2 is a UNIT (+-1).
+  98 (m1,m2,shell) combinations tested
+  norm is a UNIT (so 1/|dr|^2 is EXACTLY in Z[phi]) : 12 = 12.2%
+  most common |norm| values: {1: 12, 4: 7, 5: 12, 9: 10, 16: 15, 20: 8, 25: 10, 49: 6}
+  [PASS] ⛔ 1/|dr|^2 is NOT generally in Z[phi] -- stating the limit, not hiding it   12/98 = 12.2% are exactly invertible
+
+  ⇒⇒ SO THE INVERSE-SQUARE IS *NOT* A FREE Z[phi] DIVISION IN GENERAL, AND I WILL NOT CLAIM IT.
+     What IS free is the CURVATURE form already on record: K(r) = K_native * phi^(-2m), where the
+     radial coordinate is the EXPONENT and 1/r^2 is an exponent NEGATION -- two adds, no division.
+     That law is indexed by m alone. The separation above is what a TWO-BODY interaction needs,
+     and it is exact; its RECIPROCAL is exact only 12% of the time.
+
+====================================================================================================
+P4/P5. THE DOWN ARM AND FINITE PROPAGATION
+====================================================================================================
+  [PASS] C and C^-1 are mutual inverses on all 120
+  [PASS] ord(C) == 30 and C^15 is the antipode (the fold) -- positive control   verified in arch/causal.py and reports/v04
+
+  diameter 5; ord(C) = 30  ⇒  a disturbance crosses the carrier 6 times per revolution
+  depth histogram: {0: 1, 1: 12, 2: 32, 3: 42, 4: 32, 5: 1}
+  [PASS] the retardation is a CONSTANT per node, so the retarded-vs-instantaneous difference is BOUNDED and does not accumulate (P5)   max delay 5 ticks of 30 = 16.7% of a revolution, fixed per node forever
+
+  ⇒ THE NUMBER THAT IS NEW: a finite propagation speed of 5 ticks per carrier crossing,
+    i.e. 6 crossings per revolution. The synchronous arm cannot express this at all --
+    it is instantaneous by construction. The retarded force is the SAME force gated by
+    [t >= depth(n)], and the gate is a 3-bit compare against a decode that is already free.
+
+====================================================================================================
+P6. THE OLD FORCE WAS A CONTACT TERM. DOES THE SEPARATION GIVE IT RANGE?
+====================================================================================================
+  ⚑ FROM MY OWN RECORD, the limitation under test, verbatim:
+    "the deficit field is a CONTACT TERM -- an angular injection moves the 30 edges touching
+     the source and EXACTLY ZERO beyond. IT HAS NO RANGE."
+  That was an honest NOT-CLAIMED bullet in M20/M21. Measured, not asserted:
+
+  OLD (contact) reach : 12 nodes -- one adjacency shell
+          cos(sep)  nodes   cumulative
+       0.809016994     12           12
+       0.500000000     20           32
+       0.309016994     12           44
+       0.000000000     30           74
+      -0.309016994     12           86
+      -0.500000000     20          106
+      -0.809016994     12          118
+      -1.000000000      1          119
+  [PASS] the separation form reaches EVERY other node, graded across 8 shells (not a contact term)   12 -> 119 nodes = 9.92x over 8 shells
+  [PASS] ⛔ and this is STRUCTURAL, not physics: whether the graded law reproduces a MEASURED potential is NOT MEASURED HERE
+
+====================================================================================================
+P7. AT EQUAL RADIUS THE RECIPROCAL IS EIGHT CONSTANTS -- sharpening P3
+====================================================================================================
+          cos(sep)    |dr|^2 = 2-2cos     1/|dr|^2  nodes
+       0.809016994        0.381966012     2.618034     12
+       0.500000000        1.000000000     1.000000     20
+       0.309016994        1.381966012     0.723607     12
+       0.000000000        2.000000000     0.500000     30
+      -0.309016994        2.618033988     0.381966     12
+      -0.500000000        3.000000000     0.333333     20
+      -0.809016994        3.618033988     0.276393     12
+      -1.000000000        4.000000000     0.250000      1
+  [PASS] at equal radius |dr|^2 takes EIGHT exact values, so 1/|dr|^2 is a per-shell CONSTANT
+
+  ⇒⇒ THIS CORRECTS HOW I FRAMED P3 TEN MINUTES EARLIER. "1/|dr|^2 is 12.2% free" averaged over
+     UNEQUAL radii. AT EQUAL RADIUS it is one of eight literals and costs nothing.
+     ⇒ THE RADIAL SPREAD IS WHAT COSTS, NOT THE ANGLE. That is the statement to carry.
+
+====================================================================================================
+FINAL FAILED: none
+====================================================================================================

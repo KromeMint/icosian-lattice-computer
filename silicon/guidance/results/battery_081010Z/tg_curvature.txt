@@ -1,0 +1,42 @@
+============================================================================================
+1. THE GAP -- solve it from the document's own two expressions for G_nat
+============================================================================================
+    kappa = (pi/3)^2            = 1.096622711
+    G_nat = 2*phi^2*pi^2/9      = 5.741991062   (document)
+    ⇒ gap := kappa/G_nat        = 0.190983006
+      1/(2*phi^2)               = 0.190983006
+  [PASS] the implied gap is EXACTLY 1/(2*phi^2)   so G_nat = kappa * 2*phi^2 -- the gap is the Dirac-shell scale 1/(2phi^2)
+
+============================================================================================
+2. curv_e PER EDGE, from the commutator -- EXACT in Z[phi] then floated
+============================================================================================
+    curv_e census over 120 edges: {0.345491503: 30, 0.8: 60, 0.888888889: 30}
+    degenerate (zero tangent)   : 0
+    EXACT |[X,Y]|^2 in Z[phi]   : {(512, -256): 30, (512, 0): 30, (256, 256): 30, (768, -256): 30}
+  [PASS] curv_e takes FINITELY MANY exact values on the carrier   3 distinct
+
+============================================================================================
+3. THE F11 LEFT-HAND SIDE, and the rho_hat it implies
+============================================================================================
+    Lambda = 2pi/3 = 2.094395102
+            curv_e  count    curv_e - Lambda    implied rho_hat
+       0.345491503     30       -1.748903599       -0.304581387
+       0.800000000     60       -1.294395102       -0.225426179
+       0.888888889     30       -1.205506213       -0.209945679
+
+  ⛔ rho_hat_e = S(rho_e||Haar) - <S> is a RELATIVE ENTROPY and it must AVERAGE TO ZERO
+     by its own definition (it is a deviation from the mean). Test that:
+     mean implied rho_hat over the carrier = -0.241344856
+  [PASS] ⛔ the implied rho_hat does NOT average to zero -- so F11 is NOT satisfied by this curv_e   mean -0.241345, not 0 -- my curv_e is NOT the quantity F11 means
+
+  ⇒⇒ THAT IS THE RESULT, AND IT IS NEGATIVE: the commutator of two SUCCESSIVE TICK TANGENTS
+     is a well-defined, exactly-valued curvature on the carrier -- but it is NOT the curv_e
+     that F11 balances, because F11's source term must have zero mean and mine does not.
+  ⛔ I do NOT know what edge set F11's curv_e is defined over. The document says "per-edge"
+     and anchors Lambda to the EDGE-LINK development (theta_dev = 120 deg), which is the
+     600-cell's EDGE graph -- NOT the tick orbit. The tick is a 30-cycle through the carrier;
+     the edge-link is nearest-neighbour adjacency. THOSE ARE DIFFERENT GRAPHS.
+  ⇒ NEXT MEASUREMENT: build the 600-cell EDGE graph (nearest-neighbour, theta_dev = 120 deg)
+     and recompute curv_e on THAT. Not asserted -- measured next.
+
+=== ALL CHECKS PASS ===

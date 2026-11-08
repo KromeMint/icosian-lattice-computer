@@ -1,0 +1,14 @@
+tg_bench                   rc=0      0s  PASS=10   FAIL=0    NOTMEAS=0
+tg_propagate               rc=0      0s  PASS=5    FAIL=0    NOTMEAS=1
+tg_propagate2              rc=0      0s  PASS=4    FAIL=0    NOTMEAS=1
+tg_full_orbit              rc=0      1s  PASS=7    FAIL=0    NOTMEAS=0
+tg_vs_modern               rc=0      5s  PASS=0    FAIL=0    NOTMEAS=1
+tg_curvature               rc=0      0s  PASS=3    FAIL=0    NOTMEAS=0
+tg_inverse_square          rc=0      0s  PASS=9    FAIL=0    NOTMEAS=0
+tg_force_vs_standard       rc=0      0s  PASS=3    FAIL=0    NOTMEAS=0
+tg_belt_readout            rc=0      0s  PASS=16   FAIL=0    NOTMEAS=0
+tg_belt_compare            rc=0      8s  PASS=0    FAIL=0    NOTMEAS=0
+tg_audit                   rc=0     12s  PASS=2    FAIL=1    NOTMEAS=1
+tg_causal_force            rc=0      0s  PASS=13   FAIL=0    NOTMEAS=1
+tg_relaxation_twobody      rc=0      0s  PASS=8    FAIL=0    NOTMEAS=0
+DONE

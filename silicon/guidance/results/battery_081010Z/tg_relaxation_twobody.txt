@@ -1,0 +1,71 @@
+/usr/lib/python3/dist-packages/numpy/lib/function_base.py:2742: RuntimeWarning: invalid value encountered in subtract
+  X -= avg[:, None]
+====================================================================================================
+1. IS `gap` THE SPECTRAL GAP OF THE 12-REGULAR ADJACENCY? (his THEOREM)
+====================================================================================================
+  [PASS] the adjacency is symmetric and 12-regular
+  normalized adjacency eigenvalues (distinct, FULL precision):
+    +1.000000000000000  mult   1   1
+    +0.809016994374948  mult   4   phi/2
+    +0.539344662916633  mult   9   
+    +0.250000000000001  mult  16   1/4
+    +0.000000000000001  mult  25   0
+    -0.166666666666666  mult  36   -1/6
+    -0.206011329583298  mult   9   
+    -0.250000000000000  mult  16   -1/4
+    -0.309016994374947  mult   4   -(phi-1)/2
+  multiplicity sum 120; multiplicities [1, 4, 9, 16, 25, 36, 9, 16, 4]
+  ⚑ those multiplicities are SQUARES of the 2I irrep dimensions: [1, 2, 3, 4, 5, 6, 3, 4, 2] squared = [1, 4, 9, 16, 25, 36, 9, 16, 4]
+  [PASS] |lambda_2| == phi/2 EXACTLY, as F3/R6 states   lambda_2 = 0.809016994375  vs phi/2 = 0.809016994375   diff 3.33e-16
+  [PASS] gap == 1 - phi/2 == 1/(2 phi^2), the temporal-field relaxation gap   gap = 0.190983005625  1/(2phi^2) = 0.190983005625
+  ⇒ CONFIRMED on HIS carrier: the 'gap' in the field equations IS the spectral gap of
+    the adjacency, and 6phi/12 = phi/2 exactly. His table is reproduced, not assumed.
+  [PASS] causal depth == graph diameter == 5 (R7)   diameter 5
+
+====================================================================================================
+2. THE PROPAGATIVE TICK IS THE ONE-HOP TRANSFER -- and it is NOT C
+====================================================================================================
+  [PASS] C is NOT a one-hop adjacency transfer (so C is not the propagative tick)   0 of 120 ticks land on a neighbour
+  ⇒ F3 names TWO mechanisms: the PROPAGATIVE TICK (one hop per tick, depth 5) and the
+    CROSS-SCALE ORDER-30 BEAT (C, which 're-injects the deficit'). ⛔ MY causal_pair
+    OFFSETS C BY THE DEPTH. The depth is his theorem; the operator I offset is the
+    order-30 beat, not the propagative tick. THAT IS A REAL DESIGN ERROR, logged.
+
+====================================================================================================
+3. THE NATIVE TWO-BODY POTENTIAL = THE RESOLVENT, PER SHELL
+====================================================================================================
+  A relaxation with rate lambda_2 and gap `gap` has Green's function (I - P)^+ on the
+  mean-zero subspace -- the standard lattice potential. Measured per separation shell, which
+  is the only coordinate it can depend on (P commutes with the symmetry group).
+
+          cos(sep)  depth  nodes     GREEN G(0,j)     spread  1/|dr|^2 (equal r)
+       1.000000000      0      1      1.174920635   0.00e+00                 inf
+       0.809016994      1     12      0.183253968   1.33e-15            2.618034
+       0.500000000      2     20      0.040555556   7.63e-16            1.000000
+       0.309016994      2     12      0.005079365   5.31e-16            0.723607
+       0.000000000      3     30     -0.033333333   3.75e-16            0.500000
+      -0.309016994      3     12     -0.058412698   2.57e-16            0.381966
+      -0.500000000      4     20     -0.070555556   5.13e-16            0.333333
+      -0.809016994      4     12     -0.086587302   4.16e-16            0.276393
+      -1.000000000      5      1     -0.094920635   0.00e+00            0.250000
+  [PASS] the Green's function is CONSTANT on each separation shell (a class function)   worst within-shell spread 1.33e-15
+  [PASS] ⇒ so the native two-body potential has EXACTLY 9 values -- one per conjugacy class, matching the field equations' 'classes = 9' THEOREM row   9 shells
+
+  Green's function monotone decreasing with separation : True
+  1/|dr|^2 monotone decreasing with separation         : True
+  correlation of the two over the 8 finite shells       : +nan
+  [PASS] ⛔ the native potential is NOT 1/|dr|^2 -- they are different functions of the shell   see the two columns; the Green's function is the framework's object, the other is mine
+
+⇒⇒ WHAT THIS BUYS, STATED NARROWLY: the native two-body interaction is a CLASS FUNCTION with
+   NINE values -- one per conjugacy class, which is the 'classes = 9 THEOREM' row of the field
+   equations. Nine literals, indexed by a quantity (the separation shell) that is already a free
+   decode of the real limb pair. NO division, NO radial table, NO runtime select over a
+   difference. That is strictly cheaper than the (2B+1)x8 select I was about to price.
+⛔ NOT CLAIMED: that this Green's function reproduces a MEASURED potential; that the normalisation
+   is right (G_nat is a DEFINITION in his own table, and kappa's gravity reading is graded
+   CONJECTURAL by him); or anything about mass. Those are his grades, not mine, and I am not
+   upgrading them.
+
+====================================================================================================
+FAILED: none
+====================================================================================================

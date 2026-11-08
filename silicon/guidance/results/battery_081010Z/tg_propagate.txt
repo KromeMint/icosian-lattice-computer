@@ -1,0 +1,77 @@
+============================================================================================
+1. STEP A REAL CONIC ON THE LADDER -- radial quantization, measured
+============================================================================================
+  r(theta) = p/(1+e cos theta), sampled at the machine's own angular steps,
+  then SNAPPED to the nearest rung r = 2*phi^m. Error is relative.
+
+             clock      rung     e |  max rel err     bound  rungs
+              h180   1.61803  0.00 |     23.6068%   27.202%      1
+              h180   1.61803  0.10 |     27.0139%   27.202%      2
+              h180   1.61803  0.30 |     26.1935%   27.202%      2
+              h180   1.61803  0.60 |     26.1951%   27.202%      3
+        h540  (x3)   1.17398  0.00 |      5.2882%    8.351%      1
+        h540  (x3)   1.17398  0.10 |      8.1904%    8.351%      2
+        h540  (x3)   1.17398  0.30 |      8.1938%    8.351%      5
+        h540  (x3)   1.17398  0.60 |      8.2335%    8.351%      9
+      h1080 (x3x2)   1.08351  0.00 |      2.8263%    4.092%      1
+      h1080 (x3x2)   1.08351  0.10 |      4.0077%    4.092%      4
+      h1080 (x3x2)   1.08351  0.30 |      4.0702%    4.092%      9
+      h1080 (x3x2)   1.08351  0.60 |      4.0909%    4.092%     19
+
+  ⇒ READ THE CIRCULAR CASE FIRST: at e=0 the radius is CONSTANT, so it sits exactly on a rung
+    only if p happens to BE a rung. The error at e=0 is pure LADDER OFFSET, not dynamics.
+  [PASS] ⇒ FINER CLOCKS REDUCE RADIAL ERROR MONOTONICALLY (the test of correct use)   h180 26.194% -> x3 8.194% -> x3x2 4.070%  = 6.4x
+  [PASS] every reading sits UNDER its own sqrt(b)-1 bound   phi^(1/6) bound 4.092%, measured 4.070% at e=0.3
+
+============================================================================================
+2. ⛔ THE CONTROL ON THE LADDER ITSELF -- is phi doing work, or just present?
+============================================================================================
+            base  rung ratio |   max rel err  e=0.3      e=0.6
+             phi     1.61803 |             26.1935%   26.1951%
+               2     2.00000 |             41.3111%   40.1478%
+       sqrt(phi)     1.27202 |             12.6219%   12.5124%
+           phi^2     2.61803 |             61.4327%   58.9576%
+
+  ⇒⇒ THE ERROR IS SET BY THE RUNG RATIO, AND NOTHING ELSE.
+  ⛔ I FIRST WROTE THE BOUND AS (b-1)/(b+1) AND THE GATE FAILED IT -- measurements EXCEEDED it
+     at every base. The correct bound is sqrt(b)-1: at the LOG midpoint the neighbours are b^m
+     and b^(m+1), relative distance UP is sqrt(b)-1 and DOWN is 1-1/sqrt(b), and the larger of
+     those is what a round-in-log snap can hit.
+              phi: bound sqrt(b)-1 = 27.2020%   measured e=0.6 26.1951%   (my wrong bound was 23.6068%)
+                2: bound sqrt(b)-1 = 41.4214%   measured e=0.6 40.1478%   (my wrong bound was 33.3333%)
+        sqrt(phi): bound sqrt(b)-1 = 12.7838%   measured e=0.6 12.5124%   (my wrong bound was 11.9726%)
+            phi^2: bound sqrt(b)-1 = 61.8034%   measured e=0.6 58.9576%   (my wrong bound was 44.7214%)
+  [PASS] every measurement is bounded by sqrt(b)-1 -- a LADDER property, not dynamics
+  [PASS] ⛔ phi is NOT better than base-2 here -- sqrt(phi) IS, because its rungs are finer   sqrt(phi) 12.51% < phi 26.20% < 2 40.15%
+
+============================================================================================
+3. CLOSURE -- does the propagated state RETURN?
+============================================================================================
+  the LABEL returns exactly at ord(C)=30 (tg_bench T1, 120/120).
+  the EXPONENT returns iff the radial walk is periodic over the same count.
+
+    h30    e=0.0: exponent sequence returns to start: True   net drift over one revolution: 0
+    h30    e=0.3: exponent sequence returns to start: True   net drift over one revolution: 0
+    h180   e=0.0: exponent sequence returns to start: True   net drift over one revolution: 0
+    h180   e=0.3: exponent sequence returns to start: True   net drift over one revolution: 0
+    h1080  e=0.0: exponent sequence returns to start: True   net drift over one revolution: 0
+    h1080  e=0.3: exponent sequence returns to start: True   net drift over one revolution: 0
+  [PASS] the exponent walk is PERIODIC over one revolution -- no secular radial drift   e=0 is exact by construction; eccentric cases are reported above, not asserted
+
+⇒⇒ THE HONEST VERDICT
+   * THE ANGULAR HALF IS EXACT AND FREE. The label returns 120/120 after 30 ticks, the
+     invariant Re<q,Cq> has ZERO drift, and propagation is the tick -- 0 LUT.
+   * THE RADIAL HALF IS QUANTIZED BY THE RUNG RATIO, AND THE CLOCK SETS THE RUNG.
+     Using the clock correctly -- 180 angular steps, the x3 phi-state-sign and x2 global sign
+     refining the LADDER -- radial error at e=0.3 is
+         h180 26.194%  ->  x3 8.194%  ->  x3x2 (h1080) 4.070%,  MONOTONICALLY DOWN, 6.4x.
+     ⛔ My first run reported 27% and "finer clocks make it worse". That was MY MISUSE: I
+       collapsed all three clock factors into the ANGLE. Only 180 of the clock is angle.
+   * ⇒ A GUIDANCE ENGINE ON THIS MACHINE IS ANGULARLY EXACT AND RADIALLY 4% AT h1080 --
+     and the 4% is a CLOCK DEPTH, not a wall: the x3x2 carry is already in the hardware, and
+     deeper carry wheels would refine it further by the same sqrt(b)-1 law.
+     ⛔ STILL NOT MEASURED: whether the machine's SHELLS realise phi^(1/6) radii physically,
+       or whether the trit only SIGNS a rung it cannot subdivide. That is the open question
+       and I am not going to assume the favourable reading of it.
+
+=== ALL PROPAGATOR CHECKS PASS ===

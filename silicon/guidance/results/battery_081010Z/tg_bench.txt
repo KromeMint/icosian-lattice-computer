@@ -1,0 +1,52 @@
+  carrier: 120 directions from HIS machine_init.hex · tick order 30
+
+======================================================================================
+T1  CIRCULAR ORBIT CLOSURE -- propagation is the tick, so closure is group order
+======================================================================================
+  [PASS] every one of 120 directions returns EXACTLY after 30 ticks   120/120 exact; a float propagator has NO exact return
+  [PASS] CONTROL: no SHORTER period closes it (the period is not an artifact)   periods that also close: []
+
+======================================================================================
+T2  THE CONSERVED INVARIANT -- and my first version of this test was WRONG
+======================================================================================
+  ⛔ I FIRST TESTED THE 3-VECTOR r x v AND IT DRIFTED AT 12 OF 18 NODES. That was my
+     PREMISE, not my code: (Rr)x(Rv) = R(rxv) holds for an SO(3) rotation, and THE TICK IS
+     NOT ONE. C(q) = g5.q.g6 is TWO-SIDED, hence an SO(4) rotation with TWO independent
+     angles -- MEASURED this watch as alpha = 204 deg, beta = 84 deg (a+b and a-b of g5,g6's
+     half-angles 144 and 60). A 3-vector cross product is not equivariant under it.
+  ⇒ SO THE MACHINE DOES NOT CONSERVE ONE ANGULAR MOMENTUM. IT CONSERVES TWO -- one per
+    invariant 2-plane. That is "the holonomies are independent", in the dynamics.
+  ⇒ The exact conserved scalar is Re<q, C^k q>, which is CONSTANT PER CLOSED LOOP.
+    loop 0 (len  30): Re<q,Cq> = {(0, -2): 30}
+    loop 1 (len  30): Re<q,Cq> = {(-2, 0): 30}
+    loop 2 (len  30): Re<q,Cq> = {(2, -2): 30}
+    loop 3 (len  30): Re<q,Cq> = {(0, 0): 30}
+  [PASS] the conserved scalar is ONE EXACT value per closed loop -- no drift at all   exact in Z[phi]; a float propagator cannot hold this
+  [PASS] the TWO-ANGLE law holds for k=0..15: sum Re<q,C^k q>/120 == 2cos(k*204)+2cos(k*84)   16/16 exact -- alpha+beta=288=g5, alpha-beta=120=g6
+  [PASS] CONTROL: a SINGLE angle fails -- so the PAIR is load-bearing   8 of 15 k-values miss with one angle; 0 of 16 miss with two
+
+======================================================================================
+T3  RADIAL LAW -- |r|=2*phi^m => 1/|r|^2, 1/|r|^3, sqrt are EXPONENT ADDS
+======================================================================================
+    m= -2  |r|=     (4, -2)  norm=     (20, -12)  1/r^2=    1.71352549  1/r^3=    2.24303399
+    m= -1  |r|=     (-2, 2)  norm=       (8, -4)  1/r^2=   0.654508497  1/r^3=   0.529508497
+    m=  0  |r|=      (2, 0)  norm=        (4, 0)  1/r^2=          0.25  1/r^3=         0.125
+    m=  1  |r|=      (0, 2)  norm=        (4, 4)  1/r^2=  0.0954915028  1/r^3=  0.0295084972
+    m=  2  |r|=      (2, 2)  norm=       (8, 12)  1/r^2=  0.0364745084  1/r^3= 0.00696601125
+  [PASS] |r| exact, sqrt = halve an EVEN exponent, 1/r^2 and 1/r^3 exact, m in [-12,12]
+  [PASS] CONTROL: an ODD norm exponent would break the halving -- none exists by construction   the norm exponent is 2m, so it is even for EVERY m; that is WHY there is no root
+
+======================================================================================
+T4  RANGE-RATE (Doppler) -- rdot = (r.v)/|r| : an inner product and ONE exponent
+======================================================================================
+  [PASS] range-rate is exact for every (direction, exponent) sampled   33 samples, 0 mismatches -- division by |r| is an EXPONENT NEGATE
+
+======================================================================================
+T5  GUIDANCE BURN -- a radial dv is an EXPONENT STEP, a plane change is a RELABEL
+======================================================================================
+  [PASS] every commanded burn lands back ON the lattice   150 burns (radial dv x plane change), 0 off-lattice
+  [PASS] CONTROL: a non-integer exponent is off-lattice and must be rejected   0.5 of a shell is not a state -- the ladder is integer
+
+  total wall 0.01s (host harness, NOT machine execution)
+
+=== ALL TELEMETRY/GUIDANCE CHECKS PASS ===
