@@ -1,0 +1,11 @@
+a=7000.0 e=0.01 span=8 rev     (cm/rev = rate * T * 1e5)
+ steps/rev      MINE da/dt     TRUTH da/dt    ratio  mine cm/rev  truth cm/rev
+      4000    6.815840e-10    5.780746e-10    1.179       0.3973        0.3369
+      8000    3.407865e-10    2.828171e-10    1.205       0.1986        0.1648
+     16000    1.703998e-10    1.351621e-10    1.261       0.0993        0.0788
+
+and the APSE rate at matched resolution (the quantity M46 FIXED, as a positive control):
+ steps/rev      MINE dw/dt     TRUTH dw/dt    ratio
+      4000    1.453685e-06    1.260868e-06   1.1529
+      8000    1.453685e-06    1.260834e-06   1.1530
+     16000    1.453685e-06    1.260817e-06   1.1530

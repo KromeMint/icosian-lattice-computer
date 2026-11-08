@@ -1,0 +1,24 @@
+(A) DOES MY da/dt SHRINK WITH SPAN OR STEP?  floor => shrinks; systematic => flat
+     nrev        N         my da/dt     cm/rev
+        4    16000     2.453320e-09     1.4299
+        4    64000     6.134374e-10     0.3575
+        8    32000     6.815840e-10     0.3973
+        8   128000     1.703998e-10     0.0993
+       16    64000     1.806018e-10     0.1053
+
+(C) IS TRUTH'S da/dt A FLOOR?  vary its step count at fixed span
+           N      truth da/dt     cm/rev
+       40000     4.599822e-10     0.2681
+       80000     2.237596e-10     0.1304
+      160000     1.056302e-10     0.0616
+      320000     4.656265e-11     0.0271
+
+(B) FEED TRUTH THROUGH MY EXTRACTION -- splits MY ODE from MY READOUT
+    truth osculating da/dt  (no extraction) :   2.237596e-10
+    TRUTH-minus-ref through MY extraction   :  -5.706641e-03
+    MY variational through MY extraction    :   6.815840e-10
+
+    dh/dt/e the same three ways (the FIXED quantity, as a positive control):
+    truth osculating :   1.260828e-06
+    truth thru mine  :   4.512591e-06
+    mine thru mine   :   1.453685e-06
