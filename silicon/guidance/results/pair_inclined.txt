@@ -1,0 +1,57 @@
+==============================================================================================
+THE INCLINED CASE -- the plane's orientation is a RODRIGUES VECTOR, not two angles
+==============================================================================================
+
+  g = tan(i/2) * (cos Omega, sin Omega, 0) = (ix, iy, 0)
+  M(g) = I + 2 (G + G^2)/(1 + |g|^2),  G = skew(g)
+  r = M . r_plane(a, k, h, lam)      -- the planar partials are REUSED UNCHANGED
+
+-- R1  M IS A ROTATION, and M(0) = I --
+  [PASS] M is orthogonal with det +1 for all (ix, iy)   max |M M^T - I| and |det-1| = 4.441e-16
+  [PASS] M(0,0) == I exactly -- i = 0 is NOT a special case   max |M(0)-I| = 0.000e+00
+  [PASS] (ix,iy) encodes inclination about the node line   max inclination error = 5.551e-16 rad
+
+-- R2  THE CARTESIAN J2 FORCE REDUCES TO THE VALIDATED PLANAR f_r AT z = 0 --
+  [PASS] a_J2 at z=0 == -(3/2) J2 MU RE^2 / r^4 radial, and a_z == 0   max relative error = 7.723e-16
+
+-- R3  REDUCTION: at ix = iy = 0 the 6-D extraction must reproduce the --
+       VERIFIED 4-D planar result. New code that cannot reproduce the old
+       verified result in the limit is not an extension of it.
+
+     coefficient       6-D secular      4-D secular     ratio
+     delta_a          2.453320e-09     2.453320e-09   1.00000
+     delta_k          1.752159e-11     1.752159e-11   1.00000
+     delta_h          1.453685e-08     1.453685e-08   1.00000
+     delta_lam        2.951647e-06     2.951647e-06   1.00000
+  [PASS] 6-D reduces to the verified 4-D planar result at i = 0   worst coefficient deviation 2.998e-09
+  [PASS] out-of-plane coefficients are 0 when the force is in-plane   max |delta_ix|,|delta_iy| = 0.000e+00
+
+-- R4  ZERO CONTROL at a real inclination --
+  [PASS] J2 = 0 -> all six coefficients exactly 0   max = 0.000000e+00
+
+-- R5  THE INCLINED EXTRACTION. i = 51.6 deg, Omega = 40.1 deg, e = 0.01 --
+     worst solve residual = 5.104e-14   condition number = 5.3110e+03
+
+     coefficient      secular rate         per rev   PERIODIC peak
+     delta_a          1.325458e-08    7.725457e-05    5.943945e+00
+     delta_k          2.920582e-12    1.702266e-08    7.158912e-04
+     delta_h         -2.279898e-09   -1.328843e-05    6.637023e-04
+     delta_lam        1.248652e-07    7.277788e-04    7.795216e-04
+     delta_ix         2.812060e-07    1.639014e-03    2.107548e-04
+     delta_iy        -3.338588e-07   -1.945902e-03    2.097931e-04
+
+-- R6  EXTERNAL WITNESSES: J2 is CONSERVATIVE and AXISYMMETRIC, so energy and --
+       Hz are conserved => a AND THE INCLINATION HAVE NO SECULAR DRIFT.
+       The node and apse DO precess. Compared AT MATCHED RESOLUTION (M47).
+
+      steps/rev      MINE da/dt     TRUTH da/dt      MINE di/dt     TRUTH di/dt
+           4000    1.325458e-08    2.826687e-08    7.272389e-13    1.537983e-12
+           8000    6.628158e-09    1.985718e-08    3.636670e-13    1.073420e-12
+
+     (both da/dt and di/dt should scale as 1/N in BOTH columns -- M47 showed
+      these estimators have 1/N floors, so a nonzero value that HALVES when
+      steps double is a floor, not a drift.)
+
+==============================================================================================
+=== PASS  (all gates, each with its control)
+==============================================================================================

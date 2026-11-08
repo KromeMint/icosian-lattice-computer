@@ -1,0 +1,14 @@
+steps/rev fixed at 4000.  apse+node precession period ~ 1194 revolutions
+  nrev     TRUTH da/dt     cm/rev     TRUTH di/dt
+     2    6.148243e-08    35.8351    3.370607e-12
+     4    2.826687e-08    16.4754    1.537983e-12
+     8    1.706119e-08     9.9441    9.193838e-13
+    16    1.326740e-08     7.7329    7.098569e-13
+    32    1.164257e-08     6.7859    6.203216e-13
+
+and the same for MINE, same spans, as the comparison arm:
+  nrev      MINE da/dt     cm/rev
+     2    4.417695e-08    25.7486
+     4    1.325458e-08     7.7255
+     8    3.681928e-09     2.1460
+    16    9.746574e-10     0.5681

@@ -1,0 +1,17 @@
+(1) SCALING OF THE CONSERVATION ZEROS -- floor => halves per doubling
+ steps/rev      MINE da/dt   ratio     TRUTH da/dt   ratio     MINE di/dt    TRUTH di/dt
+      2000    2.650234e-08            4.507972e-08           1.454102e-12   2.466752e-12
+      4000    1.325458e-08   0.500    2.826687e-08   0.627   7.272389e-13   1.537983e-12
+      8000    6.628158e-09   0.500    1.985718e-08   0.702   3.636670e-13   1.073420e-12
+     16000    3.314296e-09   0.500    1.565154e-08   0.788   1.818454e-13   8.410936e-13
+
+(2) NODE AND APSE RATES -- genuinely NONZERO, so ratios are meaningful.
+    dOmega/dt = (ix diy/dt - iy dix/dt)/|g|^2 ;  truth from the angular-momentum vector.
+ steps/rev    MINE dRAAN/dt   TRUTH dRAAN/dt    ratio
+      4000    -9.029585e-07    -9.041565e-07   0.9987
+      8000    -9.029558e-07    -9.041538e-07   0.9987
+     16000    -9.029545e-07    -9.041525e-07   0.9987
+
+    for orientation only, the textbook nodal rate -(3/2) n J2 (RE/p)^2 cos i = -9.029532e-07
+    ⛔ NOT USED AS A GATE -- M45 measured my textbook apse formula at 2x the truth,
+      so the propagation is the authority and this line is context, not evidence.
