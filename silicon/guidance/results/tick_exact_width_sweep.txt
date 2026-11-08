@@ -1,0 +1,32 @@
+========================================================================================================
+THE WIDTH SWEEP, 80-DIGIT HOST. Why 40 was the cap, and what happens past it.
+========================================================================================================
+       K          max|limb|  bits |      rev1 max dr (m)    rev100 max dr (m) |  bits of accuracy  per limb bit
+      16              4,151    13 |         3.241690e+03         3.241690e+03 |             11.08         0.852
+      24            194,288    18 |         6.237166e+01         6.237166e+01 |             16.78         0.932
+      32          8,756,003    24 |         1.316283e+00         1.316283e+00 |             22.34         0.931
+      40        420,808,414    29 |         3.118362e-02         3.118362e-02 |             27.74         0.957
+      48     19,681,782,258    35 |         6.266244e-04         6.266244e-04 |             33.38         0.954
+      56    936,693,048,226    40 |         1.350591e-05         1.350591e-05 |             38.91         0.973
+      64 43,933,866,548,923    46 |         2.752158e-07         2.752158e-07 |             44.53         0.968
+      80 98,620,403,174,431,297    57 |         1.169144e-10         1.169144e-10 |             55.73         0.978
+      96 214,958,043,199,554,435,646    68 |         6.328112e-14         6.328112e-14 |             66.58         0.979
+     112 469,313,509,142,143,264,746,582    79 |         2.421237e-17         2.421237e-17 |             77.94         0.987
+     128 1,041,108,736,115,038,395,065,669,675    90 |         1.056302e-20         1.056302e-20 |             89.10         0.990
+  [PASS] the error keeps falling past K=40 -- the old cap was the HOST FLOAT, not the method   K=40 gave 3.118e-02 m; K=128 gives 1.056e-20 m
+  [PASS] STILL zero accumulation at every width -- rev100 within 3x of rev1
+  [PASS] accuracy is ~ONE BIT PER LIMB BIT and does NOT saturate (the CO's point)   bits-of-accuracy per limb-bit from K=40 on: [0.957, 0.954, 0.973, 0.968, 0.978, 0.979, 0.987, 0.99]
+
+⇒⇒ ANSWER TO "WHY ONLY 40K AND 28 BITS": there was no reason but my host. At 80 digits the
+   error falls from 3.118e-02 m at K=40 to 1.056e-20 m at K=128, with
+   NO saturation and NO accumulation, at ~1 bit of accuracy per limb bit throughout.
+   The 0.5-bits-per-bit decay you spotted at 28 bits was the DOUBLE, and it was about to
+   reverse -- K=48 in a double is 4.6 m, K=56 is 655 m, K=64 is 21.5 km.
+⛔ WHAT IS STILL NOT CLAIMED: this is a HOST measurement at 80 digits. Hardware keeps the limbs
+   as integers and never forms a + b*phi at all, so it has no such floor -- but the integer
+   datapath is NOT BUILT and its width cost is NOT MEASURED. And short-period perturbations are
+   still absent, so this matches a secular model to these figures; it does not beat one.
+
+========================================================================================================
+FAILED: none
+========================================================================================================
