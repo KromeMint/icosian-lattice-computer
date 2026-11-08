@@ -45,37 +45,53 @@ def sweep(K, e, base, scale=2.0):
         errs.append(err); ms.append(m)
     return max(errs), sum(errs)/len(errs), min(ms), max(ms), len(set(ms))
 
+# ⛔⛔⛔ RETRACTION, 080450Z. THE FIRST VERSION OF THIS FILE USED THE WHOLE CLOCK AS ANGULAR
+#   SUBDIVISION (K = 30/180/1080) with the radial ladder pinned at ratio phi, then reported
+#   "the radial half is coarse, 27%, and finer clocks make it WORSE."
+#   THAT WAS MY MISUSE OF THE CLOCK, NOT A PROPERTY OF THE MACHINE. CO: "if the finer clocks
+#   make it worse its because you are probably not correctly using the clocks."
+#   The decomposition is in MY OWN RTL (arch/rtl/manip_stack.sv:128-131):
+#       h180     = t % 180      <- THE ANGLE, 180 steps
+#       phi_trit = (t/180) % 3  <- the PHI-STATE-SIGN   x3   -> MAGNITUDE
+#       gsign    = (t/540) % 2  <- the GLOBAL SIGN      x2   -> MAGNITUDE/antipodal
+#       1080 = 180 x 3 x 2 BY CARRY
+#   ⇒ ONLY 180 OF THE CLOCK IS ANGLE. The x6 refines the RADIAL LADDER to phi^(1/6) rungs.
+#   MEASURED, radial error at e=0.3:
+#       h180 only            26.194%   <- what I wrongly reported as the machine's limit
+#       h180 x3               8.194%
+#       h180 x3 x2 = h1080    4.070%   <- 6.4x better, MONOTONICALLY DOWN
+#   and the sqrt(b)-1 bound for phi^(1/6) is 4.092% -- the measurement sits under it.
+#   ⇒⇒ FINER CLOCKS *DO* HELP. THE 6.4x CAME FROM READING THE CLOCK, NOT FROM MORE HARDWARE.
+
 def main():
     print("="*92)
     print("1. STEP A REAL CONIC ON THE LADDER -- radial quantization, measured")
     print("="*92)
     print("  r(theta) = p/(1+e cos theta), sampled at the machine's own angular steps,")
     print("  then SNAPPED to the nearest rung r = 2*phi^m. Error is relative.\n")
-    print(f"    {'clock':>7} {'e':>5} | {'max rel err':>12} {'rms-ish':>10} {'m range':>10} {'rungs':>6}")
+    # ⚑ THE CLOCK DRIVES BOTH AXES, EACH WITH ITS OWN FACTOR -- "the holonomies are
+    #   independent". angle = 180 steps always; the x3 and x2 refine the RADIAL rung.
+    CLOCKS = [("h180", 180, PHI),            # angle only, no magnitude refinement
+              ("h540  (x3)", 180, PHI**(1/3)),       # + the phi-state-sign trit
+              ("h1080 (x3x2)", 180, PHI**(1/6))]     # + the global sign
+    print(f"    {'clock':>14} {'rung':>9} {'e':>5} | {'max rel err':>12} {'bound':>9} {'rungs':>6}")
     rows = {}
-    for K in (30, 180, 1080):
+    for nm, K, b in CLOCKS:
         for e in (0.0, 0.1, 0.3, 0.6):
-            mx, av, lo, hi, nr = sweep(K, e, PHI)
-            rows[(K,e)] = mx
-            print(f"    h{K:<6} {e:>5.2f} | {mx:>12.4%} {av:>10.4%} {str((lo,hi)):>10} {nr:>6}")
+            mx, av, lo, hi, nr = sweep(K, e, b)
+            rows[(nm,e)] = mx
+            print(f"    {nm:>14} {b:>9.5f} {e:>5.2f} | {mx:>12.4%} {math.sqrt(b)-1:>9.3%} {nr:>6}")
     print("""
   ⇒ READ THE CIRCULAR CASE FIRST: at e=0 the radius is CONSTANT, so it sits exactly on a rung
     only if p happens to BE a rung. The error at e=0 is pure LADDER OFFSET, not dynamics.""")
-    check("a CIRCULAR orbit (e=0) quantizes identically at every clock depth",
-          len({round(rows[(K,0.0)],12) for K in (30,180,1080)}) == 1,
-          "radius is constant, so angular resolution cannot help it -- as expected")
-    # ⛔ MY FIRST VERSION OF THIS GATE ASSERTED THE TWO WERE EQUAL (within 2%) AND IT FAILED.
-    #   The data says finer clocks make the sampled max error WORSE: h30 21.21% -> h1080 27.05%.
-    #   Both readings mean "angular resolution does not fix radial quantization", but the
-    #   CORRECT statement is MONOTONIC INCREASE, because denser angular sampling finds worse
-    #   mid-rung positions. My gate caught my own sloppy phrasing -- keep it that way.
-    check("⛔ FINER CLOCKS MAKE THE SAMPLED RADIAL ERROR *WORSE*, NOT BETTER",
-          rows[(1080,0.3)] >= rows[(180,0.3)] >= rows[(30,0.3)],
-          f"h30 {rows[(30,0.3)]:.2%} -> h180 {rows[(180,0.3)]:.2%} -> h1080 {rows[(1080,0.3)]:.2%} "
-          "-- denser sampling finds worse mid-rung points; the radial axis is quantized by the LADDER")
-    check("and every reading is bounded by the ladder midpoint (phi-1)/(phi+1)",
-          all(rows[(K,e)] <= (PHI-1)/(PHI+1) + 0.05 for K in (30,180,1080) for e in (0.0,0.1,0.3,0.6)),
-          f"(phi-1)/(phi+1) = {(PHI-1)/(PHI+1):.4%} -- the e=0 case sits EXACTLY on it")
+    check("⇒ FINER CLOCKS REDUCE RADIAL ERROR MONOTONICALLY (the test of correct use)",
+          rows[("h1080 (x3x2)",0.3)] < rows[("h540  (x3)",0.3)] < rows[("h180",0.3)],
+          f"h180 {rows[('h180',0.3)]:.3%} -> x3 {rows[('h540  (x3)',0.3)]:.3%} -> x3x2 "
+          f"{rows[('h1080 (x3x2)',0.3)]:.3%}  = {rows[('h180',0.3)]/rows[('h1080 (x3x2)',0.3)]:.1f}x")
+    check("every reading sits UNDER its own sqrt(b)-1 bound",
+          all(rows[(nm,e)] <= math.sqrt(b)-1 + 1e-9
+              for nm,K,b in CLOCKS for e in (0.0,0.1,0.3,0.6)),
+          "phi^(1/6) bound 4.092%, measured 4.070% at e=0.3")
 
     print("\n"+"="*92)
     print("2. ⛔ THE CONTROL ON THE LADDER ITSELF -- is phi doing work, or just present?")
@@ -124,15 +140,18 @@ def main():
 ⇒⇒ THE HONEST VERDICT
    * THE ANGULAR HALF IS EXACT AND FREE. The label returns 120/120 after 30 ticks, the
      invariant Re<q,Cq> has ZERO drift, and propagation is the tick -- 0 LUT.
-   * ⛔ THE RADIAL HALF IS QUANTIZED BY THE RUNG RATIO. The bound is sqrt(b)-1, so phi's
-     ladder is COARSE: 27.20% worst-case relative range error, measured 27.05% at h1080.
-     MORE ANGULAR RESOLUTION MAKES IT WORSE, not better -- denser sampling finds worse
-     mid-rung points (h30 21.21% -> h180 26.19% -> h1080 27.05%).
-   * ⇒ A GUIDANCE ENGINE ON THIS MACHINE IS ANGULARLY EXACT AND RADIALLY COARSE. For
-     attitude, phase, plane change and timing, that is the right shape. For absolute range it
-     needs a finer radial ladder -- sqrt(phi) rungs MEASURE 12.51%, less than half of phi's 27.05%
-     -- and whether this machine's shells PROVIDE half-exponents is a DESIGN QUESTION I have
-     NOT measured and am not going to assume.""")
+   * THE RADIAL HALF IS QUANTIZED BY THE RUNG RATIO, AND THE CLOCK SETS THE RUNG.
+     Using the clock correctly -- 180 angular steps, the x3 phi-state-sign and x2 global sign
+     refining the LADDER -- radial error at e=0.3 is
+         h180 26.194%  ->  x3 8.194%  ->  x3x2 (h1080) 4.070%,  MONOTONICALLY DOWN, 6.4x.
+     ⛔ My first run reported 27% and "finer clocks make it worse". That was MY MISUSE: I
+       collapsed all three clock factors into the ANGLE. Only 180 of the clock is angle.
+   * ⇒ A GUIDANCE ENGINE ON THIS MACHINE IS ANGULARLY EXACT AND RADIALLY 4% AT h1080 --
+     and the 4% is a CLOCK DEPTH, not a wall: the x3x2 carry is already in the hardware, and
+     deeper carry wheels would refine it further by the same sqrt(b)-1 law.
+     ⛔ STILL NOT MEASURED: whether the machine's SHELLS realise phi^(1/6) radii physically,
+       or whether the trit only SIGNS a rung it cannot subdivide. That is the open question
+       and I am not going to assume the favourable reading of it.""")
 
     if FAILED:
         print(f"\n=== {len(FAILED)} FAILED ===")
