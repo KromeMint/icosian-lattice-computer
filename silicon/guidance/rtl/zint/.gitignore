@@ -1,0 +1,17 @@
+# ⛔⛔⛔ WHY THIS FILE EXISTS. In M51 I used `git add -A silicon/guidance`, which swept in
+#   simulator and synthesis BUILD ARTIFACTS (xsim.dir/**, *.wdb). Before the next run I did
+#   `rm -rf xsim.dir`, so M52's commit DELETED SEVEN TRACKED FILES and the deletion check fired:
+#       git diff --diff-filter=D --name-only HEAD~1 HEAD   -> 7 x xsim.dir/...
+#   ⇒ THE FAULT WAS THE TOO-BROAD `add`, NOT THE `rm`. A broad add makes a deletion inevitable
+#     two commits later, and the append-only rule exists so I do not have to adjudicate which
+#     deletions are "harmless" AFTER the fact.
+# ⇒ RULE FOR THIS DIRECTORY: add source files BY NAME. Never `git add -A` where a tool writes.
+# ⚑ The .rpt files are NOT ignored: report_utilization / report_timing_summary output is the
+#   EVIDENCE for every LUT/FF/WNS number quoted in M51 and M52, and "per-version reports" is
+#   part of the push discipline.
+xsim.dir/
+*.wdb
+*.jou
+*.log
+*.pb
+.Xil/
