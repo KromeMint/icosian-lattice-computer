@@ -1,0 +1,39 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Sat Nov  7 23:45:22 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tfo3/xsim_script.tcl
+# xsim {tfo3} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+--- A: ONE FULL ORBIT -- tick the angle, STEP the radius, together
+    k= 0  lab=  0  r=(2,0)  len=1  ovf=0
+    k= 1  lab=108  r=(0,2)  len=2  ovf=0
+    k= 2  lab= 31  r=(2,2)  len=3  ovf=0
+    k= 3  lab= 75  r=(2,4)  len=4  ovf=0
+    k=28  lab= 15  r=(392836,635622)  len=29  ovf=0
+    k=29  lab=116  r=(635622,1028458)  len=30  ovf=0
+  ok   A: 30 DISTINCT labels in one revolution = 30
+  ok   A: the ANGLE returned to its start -- closed = 1
+  ok   A: label is back to 0 = 0
+  ok   A: the radial lane reached len=NC at the matched width = 30
+  ok   A: and ovf is CLEAR -- the lane binds, not the limb = 0
+--- B: 200 more revolutions in hardware (6,000 ticks)
+  ok   B: ALL 200 revolutions closed exactly -- ZERO angular drift in RTL = 200
+  ok   B: label still 0 after 6,000 ticks = 0
+--- C: BACK the radius while the angle keeps ticking
+  ok   C: radius limb a returned to the seed = 2
+  ok   C: radius limb b returned to the seed = 0
+  ok   C: and the angle advanced 24 ticks meanwhile (NOT back at 0) = 1
+--- D: CONTROL, tick_en low must freeze the angle
+  ok   D: angle unchanged with tick_en low = 107
+=== PASS (0 errors) ===
+$finish called at time : 60837 ns : File "/home/huckleberry/icosian-lattice-computer/silicon/guidance/rtl/tb_full_orbit.sv" Line 92
+exit
+INFO: xsimkernel Simulation Memory Usage: 300792 KB (Peak: 345512 KB), Simulation CPU Usage: 840 ms
+INFO: [Common 17-206] Exiting xsim at Sat Nov  7 23:45:25 2026...

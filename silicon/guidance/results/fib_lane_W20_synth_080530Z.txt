@@ -1,0 +1,200 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 14-aug-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Sat Nov  7 23:31:50 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /dev/shm/orbrtl/synth_lane.tcl -notrace
+Command: synth_design -top fib_lane_shift -part xck26-sfvc784-2LV-c -mode out_of_context -generic W=20 -flatten_hierarchy none -no_srlextract
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 1308350
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2214.785 ; gain = 498.227 ; free physical = 2355 ; free virtual = 40622
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'fib_lane_shift' [/home/huckleberry/Desktop/icosian-216-machine/rtl/fib_lane_shift.sv:9]
+	Parameter W bound to: 32'sb00000000000000000000000000010100 
+INFO: [Synth 8-6157] synthesizing module 'golden_mul_cp' [/home/huckleberry/icosian-lattice-computer/rtl/golden_mul_cp.sv:5]
+	Parameter W bound to: 32'sb00000000000000000000000000010100 
+	Parameter CA bound to: 32'sb00000000000000000000000000000000 
+	Parameter CB bound to: 32'sb00000000000000000000000000000001 
+INFO: [Synth 8-6155] done synthesizing module 'golden_mul_cp' (0#1) [/home/huckleberry/icosian-lattice-computer/rtl/golden_mul_cp.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'golden_mul_cp__parameterized0' [/home/huckleberry/icosian-lattice-computer/rtl/golden_mul_cp.sv:5]
+	Parameter W bound to: 32'sb00000000000000000000000000010100 
+	Parameter CA bound to: 32'sb11111111111111111111111111111111 
+	Parameter CB bound to: 32'sb00000000000000000000000000000001 
+INFO: [Synth 8-6155] done synthesizing module 'golden_mul_cp__parameterized0' (0#1) [/home/huckleberry/icosian-lattice-computer/rtl/golden_mul_cp.sv:5]
+INFO: [Synth 8-6155] done synthesizing module 'fib_lane_shift' (0#1) [/home/huckleberry/Desktop/icosian-216-machine/rtl/fib_lane_shift.sv:9]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2336.723 ; gain = 620.164 ; free physical = 2195 ; free virtual = 40465
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2348.598 ; gain = 632.039 ; free physical = 2192 ; free virtual = 40463
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2357.504 ; gain = 640.945 ; free physical = 2192 ; free virtual = 40463
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2357.504 ; gain = 640.945 ; free physical = 2186 ; free virtual = 40466
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   40 Bit       Adders := 12    
+	   3 Input   40 Bit       Adders := 4     
+	   2 Input    6 Bit       Adders := 4     
+	   2 Input    5 Bit       Adders := 4     
++---Registers : 
+	               20 Bit    Registers := 240   
+	                6 Bit    Registers := 4     
+	                4 Bit    Registers := 1     
++---Muxes : 
+	   4 Input   20 Bit        Muxes := 240   
+	   4 Input    6 Bit        Muxes := 4     
+	   4 Input    4 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 8     
+	   4 Input    1 Bit        Muxes := 16    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 3160.637 ; gain = 1444.078 ; free physical = 1317 ; free virtual = 39709
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 3160.637 ; gain = 1444.078 ; free physical = 1296 ; free virtual = 39689
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 3160.637 ; gain = 1444.078 ; free physical = 1290 ; free virtual = 39684
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 3227.449 ; gain = 1510.891 ; free physical = 1222 ; free virtual = 39624
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 3227.449 ; gain = 1510.891 ; free physical = 1222 ; free virtual = 39624
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 3227.449 ; gain = 1510.891 ; free physical = 1222 ; free virtual = 39624
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY8 |    16|
+|2     |LUT1   |     4|
+|3     |LUT2   |   281|
+|4     |LUT3   |     6|
+|5     |LUT4   |  4485|
+|6     |LUT5   |   165|
+|7     |LUT6   |    27|
+|8     |FDRE   |  4828|
++------+-------+------+
+
+Report Instance Areas: 
++------+------------------+-----------------+------+
+|      |Instance          |Module           |Cells |
++------+------------------+-----------------+------+
+|1     |top               |                 |  9812|
+|2     |  \g_step[0].u_f  |golden_mul_cp__1 |    33|
+|3     |  \g_step[1].u_f  |golden_mul_cp__2 |    33|
+|4     |  \g_step[2].u_f  |golden_mul_cp__3 |    33|
+|5     |  \g_step[3].u_f  |golden_mul_cp    |    33|
++------+------------------+-----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 3227.449 ; gain = 1510.891 ; free physical = 1222 ; free virtual = 39624
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 3227.449 ; gain = 1510.891 ; free physical = 1222 ; free virtual = 39624
+Synthesis Optimization Complete : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 3231.418 ; gain = 1510.891 ; free physical = 1222 ; free virtual = 39624
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3243.324 ; gain = 0.000 ; free physical = 1191 ; free virtual = 39593
+INFO: [Netlist 29-17] Analyzing 16 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'fib_lane_shift' is not ideal for floorplanning, since the cellview 'fib_lane_shift' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3373.781 ; gain = 0.000 ; free physical = 1126 ; free virtual = 39543
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: ca032552
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+20 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:30 ; elapsed = 00:00:29 . Memory (MB): peak = 3376.750 ; gain = 1660.191 ; free physical = 1125 ; free virtual = 39542
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2730.871; main = 2730.871; forked = 338.296
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4198.949; main = 3376.754; forked = 1038.309
+WARNING: [Vivado 12-180] No cells matched 'get_cells -hier -filter {REF_NAME == DSP48E2}'.
+WARNING: [Vivado 12-180] No cells matched 'get_cells -hier -filter {REF_NAME =~ RAMB18* || REF_NAME =~ RAMB36*}'.
+WARNING: [Vivado 12-180] No cells matched 'get_cells -hier -filter {REF_NAME =~ SRL*}'.
+LANE_RESULT W=20 LUT=4968 FF=4828 DSP=0 BRAM=0 SRL=0 CARRY=16
+LANE_CROSSCHECK get_cells_DSP=0 report_utilization_DSPs=0
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+get_timing_paths: Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 4477.590 ; gain = 539.086 ; free physical = 691 ; free virtual = 39288
+LANE_TIME W=20 WNS=7.997 WHS=0.133
+LANE_FMAX W=20 499.251 MHz
+LANE_DONE W=20
+INFO: [Common 17-206] Exiting Vivado at Sat Nov  7 23:32:50 2026...
