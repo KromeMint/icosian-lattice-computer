@@ -1,0 +1,63 @@
+==========================================================================================
+ITEM 1 -- SECULAR / SHORT-PERIOD SPLIT IN THE PAIR BASIS (no element is ever formed)
+==========================================================================================
+
+a = 7000.0 km   e = 0.001   J2 = 1.08262668e-03
+PREDICTION, STATED BEFORE THE MEASUREMENT: projecting out the four homogeneous modes
+with constant coefficients leaves a BOUNDED, PERIODIC residual. If it stays near 109x
+the measured 1,086 m, the decomposition is wrong -- not the scale.
+
+-- P1  RECOVERY CONTROL: project a PURE homogeneous mode --
+      A projector that cannot return the unit vector on a basis element is not one.
+  [PASS] recover h_A (up arm)   coeff err 0.000e+00, residual/peak 0.000e+00
+  [PASS] recover h_B (down arm)   coeff err 0.000e+00, residual/peak 0.000e+00
+  [PASS] recover h_w (rotation)   coeff err 0.000e+00, residual/peak 0.000e+00
+  [PASS] recover h_tau (clock)   coeff err 0.000e+00, residual/peak 0.000e+00
+
+-- THE SPLIT at a = 7000 km, e = 0.001 --
+     total first-order perturbation :     118774.428 m
+     SHORT-PERIOD residual          :      59387.214 m
+     removed as secular/homogeneous :      59387.214 m   (50.0000%)
+     coefficients  c_A=-1.348902e-03  c_B=1.349467e-03  c_w=4.235574e-03  c_tau=-3.940881e+00
+     M33 MEASURED short-period residual : 1086.000 m
+     native / measured                  : 54.6844
+
+-- P3  CONDITIONING of the normal matrix --
+     pivot spread = 3.4418e+11
+  [PASS] normal matrix well-conditioned (pivot spread < 1e12)   3.4418e+11
+
+-- P2  PERIODICITY: the residual must RETURN TO ITS START over one revolution --
+      THIS IS THE DEFINING PROPERTY OF A SHORT PERIOD, so it is the test that the
+      split is REAL and not merely a smaller number.
+     |residual(2pi) - residual(0)| = 118774.427600 m
+     peak residual                 = 59387.213942 m
+     closure / peak                = 2.000000e+00
+  [FAIL] residual closes over one revolution (closure < 10% of peak)   closure is 200.0000% of peak
+
+-- P4  J2 SCALING: a first-order short period must be LINEAR in J2 --
+      J2 factor      residual (m)      ratio
+          1.000      59387.213941           
+          0.500      29693.606970    0.50000
+          0.250      14846.803485    0.50000
+          0.125       7423.401743    0.50000
+  [PASS] residual HALVES when J2 halves -> linear, first order   ratios ['0.50000', '0.50000', '0.50000']
+
+-- P5  e SWEEP: the residual must stay bounded as e -> 0 (did the pole return?) --
+            e        total (m)     residual (m)      resid * e         cond
+       0.0001       118613.647     59306.823575       5.930682    3.442e+13
+       0.0003       118649.280     59324.640254      17.797392    3.824e+12
+       0.0010       118774.428     59387.213941      59.387214    3.442e+11
+       0.0030       119135.695     59567.848926     178.703547    3.824e+10
+       0.0100       120443.950     60221.989213     602.219892    3.442e+09
+       0.0300       124573.658     62286.980298    1868.609409    3.826e+08
+       0.1000       144378.091     72191.986435    7219.198643    3.458e+07
+
+     residual spans 1.2173x ;  residual * e spans 1217.3x
+     (a 1/e pole would make residual*e FLAT, i.e. pspread near 1)
+  [PASS] short-period residual BOUNDED as e -> 0   spread 1.2173x
+  [PASS] no 1/e pole in the split   product spans 1217.3x
+
+==========================================================================================
+=== FAIL  (1 gate(s) did not pass)
+      - residual closes over one revolution (closure < 10% of peak)
+==========================================================================================

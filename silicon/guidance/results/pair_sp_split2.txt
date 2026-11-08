@@ -1,0 +1,73 @@
+============================================================================================
+ITEM 1 -- THE SPLIT WITH A VERIFIED HOMOGENEOUS BASIS
+============================================================================================
+
+a = 7000.0 km   e = 0.001   J2 = 1.08262668e-03   period = 5828.517 s
+
+-- B1  BASIS CONTROL AGAINST THE ODE (not against itself) --
+      Seed the HOMOGENEOUS variational equation with h_k(0), dh_k/dt(0) and require
+      it to reproduce h_k(t). The ODE is the external witness; my span is the suspect.
+  [FAIL] h_a (SECULAR: dn/da ramp) IS a solution of the variational ODE   max err/peak = 4.916e-04
+  [FAIL] h_e (eccentricity) IS a solution of the variational ODE   max err/peak = 4.626e-03
+  [PASS] h_w (rotation, free phase) IS a solution of the variational ODE   max err/peak = 1.163e-10
+  [PASS] h_tau (clock) IS a solution of the variational ODE   max err/peak = 1.767e-05
+
+-- B2  WHICH MODE IS THE SECULAR ONE? (last version had NO secular mode at all) --
+     h_a (SECULAR: dn/da ramp)      |h(T)|/|h(0)| =       9.4964
+     h_e (eccentricity)             |h(T)|/|h(0)| =       1.0000
+     h_w (rotation, free phase)     |h(T)|/|h(0)| =       1.0000
+     h_tau (clock)                  |h(T)|/|h(0)| =       1.0000
+  [PASS] h_a GROWS over one revolution -> it is the secular mode   grows 9.496x
+
+-- THE SPLIT --
+     total first-order perturbation :     118774.428 m
+     SHORT-PERIOD residual          :       3517.645 m
+     removed as secular/homogeneous :     115256.783 m   (97.0384%)
+     coefficients: c_a=-1.193536e+01 km/km  c_e=-1.462385e-03  c_w=4.235574e-03 rad  c_tau=3.512562e+00 s
+     pivot spread (unit-normalised) : 3.9998e+05
+  [PASS] normal matrix well-conditioned   3.9998e+05
+  [PASS] removal is NOT the suspicious exact 50% of the last version   removed 97.0384%
+
+-- P2  PERIODICITY -- THE DEFINING PROPERTY. This is the gate that failed before. --
+     |residual(2pi) - residual(0)| = 6173.736630 m
+     peak residual                 = 3517.644817 m
+     closure / peak                = 1.755077e+00   (was 2.000000e+00)
+  [FAIL] residual closes over one revolution   closure is 175.5077% of peak
+
+-- P4  J2 SCALING: must be LINEAR (a non-monotonic curve is a bug, M40) --
+      J2 factor      residual (m)      ratio
+          1.000       3516.735513           
+          0.500       1758.367756    0.50000
+          0.250        879.183878    0.50000
+          0.125        439.591939    0.50000
+  [PASS] residual HALVES when J2 halves   ratios ['0.50000', '0.50000', '0.50000']
+
+-- P5  e SWEEP: bounded as e -> 0? (M42's pole must stay gone) --
+            e       total (m)    residual (m)      resid*e   closure/pk        cond
+       0.0001      118613.647     3523.814401     0.352381    1.751e+00    4.00e+07
+       0.0003      118649.280     3522.232833     1.056670    1.752e+00    4.44e+06
+       0.0010      118774.428     3516.735513     3.516736    1.755e+00    4.00e+05
+       0.0030      119135.695     3501.354757    10.504064    1.764e+00    4.44e+04
+       0.0100      120443.950     3451.311696    34.513117    1.795e+00    4.00e+03
+       0.0300      124573.658     3340.414178   100.212425    1.873e+00    4.49e+02
+       0.1000      144378.091     3296.345158   329.634516    2.000e+00    4.43e+01
+       0.3000      285721.110     4964.914948  1489.474484    1.716e+00    7.73e+00
+
+     residual spans 1.5062x ;  residual*e spans 4226.9x
+  [PASS] residual BOUNDED as e -> 0   spread 1.5062x
+  [PASS] no 1/e pole   product spans 4226.9x
+
+-- WHERE THIS LANDS --
+     native derived short period (i=0, a=7000, e=0.001) : 3517.645 m
+     M33 MEASURED LEO short-period residual             : 1086.000 m
+     M42 classical omega term (THE POLE)                : 4107034.000 m
+     ⚑ NOT YET LIKE-FOR-LIKE: this run is i = 0 (exactly planar, radial-only J2)
+       and M33 is an inclined orbit. The inclined case adds the sin^2(i) terms and
+       the out-of-plane force. SCOPE STATED, NOT GLOSSED.
+
+============================================================================================
+=== FAIL  (3 gate(s) did not pass)
+      - h_a (SECULAR: dn/da ramp) IS a solution of the variational ODE
+      - h_e (eccentricity) IS a solution of the variational ODE
+      - residual closes over one revolution
+============================================================================================

@@ -1,0 +1,26 @@
+====================================================================================================
+1. THE PHYSICAL REFERENCE -- converged, demonstrated not assumed
+====================================================================================================
+      2000 steps/orbit: r=[ 6992.645361    17.231726    68.260141]
+      4000 steps/orbit: r=[ 6992.645361    17.231726    68.260141]   |dr| vs previous =     0.000092 m
+      8000 steps/orbit: r=[ 6992.645361    17.231726    68.260141]   |dr| vs previous =     0.000010 m
+     16000 steps/orbit: r=[ 6992.645361    17.231726    68.260141]   |dr| vs previous =     0.000008 m
+     32000 steps/orbit: r=[ 6992.645361    17.231726    68.260141]   |dr| vs previous =     0.000029 m
+  [PASS] the full-J2 reference is converged at 32,000 steps/orbit to sub-mm over one orbit   the last |dr| column is its own residual
+
+====================================================================================================
+2. SHORT-PERIOD CONTENT, IN OSCULATING ELEMENTS
+====================================================================================================
+  ⛔⛔ MY FIRST TWO ATTEMPTS USED THE WRONG OBSERVABLE AND BOTH FAILED FOR THAT REASON.
+    I differenced POSITIONS in the truth orbit's ROTATING FRAME. A secular RATE error in Omega
+    or omega does not appear there as linear-in-t -- it appears as linear-in-t TIMES trig(u),
+    which smears power across EVERY harmonic. Radial came out clean (5619, 975, 33, 26, 21) but
+    along and cross decayed like 1/m, the sawtooth signature, even after detrending. The
+    measured cross-track ramp of +8,821 m/orbit says the RAAN rate is mismatched too.
+    ⇒ THE CORRECT OBSERVABLE IS OSCULATING ELEMENTS. Short-period content is a trig polynomial
+      in the argument of latitude BY CONSTRUCTION there, with no frame contamination.
+Traceback (most recent call last):
+  File "/home/huckleberry/icosian-lattice-computer/silicon/guidance/tg_shortperiod.py", line 114, in <module>
+    mO=(dR*t)%(2*math.pi); mw=(dw*t)%(2*math.pi)
+        ^^
+NameError: name 'dR' is not defined. Did you mean: 'd'?
