@@ -1,0 +1,56 @@
+========================================================================================================
+0. INDEPENDENCE -- the thing M22 said was missing
+========================================================================================================
+  ref_state(t) : Newton on Kepler's equation, builds its own rotation matrix.
+  TickProp     : 30 generated anchors + a cubic difference stack + integer carry accumulators.
+  ⇒ THEY SHARE NO FUNCTION. The propagator never calls a Kepler solver at runtime: the
+    transcendental part is paid ONCE, offline, in anchors(). That is what makes the comparison
+    below a propagator test rather than a readout test.
+  [PASS] the propagator's runtime path contains NO Newton iteration   no Kepler solve inside TickProp.state
+  [PASS] and it does not call the reference or any shared state helper (grepping CODE, not comments)   docstrings/comments stripped first -- the previous version failed on its own disclaimer
+
+========================================================================================================
+1. AT EXACT TICK EPOCHS -- P1: quantisation only, no accumulation
+========================================================================================================
+      K  bits |   rev 1 max dr (m)   rev 100 max dr (m)    slope m/rev   max dv (m/s)
+     16    11 |        3241.690454          3241.690455     +9.869e-09       2.178481
+     24    17 |          62.371624            62.371635     +1.050e-07       0.047479
+     32    22 |           1.316657             1.316674     +1.746e-07       0.001004
+  [PASS] at tick epochs the error does NOT accumulate -- slope AND band both flat (P1)   slope +1.746e-07 m/rev -> +0.0000 m / 100 revs; rev1 max 1.316657 m, rev100 max 1.316674 m
+     40    28 |           0.164974             0.164978     +3.975e-08       0.000294
+
+========================================================================================================
+2. BETWEEN TICKS -- P2: the cubic's error is an ORDER choice
+========================================================================================================
+      sub-tick u     max dr (m)
+           0.000          0.165
+           0.125        178.851
+           0.250        336.327
+           0.500        721.289
+           0.750        387.127
+  and how it scales when the anchors are DENSER (NT x f), which is the order knob:
+    anchors   30 (NT x 1)   worst mid-tick error     721.2893 m
+    anchors   60 (NT x 2)   worst mid-tick error     245.7876 m
+    anchors  240 (NT x 4)   worst mid-tick error      60.9727 m
+    anchors 1920 (NT x 8)   worst mid-tick error       7.6422 m
+
+========================================================================================================
+3. HEAD TO HEAD, SAME EPOCHS, SAME DYNAMICS
+========================================================================================================
+             span                 propagator      |dr| (m)    |dv| (m/s)        wall
+          1 orbit            TICK propagator      4.853652      0.003819      11.0us
+                       Cowell RK4 1000/orbit  54865.997719     59.308391    4051.7us
+         10 orbit            TICK propagator     47.278646      0.038733      10.0us
+                       Cowell RK4 1000/orbit 548518.200603    592.923617   39784.6us
+        100 orbit            TICK propagator    389.605627      0.332857       9.8us
+                       Cowell RK4 1000/orbit 5345388.587004   5773.366797  388922.5us
+
+⛔ THE SGP4-CLASS ROW IS DELIBERATELY ABSENT. It implements the SAME secular model as the
+  reference, so against this reference it is identically zero BY CONSTRUCTION and would be a
+  meaningless row -- exactly the defect M22 found in the old table, where two rows were one
+  propagator reported twice. The honest comparison here is TICK vs the model's exact solution,
+  and Cowell vs the same, because Cowell integrates a DIFFERENT field.
+
+========================================================================================================
+FAILED: none
+========================================================================================================
