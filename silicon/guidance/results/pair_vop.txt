@@ -1,0 +1,101 @@
+==============================================================================================
+ITEM 1 -- SHORT-PERIOD COEFFICIENTS DERIVED IN THE PAIR VARIABLES (a, e, w, E)
+==============================================================================================
+
+a = 7000.0 km   e = 0.001   J2 = 1.08262668e-03   period = 5828.517 s   span = 10 revolutions
+
+-- C0  THE BASIS IS BOUNDED AND PERIODIC IN E (M43's fixed-TIME basis was not) --
+     b[0] delta_a  (SIZE)            peak       1.0010   |b(2pi)|/|b(0)| = 1.000000000
+     b[1] delta_e  (ECCENTRICITY)    peak    7000.0035   |b(2pi)|/|b(0)| = 1.000000000
+     b[2] delta_w  (PHASE)           peak    7007.0000   |b(2pi)|/|b(0)| = 1.000000000
+     b[3] delta_E  (CLOCK)           peak    7000.0000   |b(2pi)|/|b(0)| = 1.000000000
+  [PASS] all four basis directions are PERIODIC in E   max relative closure error 2.452e-16
+
+-- C1  CONDITION NUMBER vs e -- IS THE (w, E) PAIR IDENTIFIABLE? --
+      PREDICTED BEFORE MEASURING: b_w = i z0 and b_E = dz0/dE both tend to
+      i a e^(iE) as e -> 0, so the condition number should grow like 1/e.
+
+            e    pivot spread    spread * e
+       0.0001      9.2773e+06    927.729993
+       0.0003      3.0931e+06    927.915483
+       0.0010      9.2856e+05    928.564407
+       0.0030      3.1014e+05    930.415959
+       0.0100      9.3687e+04    936.866759
+       0.0300      3.1835e+04    955.036294
+       0.1000      1.0153e+04   1015.286133
+
+     (spread * e) varies by only 1.0944x  -> 1/e behaviour CONFIRMED
+  [PASS] the (w, E) degeneracy is REAL and scales as 1/e   spread*e varies 1.0944x over 3 decades of e
+     ⇒ THIS IS M42's POLE, LOCATED: not in the Lagrange equations -- in the
+       NON-IDENTIFIABILITY of w separately from E for a near-circular orbit.
+       Only w + E is observable. The individual numbers below inherit that, and
+       the SUM is the quantity to carry.
+
+-- THE EXTRACTION over 10 revolutions --
+     worst solve residual (relative) : 2.222e-08
+  [FAIL] the 4x4 solve is exact (it is a SOLVE, not a fit)   2.222e-08
+
+     coefficient                    secular rate         per rev   PERIODIC peak  mean scatter
+     delta_a  (SIZE)               -2.210811e-08   -1.288575e-04    9.466239e+00     1.546e-03
+     delta_e  (ECCENTRICITY)        4.735836e-12    2.760290e-08    3.374376e-03     3.312e-07
+     delta_w  (PHASE)               7.246147e-07    4.223429e-03    3.003754e+00     6.950e-06
+     delta_E  (CLOCK)               2.186547e-06    1.274432e-02    3.004984e+00     6.936e-06
+
+-- C2  THE EXTERNAL WITNESS: at i = 0, R = k/r^3 IS CENTRAL, so a AND e HAVE --
+       NO SECULAR DRIFT -- EXACTLY ZERO. Nothing here was told that.
+     delta_a: secular/rev = -1.288575e-04   periodic peak = 9.466239e+00   ratio = 1.361e-05
+  [PASS] delta_a has NO secular drift (central force conservation)   secular is 1.361e-05 of the periodic amplitude
+     delta_e: secular/rev =  2.760290e-08   periodic peak = 3.374376e-03   ratio = 8.180e-06
+  [PASS] delta_e has NO secular drift (central force conservation)   secular is 8.180e-06 of the periodic amplitude
+
+     and the apse rate against its INDEPENDENT closed form:
+       derived   dw/dt = 7.246147308e-07 rad/s
+       classical dw/dt = 2.906794191e-06 rad/s   [(3/4) n J2 (RE/p)^2 (5cos^2 i - 1), i=0]
+       ratio derived/classical = 0.249283
+     ⚑ w and E are degenerate at this e (C1), so the SUM is the identifiable one:
+       d(w+E)/dt derived = 2.911161493e-06 rad/s
+  [PASS] the derived apse rate has the right SIGN and ORDER   ratio 0.249283
+
+-- C3  TEN-REVOLUTION NON-GROWTH of the PERIODIC parts (the gate that caught M43) --
+     coefficient                    rev-1 peak    rev-10 peak   slope/peak
+     delta_a  (SIZE)              9.452186e+00   9.466239e+00    1.650e-03
+  [PASS] delta_a periodic part does NOT grow over 10 revs   10-rev growth is 0.1650% of peak
+     delta_e  (ECCENTRICITY)      3.373527e-03   3.374376e-03    2.796e-04
+  [PASS] delta_e periodic part does NOT grow over 10 revs   10-rev growth is 0.0280% of peak
+     delta_w  (PHASE)             2.975407e+00   3.003754e+00    1.049e-02
+  [PASS] delta_w periodic part does NOT grow over 10 revs   10-rev growth is 1.0486% of peak
+     delta_E  (CLOCK)             2.976659e+00   3.004984e+00    1.047e-02
+  [PASS] delta_E periodic part does NOT grow over 10 revs   10-rev growth is 1.0473% of peak
+
+-- C4  THE SHORT-PERIOD DISPLACEMENT, rebuilt from the periodic coefficients --
+      rev     short-period |dz| (m)
+        1              23616.214595
+        2              23615.986519
+        3              23615.946629
+        4              23616.094913
+        5              23616.431340
+        6              23616.955855
+        7              23617.668381
+        8              23618.568819
+        9              23619.657048
+       10              23620.932926
+
+     peak short-period displacement : 23620.933 m
+     slope = +5.243306e-01 m/rev   over 10 revs = +5.243306 m
+     M43 split3 for comparison      : 3182.675 m with +94.08 m/rev  (FAILED)
+  [PASS] short-period displacement does NOT accumulate over 10 revolutions   10-rev growth +5.243306 m vs peak 23620.933 m
+
+-- C5  ZERO CONTROL: J2 = 0 -> every coefficient identically zero --
+  [PASS] J2 = 0 -> all pair-variable coefficients are 0   max = 0.000000e+00
+
+-- C6  J2 SCALING of the short-period displacement --
+      J2 factor    peak |dz_sp| (m)      ratio
+          1.000        23618.145175           
+          0.500        11809.072588    0.50000
+          0.250         5904.536294    0.50000
+  [PASS] short period HALVES when J2 halves   ratios ['0.50000', '0.50000']
+
+==============================================================================================
+=== FAIL  (1 gate(s) did not pass)
+      - the 4x4 solve is exact (it is a SOLVE, not a fit)
+==============================================================================================

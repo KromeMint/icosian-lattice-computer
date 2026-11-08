@@ -1,0 +1,14 @@
+IS THE FAILED SOLVE GATE THE SAME 1/e DEGENERACY, OR A BUG?
+If residual tracks the condition number, it is the degeneracy already measured in C1.
+
+       e    pivot spread    solve resid    resid/spread
+  0.0001      9.2773e+06     6.3271e-08      6.8200e-15
+  0.0003      3.0931e+06     2.2626e-08      7.3151e-15
+  0.0010      9.2856e+05     2.2224e-08      2.3933e-14
+  0.0030      3.1014e+05     2.7742e-09      8.9450e-15
+  0.0100      9.3687e+04     1.4826e-09      1.5826e-14
+  0.0300      3.1835e+04     9.0733e-10      2.8501e-14
+  0.1000      1.0153e+04     4.2840e-10      4.2195e-14
+
+resid/spread varies by 6.187x  -> flat means resid IS the conditioning
+worst resid 6.327e-08 relative; on a 7000 km orbit that is 442.8995 mm
