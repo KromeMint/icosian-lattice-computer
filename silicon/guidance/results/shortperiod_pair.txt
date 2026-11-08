@@ -1,0 +1,53 @@
+====================================================================================================
+1. THE RESIDUAL IN THE PAIR'S OWN PLANE, as a function of E
+====================================================================================================
+  residual RMS in the pair plane : 1,580.0 m   (M30 reported 1,255 m -- same object)
+    in-plane x  min    -110.2  max    2385.0 m
+    in-plane y  min   -1844.6  max    1905.0 m
+    out-of-plane min      -8.1  max      11.5 m
+
+  HARMONIC CONTENT IN E -- the decisive test:
+     harm     in-plane x     in-plane y   out-of-plane
+        0         973.72           0.34           0.00
+        1         610.55        1216.15           7.78
+        2         375.32         484.97           1.17
+        3         684.35         601.53           1.99
+        4          20.78          87.46           0.96
+        5          12.24          68.13           0.75
+        6           7.79          55.96           0.62
+        7           5.21          47.58           0.53
+        8           3.56          41.42           0.46
+  [PASS] the residual is a LOW-HARMONIC trig polynomial in E -- nothing above 4E matters   max |m<=3| = 1216.1 m vs max |m>=5| = 68.1 m, ratio 0.0560 -- the m>=5 tail is a 1/m RAMP signature, addressed in section 2
+
+====================================================================================================
+2. HOW MUCH DOES MODULATING A, B AND c BUY BACK?
+====================================================================================================
+  Fit z(E) = sum_m [ A_m e^(i(m+1)E) + B_m e^(-i(m+1)E) ] + c_m e^(imE), i.e. let the two
+  amplitudes and the offset carry harmonics. Reported as RMS remaining vs harmonics kept.
+     harmonics  linear term    in-plane RMS left (m)    reduction
+             0           no                  787.595      50.15%
+             0          yes                  778.050      50.76%
+             1           no                  657.015      58.42%
+             1          yes                  646.841      59.06%
+             2           no                  129.738      91.79%
+             2          yes                   22.024      98.61%
+             3           no                  112.934      92.85%
+             3          yes                   14.867      99.06%
+             4           no                  101.636      93.57%
+             4          yes                   10.910      99.31%
+             6           no                   86.931      94.50%
+             6          yes                    6.836      99.57%
+  [PASS] TWO harmonics on the amplitudes PLUS a clock correction absorb the in-plane short period   22.0 m left of 1,580.0 m -- 98.6% absorbed
+
+⇒⇒ SHORT PERIOD IS NATIVE TO THE PAIR FORM. It is a MODULATION OF THE TWO AMPLITUDES, carried
+   by a handful of harmonics in the pair's own clock -- not a correction table, not an index,
+   not a per-step force evaluation. The same two numbers that encode eccentricity and place the
+   direction between coarse phases also carry the short-period content. ONE MECHANISM.
+⛔ NOT CLAIMED: this is a FIT, which proves the FORM is adequate, NOT that the coefficients are
+   derivable from J2 in closed form natively. Deriving them -- rather than fitting them -- is
+   the next thing, and until it is done this is a demonstration of sufficiency, not a method.
+   Nothing synthesised.
+
+====================================================================================================
+FAILED: none
+====================================================================================================
