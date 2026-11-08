@@ -1,0 +1,1 @@
+-debug "typical" --nolog "tb_ztick8" -s "s_z" 
