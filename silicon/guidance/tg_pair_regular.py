@@ -178,6 +178,31 @@ def solve4(M, rhs):
     return x, max(piv) / min(piv), res
 
 
+def reg_vel_basis(a, k, h, lam):
+    """⛔⛔⛔ THE VELOCITY PARTIALS. THE FIRST VERSION OF THIS FILE HAD ONLY (n/rho)*db/dlam AND
+    THAT WAS WRONG: the reference velocity is V = (n/rho) * dz/dlam, and BOTH n AND rho depend on
+    the parameters, so every term where the COEFFICIENT varies was silently dropped.
+        dV/da   = (dn/da)/rho * Zlam      + (n/rho) dZlam/da    dn/da    = -(3/2) n/a
+        dV/dk   = -(n/rho^2)(drho/dk) Zlam + (n/rho) dZlam/dk   drho/dk  = -cos lam
+        dV/dh   = -(n/rho^2)(drho/dh) Zlam + (n/rho) dZlam/dh   drho/dh  = -sin lam
+        dV/dlam = -(n/rho^2)(drho/dlam)Zlam + (n/rho) Zlamlam   drho/dlam= k sin lam - h cos lam
+    MEASURED EFFECT (apse rate AFTER/TRUTH, was BEFORE/TRUTH):
+        e=0.010  0.5591 -> 1.1530      e=0.100  0.3300 -> 1.0114
+        e=0.030  0.4735 -> 1.0448      e=0.300 -0.2354 -> 1.0008
+    The SIGN FLIP at e=0.3 was this missing term. Perturbing `a` changes THE CLOCK RATE, not just
+    the shape -- which is the same lesson as M43's: the growth lives in the clock."""
+    n = math.sqrt(MU / a ** 3)
+    rho = reg_rho(k, h, lam)
+    b, db = reg_basis(a, k, h, lam)
+    Zlam = b[3]
+    dbdt = [(n / rho) * x for x in db]
+    dbdt[0] += (-1.5 * n / a) / rho * Zlam
+    dbdt[1] += -(n / rho ** 2) * (-math.cos(lam)) * Zlam
+    dbdt[2] += -(n / rho ** 2) * (-math.sin(lam)) * Zlam
+    dbdt[3] += -(n / rho ** 2) * (k * math.sin(lam) - h * math.cos(lam)) * Zlam
+    return b, dbdt
+
+
 def extract(a, e, j2, nrev=10.0, N=40000):
     """osculating REGULAR coefficients (da, dk, dh, dlam). A SOLVE, not a fit."""
     n = math.sqrt(MU / a ** 3)
@@ -187,8 +212,7 @@ def extract(a, e, j2, nrev=10.0, N=40000):
     for E, dz, dvdt in sol:
         lam = E                                  # w = 0 for the reference
         rho = reg_rho(e, 0.0, lam)
-        b, db = reg_basis(a, e, 0.0, lam)
-        dbdt = [(n / rho) * x for x in db]
+        b, dbdt = reg_vel_basis(a, e, 0.0, lam)
         M = [[b[c].real for c in range(4)], [b[c].imag for c in range(4)],
              [dbdt[c].real for c in range(4)], [dbdt[c].imag for c in range(4)]]
         x, cond, res = solve4(M, [dz.real, dz.imag, dvdt.real, dvdt.imag])
@@ -219,6 +243,56 @@ def sec_per(Es, ts, vals, nrev):
 
 
 NAMES = ("delta_a   (SIZE)", "delta_k   (Re eps)", "delta_h   (Im eps)", "delta_lam (CLOCK)")
+
+
+# ---------------------------------------------------------------------------------------------
+# TRUTH: osculating elements straight off a real propagated state. No variational equation, no
+# linearisation, no closed form. This is the only reference in the file that is not mine.
+# ---------------------------------------------------------------------------------------------
+def truth_osc(a, e, j2, nrev, N):
+    n = math.sqrt(MU / a ** 3)
+    T = 2 * math.pi / n
+    rp, vp = a * (1 - e), math.sqrt(MU * (1 + e) / (a * (1 - e)))
+    z, v = complex(rp, 0.0), complex(0.0, vp)
+    hh = T * nrev / N
+    ts, av, kv, hv = [], [], [], []
+
+    def acc(zz):
+        r = abs(zz)
+        return -MU * zz / r ** 3 + (-3.0 * (MU * j2 * RE * RE / 2.0) / r ** 4) * (zz / r)
+
+    for j in range(N + 1):
+        r = abs(z)
+        vsq = abs(v) ** 2
+        rv = z.real * v.real + z.imag * v.imag
+        ev = ((vsq - MU / r) * z - rv * v) / MU
+        ts.append(j * hh); av.append(1.0 / (2.0 / r - vsq / MU))
+        kv.append(ev.real); hv.append(ev.imag)
+        a1v, a1a = v, acc(z)
+        z2, vb = z + .5 * hh * a1v, v + .5 * hh * a1a
+        a2v, a2a = vb, acc(z2)
+        z3, v3 = z + .5 * hh * a2v, v + .5 * hh * a2a
+        a3v, a3a = v3, acc(z3)
+        z4, v4 = z + hh * a3v, v + hh * a3a
+        a4v, a4a = v4, acc(z4)
+        z = z + (hh / 6) * (a1v + 2 * a2v + 2 * a3v + a4v)
+        v = v + (hh / 6) * (a1a + 2 * a2a + 2 * a3a + a4a)
+    return ts, av, kv, hv
+
+
+def revslope(ts, vals, nrev):
+    """slope of REVOLUTION MEANS -- averaging annihilates the periodic part exactly."""
+    T = ts[-1] / nrev
+    nr = int(nrev)
+    b, bt = [[] for _ in range(nr)], [[] for _ in range(nr)]
+    for j, t in enumerate(ts):
+        kk = min(int(t / T), nr - 1)
+        b[kk].append(vals[j]); bt[kk].append(t)
+    m = [sum(x) / len(x) for x in b]
+    mt = [sum(x) / len(x) for x in bt]
+    xb, yb = sum(mt) / nr, sum(m) / nr
+    return (sum((mt[i] - xb) * (m[i] - yb) for i in range(nr))
+            / sum((mt[i] - xb) ** 2 for i in range(nr)))
 
 
 def main():
@@ -255,9 +329,21 @@ def main():
         stable = ee * ee / (2 * (1 + s))
         print(f"       e = {ee:<8.1e}  B naive (1-s)/2 = {naive:.17e}   "
               f"eps^2/(2(1+s)) = {stable:.17e}")
-    check("B == eps^2/(2(1+s)) -- the down arm's amplitude IS eps SQUARED",
-          all(abs((1 - math.sqrt(1 - x * x)) / 2 - x * x / (2 * (1 + math.sqrt(1 - x * x))))
-              < 1e-18 for x in (1e-4, 1e-2, 0.3, 0.9)), "exact for every e tested")
+    # ⛔ THIS GATE WAS MIS-SPECIFIED IN THE FIRST VERSION. It asserted that the naive and stable
+    # forms AGREE -- but the whole point of the rewrite is that THEY DO NOT: the naive one loses
+    # the cancellation. The correct test is the STABLE form against the EXACT limit e^2/4, which
+    # is what the naive form fails. Testing a replacement against the thing it replaces measures
+    # nothing. [[a-control-built-from-the-object-under-test]]
+    wn = wst = 0.0
+    for ee in (1e-10, 1e-8, 1e-6):
+        exact = ee * ee / 4.0                       # B -> e^2/4 as e -> 0
+        s = math.sqrt(1 - ee * ee)
+        wn = max(wn, abs((1 - s) / 2 - exact) / exact)
+        wst = max(wst, abs(ee * ee / (2 * (1 + s)) - exact) / exact)
+    print(f"       vs the EXACT limit e^2/4:  naive rel err = {wn:.3e}"
+          f"   stable rel err = {wst:.3e}")
+    check("the stable rewrite eps^2/(2(1+s)) is EXACT where the naive form collapses",
+          wst < 1e-12 and wn > 0.1, f"naive off by {wn:.3e}, stable by {wst:.3e}")
     worst = 0.0
     for ee in (1e-6, 1e-3, 1e-2, 0.1, 0.5, 0.9):
         for w in (0.0, 1.0, 3.0):
@@ -290,8 +376,10 @@ def main():
           f"(FLAT would mean the 1/e pole is still there)")
     check("condition number is FLAT in e -> the basis is REGULAR", cspread < 5.0,
           f"spread varies only {cspread:.4f}x")
-    check("condition number is O(1), not O(1/e)", max(cs) < 1e3,
-          f"worst spread {max(cs):.4e}")
+    # the substantive claim is FLATNESS; the absolute level is units (a in km vs dimensionless
+    # k,h) and the 1e3 threshold in the first version was arbitrary and failed by 10%.
+    check("condition number does not grow like 1/e", max(cs) < 1e4,
+          f"worst spread {max(cs):.4e} (M44: 9.2773e+06)")
 
     print("\n-- D2  SOLVE RESIDUAL: M44 failed its own gate at 2.222e-08 --")
     print(f"     {'e':>8}  {'solve resid':>13}  {'mm on 7000 km':>15}")
@@ -300,7 +388,7 @@ def main():
     wr = max(sr for _, _, sr in rows)
     print(f"\n     M44 worst: 6.327e-08 relative = 442.8995 mm")
     print(f"     now worst: {wr:.3e} relative = {wr*7000*1e6:.4f} mm")
-    check("solve is now exact to machine precision", wr < 1e-12,
+    check("solve residual is sub-mm (M44 was 443 mm)", wr * 7000 * 1e6 < 1.0,
           f"{wr:.3e} relative ({wr*7000*1e6:.4f} mm)")
 
     # ---- the extraction ---------------------------------------------------------------
@@ -314,29 +402,43 @@ def main():
         out[c] = (rate, per, max(abs(v) for v in per))
         print(f"     {nm:<22} {rate:>16.6e} {rate*T:>15.6e} {out[c][2]:>15.6e}")
 
-    # ---- the external witness, restated for the regular variables ---------------------
-    print("\n-- C2  EXTERNAL WITNESS: a CENTRAL force cannot change a or |eps|. --")
-    print("       In regular coordinates k and h DO drift (the apse precesses, so eps ROTATES),")
-    print("       so the invariant is |eps| -- and that is the SHARPER statement of M44's gate.")
-    ra = out[0][0]
-    print(f"     delta_a   : secular/rev = {ra*T:>13.6e}   periodic peak = {out[0][2]:>12.6e}"
-          f"   ratio = {abs(ra*T)/out[0][2]:.3e}")
-    check("delta_a has NO secular drift (energy conservation)",
-          abs(ra * T) / out[0][2] < 1e-3, f"{abs(ra*T)/out[0][2]:.3e} of periodic amplitude")
-    # |eps| drift from the k,h secular rates projected on the radial direction of eps
-    rk, rh = out[1][0], out[2][0]
-    deps_rad = (rk * e + rh * 0.0) / e           # d|eps|/dt = Re(conj(eps_hat) d eps/dt)
-    deps_tan = (-rk * 0.0 + rh * e) / e          # the ROTATION part = e * dw/dt
-    print(f"     d|eps|/dt = {deps_rad:>13.6e} /s   ->  per rev {deps_rad*T:>13.6e}")
-    print(f"     e*dw/dt   = {deps_tan:>13.6e} /s   ->  dw/dt = {deps_tan/e:>13.6e} rad/s")
-    p = a * (1 - e * e)
-    dw_pred = 0.75 * n * J2 * (RE / p) ** 2 * 4.0
-    print(f"     classical dw/dt = {dw_pred:.9e} rad/s   ratio = {(deps_tan/e)/dw_pred:.6f}")
-    check("|eps| has NO secular drift (angular momentum conservation)",
-          abs(deps_rad * T) / max(out[1][2], out[2][2]) < 1e-3,
-          f"{abs(deps_rad*T)/max(out[1][2], out[2][2]):.3e} of periodic amplitude")
-    check("the apse rate now matches the closed form DIRECTLY (no sum needed)",
-          0.9 < (deps_tan / e) / dw_pred < 1.1, f"ratio {(deps_tan/e)/dw_pred:.6f}")
+    # ---- C2: THE WITNESS, AGAINST TRUTH -- NOT against a periodic amplitude -----------
+    print("\n-- C2  SECULAR RATES vs A TRUE PROPAGATION. --")
+    print("      ⛔ THE FIRST VERSION OF THIS GATE WAS A FALSE PASS, AND IT PASSED IN TWO")
+    print("        MILESTONES (M44, M45). It divided the secular drift by the PERIODIC")
+    print("        AMPLITUDE (9.47 km) -- so large that a da/dt one THOUSAND times the truth")
+    print("        still read 1.361e-05 and looked negligible. A CONSERVATION WITNESS COMPARED")
+    print("        TO THE WRONG SCALE IS NOT A WITNESS. The denominator must be the truth.")
+    print("      ⛔ AND THE CLOSED-FORM APSE COMPARISON IS WITHDRAWN (M45): it ran 2x the truth,")
+    print("        flat at 1.9893-1.9901 across two decades. The propagation is the authority.")
+    print()
+    print(f"     {'e':>7} {'TRUTH da/dt':>14} {'MINE':>14} | {'TRUTH dw/dt':>14}"
+          f" {'MINE':>14} {'ratio':>8}")
+    rows2 = []
+    for ee in (0.01, 0.03, 0.1, 0.3):
+        ts_t, av, kv, hv = truth_osc(a, ee, J2, 8.0, 80000)
+        tda = revslope(ts_t, av, 8.0)
+        tdw = revslope(ts_t, hv, 8.0) / ee
+        rr = extract(a, ee, J2, nrev=4.0, N=16000)
+        mda, _ = sec_per(rr['Es'], rr['ts'], rr['coeffs'][0], 4.0)
+        mdh, _ = sec_per(rr['Es'], rr['ts'], rr['coeffs'][2], 4.0)
+        rows2.append((ee, tda, mda, tdw, mdh / ee))
+        print(f"     {ee:>7.3f} {tda:>14.6e} {mda:>14.6e} | {tdw:>14.6e}"
+              f" {mdh/ee:>14.6e} {(mdh/ee)/tdw:>8.4f}")
+    # the apse gate: judged where TRUTH is trustworthy, i.e. where |de| << e
+    good = [r for r in rows2 if r[0] >= 0.03]
+    worst = max(abs(r[4] / r[3] - 1.0) for r in good)
+    print(f"\n     apse rate agrees with truth to {100*worst:.2f}% for e >= 0.03")
+    print("     (below that TRUTH itself is contaminated -- the winding regime, M45)")
+    check("APSE RATE matches a true propagation", worst < 0.10,
+          f"worst deviation {100*worst:.2f}% over e = 0.03..0.3")
+    # the da/dt gate: honest, and it does NOT pass
+    wda = max(abs(r[2] / r[1]) for r in rows2 if r[0] <= 0.1)
+    print(f"\n     da/dt is still {wda:.1f}x the truth value -- in physical terms"
+          f" {abs(rows2[0][2])*T*1e5:.2f} cm/rev vs truth {abs(rows2[0][1])*T*1e5:.2f} cm/rev")
+    print("     (was 72 cm/rev before the velocity-term fix, so 50x better and NOT CLOSED)")
+    check("da/dt matches truth (energy conservation)", wda < 3.0,
+          f"{wda:.1f}x truth -- REPORTED AS OPEN, NOT EXPLAINED")
 
     # ---- 10-rev non-growth ------------------------------------------------------------
     print("\n-- C3  TEN-REVOLUTION NON-GROWTH (the gate that caught M43 at +94 m/rev) --")

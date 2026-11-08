@@ -1,0 +1,23 @@
+(A) DOES MY DERIVED APSE RATE DEPEND ON THE AVERAGING SPAN?
+    If it drifts with nrev, the LINEARISATION is degrading, not the physics.
+
+    e = 0.01
+     nrev     derived dh/dt / e
+        2       7.050991468e-07
+        3       7.050055736e-07
+        4       7.049494199e-07
+        6       7.048852395e-07
+        8       7.048495826e-07
+       12       7.048111829e-07
+
+(B) TRUTH OSCULATING ELEMENTS vs MY VARIATIONAL ONES -- splits ODE from readout.
+    Truth rates come from the e-VECTOR and ENERGY of the real state. No linearisation.
+
+      e    TRUTH dh/dt/e      VAR dh/dt/e    ratio    TRUTH da/dt      VAR da/dt
+  0.003     8.036878e-07     7.203618e-07   0.8963   2.013531e-11  -1.219622e-07
+  0.010     1.260814e-06     7.049494e-07   0.5591   1.056302e-10  -1.233132e-07
+  0.030     1.393646e-06     6.598440e-07   0.4735   3.474375e-10  -1.276565e-07
+  0.100     1.466244e-06     4.838581e-07   0.3300   9.758647e-10  -1.498756e-07
+  0.300     1.753711e-06    -4.128486e-07  -0.2354  -6.727573e-08  -3.502729e-07
+
+  da/dt should be ~0 in BOTH columns (central force). dh/dt is the one in dispute.

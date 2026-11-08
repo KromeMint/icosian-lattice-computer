@@ -1,0 +1,105 @@
+==============================================================================================
+THE PAIR FORM'S OWN REGULAR FORM -- omega never appears alone
+==============================================================================================
+
+a = 7000.0 km   e = 0.001   J2 = 1.08262668e-03
+
+  z = a [ ((1+s)/2) e^(i lam) + (eps^2/(2(1+s))) e^(-i lam) - eps ]
+  eps = e e^(i w) = k + i h     lam = w + E     s = sqrt(1 - |eps|^2)
+
+-- I1  IDENTITY CONTROL: the regular form must reproduce the rotated pair form --
+      EXACTLY, at many (e, w), BEFORE any conclusion is drawn from it.
+  [PASS] regular form == rotated pair form (1998 points, e up to 0.9)   max |diff| = 8.544e-12 km
+
+     and the two regular rewrites that remove the cancellation:
+       e = 1.0e-08   B naive (1-s)/2 = 5.55111512312578270e-17   eps^2/(2(1+s)) = 2.50000000000000026e-17
+       e = 1.0e-04   B naive (1-s)/2 = 2.50000004031747380e-09   eps^2/(2(1+s)) = 2.50000000625000016e-09
+       e = 1.0e-02   B naive (1-s)/2 = 2.50006250312462264e-05   eps^2/(2(1+s)) = 2.50006250312519557e-05
+       e = 3.0e-01   B naive (1-s)/2 = 2.30303992915271705e-02   eps^2/(2(1+s)) = 2.30303992915271739e-02
+       e = 9.0e-01   B naive (1-s)/2 = 2.82055052822966390e-01   eps^2/(2(1+s)) = 2.82055052822966390e-01
+       vs the EXACT limit e^2/4:  naive rel err = 1.220e+00   stable rel err = 2.500e-13
+  [PASS] the stable rewrite eps^2/(2(1+s)) is EXACT where the naive form collapses   naive off by 1.220e+00, stable by 2.500e-13
+  [PASS] rho == 1 - Re(conj(eps) e^(i lam)) -- no omega   max |diff| = 5.551e-16
+
+-- D1  THE DECISIVE TEST: is the CONDITION NUMBER now O(1) AND FLAT in e? --
+      M44's basis: 9.2856e+05 at e = 1e-3, going as EXACTLY 1/e.
+      PREDICTED: a regular basis stops depending on e at all.
+
+            e    pivot spread     spread * e     M44 spread   improvement
+       0.0001      1.8555e+03       0.185554     9.2773e+06       4999.8x
+       0.0003      1.8561e+03       0.556818     3.0931e+06       1666.5x
+       0.0010      1.8579e+03       1.857893     9.2856e+05        499.8x
+       0.0030      1.8631e+03       5.589438     3.1014e+05        166.5x
+       0.0100      1.8815e+03      18.815427     9.3687e+04         49.8x
+       0.0300      1.9348e+03      58.043301     3.1835e+04         16.5x
+       0.1000      2.1263e+03     212.628625     1.0153e+04          4.8x
+
+     pivot spread varies by 1.1459x over three decades of e
+     spread*e varies by 1145.9x  (FLAT would mean the 1/e pole is still there)
+  [PASS] condition number is FLAT in e -> the basis is REGULAR   spread varies only 1.1459x
+  [PASS] condition number does not grow like 1/e   worst spread 2.1263e+03 (M44: 9.2773e+06)
+
+-- D2  SOLVE RESIDUAL: M44 failed its own gate at 2.222e-08 --
+            e    solve resid    mm on 7000 km
+       0.0001     7.0361e-12           0.0493
+       0.0003     3.2108e-11           0.2248
+       0.0010     1.3104e-11           0.0917
+       0.0030     1.1935e-11           0.0835
+       0.0100     2.4807e-12           0.0174
+       0.0300     1.7787e-11           0.1245
+       0.1000     3.4190e-11           0.2393
+
+     M44 worst: 6.327e-08 relative = 442.8995 mm
+     now worst: 3.419e-11 relative = 0.2393 mm
+  [PASS] solve residual is sub-mm (M44 was 443 mm)   3.419e-11 relative (0.2393 mm)
+
+-- THE EXTRACTION over 10 revolutions, in REGULAR coordinates --
+     coefficient                secular rate         per rev   PERIODIC peak
+     delta_a   (SIZE)           4.432378e-11    2.583419e-07    1.889487e-02
+     delta_k   (Re eps)         3.156702e-12    1.839889e-08    1.349632e-03
+     delta_h   (Im eps)         1.453397e-09    8.471149e-06    1.348229e-03
+     delta_lam (CLOCK)          2.911161e-06    1.696775e-02    1.348791e-03
+
+-- C2  SECULAR RATES vs A TRUE PROPAGATION. --
+      ⛔ THE FIRST VERSION OF THIS GATE WAS A FALSE PASS, AND IT PASSED IN TWO
+        MILESTONES (M44, M45). It divided the secular drift by the PERIODIC
+        AMPLITUDE (9.47 km) -- so large that a da/dt one THOUSAND times the truth
+        still read 1.361e-05 and looked negligible. A CONSERVATION WITNESS COMPARED
+        TO THE WRONG SCALE IS NOT A WITNESS. The denominator must be the truth.
+      ⛔ AND THE CLOSED-FORM APSE COMPARISON IS WITHDRAWN (M45): it ran 2x the truth,
+        flat at 1.9893-1.9901 across two decades. The propagation is the authority.
+
+           e    TRUTH da/dt           MINE |    TRUTH dw/dt           MINE    ratio
+       0.010   2.237596e-10   2.453320e-09 |   1.260828e-06   1.453685e-06   1.1530
+       0.030   7.511000e-10   7.525607e-09 |   1.393651e-06   1.456014e-06   1.0447
+       0.100   2.545916e-09   2.761407e-08 |   1.466246e-06   1.482904e-06   1.0114
+       0.300  -5.994162e-08   1.289033e-07 |   1.753713e-06   1.755095e-06   1.0008
+
+     apse rate agrees with truth to 4.47% for e >= 0.03
+     (below that TRUTH itself is contaminated -- the winding regime, M45)
+  [PASS] APSE RATE matches a true propagation   worst deviation 4.47% over e = 0.03..0.3
+
+     da/dt is still 11.0x the truth value -- in physical terms 1.43 cm/rev vs truth 0.13 cm/rev
+     (was 72 cm/rev before the velocity-term fix, so 50x better and NOT CLOSED)
+  [FAIL] da/dt matches truth (energy conservation)   11.0x truth -- REPORTED AS OPEN, NOT EXPLAINED
+
+-- C3  TEN-REVOLUTION NON-GROWTH (the gate that caught M43 at +94 m/rev) --
+     rev 1 = 13346.624752 m    rev 10 = 13359.711028 m
+     peak  = 13359.711 m    slope = +1.454104e+00 m/rev    over 10 revs +14.541043 m
+     M44 for comparison: 23620.933 m peak, +0.52 m/rev
+  [PASS] short-period displacement does NOT accumulate   10-rev growth +14.541043 m vs peak 13359.711 m
+
+-- C5  ZERO CONTROL --
+  [PASS] J2 = 0 -> all regular coefficients exactly 0   max = 0.000000e+00
+
+-- C6  J2 SCALING --
+      J2 factor    peak |dz_sp| (m)      ratio
+          1.000        13349.184121           
+          0.500         6674.592061    0.50000
+          0.250         3337.296030    0.50000
+  [PASS] short period HALVES when J2 halves   ratios ['0.50000', '0.50000']
+
+==============================================================================================
+=== FAIL  (1 gate(s) did not pass)
+      - da/dt matches truth (energy conservation)
+==============================================================================================
