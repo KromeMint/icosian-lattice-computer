@@ -23,6 +23,10 @@ THIS FILE TESTS THE DISCRIMINATING CLAIM RATHER THAN ASSERTING IT:
      rather than a parameter bolted on. This is the one I am least sure of and I will report
      what it measures, not what I want.
 """
+  # ⛔⛔⛔ TRUE-ANOMALY FACTOR CORRECTED. This read sqrt(1-e^2)*sin(E/2); the half-angle
+  #   relation is tan(nu/2) = sqrt((1+e)/(1-e)) tan(E/2). The identity r cos nu == a(cos E - e)
+  #   -- which IS the definition of the true anomaly -- failed by 7,003.5 m at e=0.001 with the
+  #   old factor and holds to 0.0 m with this one. The bad line was copied into 9 files.
 import math, sys, cmath
 PHI=(1+5**0.5)/2
 MU=398600.4418
@@ -70,7 +74,7 @@ for k in range(NT):
     M=2*math.pi*k/NT
     E=M
     for _ in range(200): E=E-(E-e*math.sin(E)-M)/(1-e*math.cos(E))
-    nu=2*math.atan2(math.sqrt(1-e*e)*math.sin(E/2), math.cos(E/2))%(2*math.pi)
+    nu=2*math.atan2(math.sqrt(1+e)*math.sin(E/2), math.sqrt(1-e)*math.cos(E/2))%(2*math.pi)
     Es.append(E); nus.append(nu)
 for k in (0,1,2,7,15,22,29):
     dE=(Es[(k+1)%NT]-Es[k])%(2*math.pi); dn=(nus[(k+1)%NT]-nus[k])%(2*math.pi)

@@ -34,7 +34,7 @@ n0=math.sqrt(MU/a0**3); period=2*math.pi/n0
 def kep2cart(a,e,i,raan,argp,M):
     E=M
     for _ in range(80): E=E-(E-e*math.sin(E)-M)/(1-e*math.cos(E))
-    nu=2*math.atan2(math.sqrt(1-e*e)*math.sin(E/2),math.cos(E/2))
+    nu=2*math.atan2(math.sqrt(1+e)*math.sin(E/2), math.sqrt(1-e)*math.cos(E/2))
     r=a*(1-e*math.cos(E)); p=a*(1-e*e)
     rp=(r*math.cos(nu), r*math.sin(nu), 0.0)
     vp=(-math.sqrt(MU/p)*math.sin(nu), math.sqrt(MU/p)*(e+math.cos(nu)), 0.0)

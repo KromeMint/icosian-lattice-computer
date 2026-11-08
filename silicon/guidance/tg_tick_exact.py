@@ -18,6 +18,10 @@ Limb bits ~ 0.694 K, so that is 2^-(limb bits): EXACTLY ONE BIT OF ACCURACY PER 
 with NO saturation, until the anchors' own precision runs out (which is now 80 digits, not 16).
 If it still saturates, the floor is somewhere else and I will find it rather than cap the sweep.
 """
+  # ⛔⛔⛔ TRUE-ANOMALY FACTOR CORRECTED. This read sqrt(1-e^2)*sin(E/2); the half-angle
+  #   relation is tan(nu/2) = sqrt((1+e)/(1-e)) tan(E/2). The identity r cos nu == a(cos E - e)
+  #   -- which IS the definition of the true anomaly -- failed by 7,003.5 m at e=0.001 with the
+  #   old factor and holds to 0.0 m with this one. The bad line was copied into 9 files.
 import sys
 from mpmath import mp, mpf, sqrt, cos, sin, atan2, pi, floor as mfloor
 mp.dps = 80                      # ⛔ the whole point: 80 digits, not 16
@@ -60,7 +64,7 @@ def kepler(M):
 def ref_state(t):
     R=dRdt*t; w=dwdt*t; M=nM*t
     E=kepler(M)
-    nu=2*atan2(sqrt(1-e0*e0)*sin(E/2), cos(E/2))
+    nu=2*atan2(sqrt(1+e0)*sin(E/2), sqrt(1-e0)*cos(E/2))
     r=a0*(1-e0*cos(E))
     rp=(r*cos(nu), r*sin(nu), mpf(0)); vp=(-VR*sin(nu), VR*(e0+cos(nu)), mpf(0))
     cR,sR=cos(R),sin(R); cw,sw=cos(w),sin(w); ci,si=cos(inc),sin(inc)
@@ -76,7 +80,7 @@ def anchors(K):
     A=[]
     for k in range(NT):
         M=2*pi*k/NT; E=kepler(M)
-        nu=2*atan2(sqrt(1-e0*e0)*sin(E/2), cos(E/2))
+        nu=2*atan2(sqrt(1+e0)*sin(E/2), sqrt(1-e0)*cos(E/2))
         A.append((snap(1-e0*cos(E),K), snap(cos(nu),K), snap(sin(nu),K),
                   snap(-sin(nu),K),    snap(e0+cos(nu),K)))
     ANCH[K]=A; return A

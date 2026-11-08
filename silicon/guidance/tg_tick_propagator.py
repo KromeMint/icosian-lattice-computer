@@ -32,6 +32,10 @@ PREDICTIONS:
   P3 the reference must be an INDEPENDENT implementation. It is: Newton on Kepler's equation,
      sharing no function with the propagator.
 """
+  # ⛔⛔⛔ TRUE-ANOMALY FACTOR CORRECTED. This read sqrt(1-e^2)*sin(E/2); the half-angle
+  #   relation is tan(nu/2) = sqrt((1+e)/(1-e)) tan(E/2). The identity r cos nu == a(cos E - e)
+  #   -- which IS the definition of the true anomaly -- failed by 7,003.5 m at e=0.001 with the
+  #   old factor and holds to 0.0 m with this one. The bad line was copied into 9 files.
 import math,os,sys,time
 from collections import Counter
 PHI=(1+5**0.5)/2
@@ -65,7 +69,7 @@ def ref_state(t):
     M=(n0+f*math.sqrt(1-e0*e0)*(1-1.5*math.sin(inc)**2))*t
     E=M
     for _ in range(90): E=E-(E-e0*math.sin(E)-M)/(1-e0*math.cos(E))
-    nu=2*math.atan2(math.sqrt(1-e0*e0)*math.sin(E/2), math.cos(E/2))
+    nu=2*math.atan2(math.sqrt(1+e0)*math.sin(E/2), math.sqrt(1-e0)*math.cos(E/2))
     r=a0*(1-e0*math.cos(E))
     vr=math.sqrt(MU/p)
     rp=(r*math.cos(nu), r*math.sin(nu), 0.0)
@@ -87,7 +91,7 @@ def anchors(K):
         M=2*math.pi*k/NT        # the anchor phase IS mean anomaly; the RATE lives in dt, not here
         E=M
         for _ in range(90): E=E-(E-e0*math.sin(E)-M)/(1-e0*math.cos(E))
-        nu=2*math.atan2(math.sqrt(1-e0*e0)*math.sin(E/2), math.cos(E/2))
+        nu=2*math.atan2(math.sqrt(1+e0)*math.sin(E/2), math.sqrt(1-e0)*math.cos(E/2))
         ra=1-e0*math.cos(E)
         A.append((snap(ra,K), snap(math.cos(nu),K), snap(math.sin(nu),K),
                   snap(-math.sin(nu),K), snap(e0+math.cos(nu),K)))

@@ -12,6 +12,10 @@
    implement the references and TIME THEM ON THIS MACHINE. Every number below is measured
    locally, on the same CPU, in the same process.
 """
+  # ⛔⛔⛔ TRUE-ANOMALY FACTOR CORRECTED. This read sqrt(1-e^2)*sin(E/2); the half-angle
+  #   relation is tan(nu/2) = sqrt((1+e)/(1-e)) tan(E/2). The identity r cos nu == a(cos E - e)
+  #   -- which IS the definition of the true anomaly -- failed by 7,003.5 m at e=0.001 with the
+  #   old factor and holds to 0.0 m with this one. The bad line was copied into 9 files.
 import math, time, sys
 import numpy as np
 
@@ -25,7 +29,7 @@ def kepler_analytic(a, e, i, raan, argp, M0, n, t):
     E = M
     for _ in range(8):
         E = E - (E - e*math.sin(E) - M)/(1 - e*math.cos(E))
-    nu = 2*math.atan2(math.sqrt(1-e*e)*math.sin(E/2), math.cos(E/2))
+    nu = 2*math.atan2(math.sqrt(1+e)*math.sin(E/2), math.sqrt(1-e)*math.cos(E/2))
     r = a*(1-e*math.cos(E))
     return r, nu
 

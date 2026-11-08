@@ -135,7 +135,7 @@ def sec_model(prm,t):
     M=M0+(nn+f*math.sqrt(1-e*e)*(1-1.5*math.sin(i)**2))*t
     E=M
     for _ in range(80): E=E-(E-e*math.sin(E)-M)/(1-e*math.cos(E))
-    nu=2*math.atan2(math.sqrt(1-e*e)*math.sin(E/2),math.cos(E/2)); r=a*(1-e*math.cos(E))
+    nu=2*math.atan2(math.sqrt(1+e)*math.sin(E/2), math.sqrt(1-e)*math.cos(E/2)); r=a*(1-e*math.cos(E))
     cR,sR=math.cos(R),math.sin(R); cw,sw=math.cos(wq),math.sin(wq); ci,si=math.cos(i),math.sin(i)
     Rm=((cR*cw-sR*sw*ci,-cR*sw-sR*cw*ci, sR*si),
         (sR*cw+cR*sw*ci,-sR*sw+cR*cw*ci,-cR*si),
