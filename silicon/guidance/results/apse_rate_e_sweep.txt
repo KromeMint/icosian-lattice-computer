@@ -1,0 +1,12 @@
+THE APSE RATE IS ONLY DEFINED WHERE THE PERTURBATION IS SMALLER THAN THE ELEMENT
+
+      e    |de|/e  turns/rev    TRUTH dw/dt       DERIVED     CLASSICAL  der/truth  cls/truth
+  0.001    3.3740     1.0032   1.080926e-03  7.247340e-07  2.906794e-06     0.0007     0.0027
+  0.003    1.1269     0.0020   1.461248e-06  7.203618e-07  2.906841e-06     0.4930     1.9893
+  0.010    0.3411     0.0015   1.460928e-06  7.049494e-07  2.907370e-06     0.4825     1.9901
+  0.030    0.1183     0.0014   1.463228e-06  6.598440e-07  2.912028e-06     0.4510     1.9901
+  0.100    0.0556     0.0014   1.490857e-06  4.838581e-07  2.965808e-06     0.3246     1.9893
+  0.300    0.0836     0.0017   1.769570e-06 -4.128486e-07  3.510190e-06    -0.2333     1.9836
+
+turns/rev near 1.0 => the e-vector WINDS, dw/dt is not a rate at all.
+turns/rev near 0.0 => the apse genuinely precesses and the comparison is valid.

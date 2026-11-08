@@ -1,0 +1,13 @@
+EXTERNAL WITNESS -- dw/dt read from the ECCENTRICITY VECTOR of a true propagation
+  span 20 revolutions, 400000 RK4 steps, i = 0 (exactly planar)
+
+  TRUTH      dw/dt = 1.080926353e-03 rad/s   (from e-vector of the propagated state)
+  MY DERIVED dw/dt = 7.246147308e-07 rad/s   ratio to truth = 0.000670
+  CLASSICAL  dw/dt = 2.906794191e-06 rad/s   ratio to truth = 0.002689
+             [(3/4) n J2 (RE/p)^2 (5cos^2 i - 1), i=0 -> factor 4]
+
+  and with the (5cos^2 i - 1) factor set to 1 instead of 4:
+  CLASSICAL/4      = 7.266985478e-07 rad/s   ratio to truth = 0.000672
+
+  d|e_vec|/dt = 3.386700e-14 /s  -> over 20 revs 3.947888e-09  vs e = 0.001
+  (a CENTRAL force conserves |e|; this is the external zero)
