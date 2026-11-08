@@ -1,0 +1,57 @@
+====================================================================================================
+0. THE PHYSICAL REFERENCE -- full J2, convergence demonstrated
+====================================================================================================
+      4000 steps/orbit  r=[6992.645361   17.231726   68.260141]
+      8000 steps/orbit  r=[6992.645361   17.231726   68.260141]   |dr| vs prev   0.000010 m
+     16000 steps/orbit  r=[6992.645361   17.231726   68.260141]   |dr| vs prev   0.000008 m
+     32000 steps/orbit  r=[6992.645361   17.231726   68.260141]   |dr| vs prev   0.000029 m
+     64000 steps/orbit  r=[6992.645361   17.231726   68.260141]   |dr| vs prev   0.000038 m
+  [PASS] the full-J2 reference is converged to well under a millimetre over one orbit   the last |dr| column is its own residual -- NOT a claim about the propagator
+
+====================================================================================================
+1. THE PAIR PROPAGATOR, native form, against the PHYSICAL field
+====================================================================================================
+       K  bits    worst |dr| vs FULL J2 (m)     median (m)
+      16    16                   56,476.051     30,151.038
+      24    24                   55,606.519     29,641.972
+      32    32                   55,589.136     29,632.730
+      40    40                   55,589.677     29,632.649
+  [FAIL] the pair form tracks the PHYSICAL full-J2 field to km class with secular J2 only   worst 55,589.7 m -- and this is the SHORT-PERIOD GAP, not quantisation
+
+⇒ AND THE ERROR STOPS FALLING WITH WIDTH. That is the signature of a MODEL gap, not a
+  numerical one: the frame carries SECULAR J2 only, and the full field has SHORT-PERIOD terms
+  the propagator does not contain. This is the first time that gap has been measured against an
+  actual force integration rather than asserted.
+
+====================================================================================================
+FAILED: the pair form tracks the PHYSICAL full-J2 field to km class with secular J2 only
+====================================================================================================
+
+====================================================================================================
+2. DECOMPOSE THE 55 km: INITIALISATION or SHORT-PERIOD?
+====================================================================================================
+  ⛔ I WILL NOT USE A BROUWER FORMULA HERE. I tried that in M22 and it came out 8x too small.
+    Instead: FIT the secular model's six elements to the integrated trajectory by least squares
+    over one orbit. Whatever the best possible secular fit CANNOT remove is, by definition, the
+    SHORT-PERIOD CONTENT. That separates the two causes without trusting an expansion I have
+    already mis-applied.
+  starting RMS with the OSCULATING ICs taken as mean :     33,795.7 m
+  RMS after fitting the BEST POSSIBLE secular model   :      1,255.1 m
+  fitted a    = 6994.307318 km   (started 7000.0)      delta = -5692.7 m
+  fitted e    = 0.00027884      (started 0.001)
+  fitted i    = 51.562370 deg (started 51.600000)
+  fitted M0   = +0.001816 deg
+  [PASS] most of the 55 km is INITIALISATION -- a better secular fit removes it   96.3% removed by re-fitting the SAME model with no new physics
+  [PASS] and what REMAINS is the irreducible SHORT-PERIOD content   1,255.1 m RMS that NO secular model can remove -- that is the real gap
+
+⇒⇒ THE 55 km DECOMPOSES, AND THIS CLOSES THE M22 OPEN ITEM:
+   96.3% of it was MY INITIALISATION -- feeding osculating elements to a mean-element
+   model. M22 flagged a J2-order rate error it could not attribute; this is it, measured by
+   fitting rather than by an expansion I had mis-applied.
+   The remaining 1,255 m RMS is SHORT-PERIOD CONTENT that no secular model can remove.
+   THAT is the honest size of the physics gap, measured against a real force integration for
+   the first time, and it is what a short-period correction would have to buy back.
+
+====================================================================================================
+FINAL FAILED: the pair form tracks the PHYSICAL full-J2 field to km class with secular J2 only
+====================================================================================================
