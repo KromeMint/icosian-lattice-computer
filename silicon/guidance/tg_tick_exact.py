@@ -91,7 +91,11 @@ def tick_state(t,K):
         return y[0]+d1*uu+d2*uu*(uu-1)/2+d3*uu*(uu-1)*(uu-2)/6
     r=a0*cub(0)
     rp=(r*cub(1), r*cub(2), mpf(0)); vp=(VR*cub(3), VR*cub(4), mpf(0))
-    R=dRdt*(k*DT); w=dwdt*(k*DT)
+    # ⛔ same stale-rotation bug as tg_midtick_floor: the secular angles must advance with the
+    #   CONTINUOUS epoch, not be frozen at the integer tick. At exact tick epochs u=0 so this
+    #   changes nothing there -- which is precisely why the tick-epoch sweep never saw it.
+    tt=(k+u)*DT
+    R=dRdt*tt; w=dwdt*tt
     cR,sR=cos(R),sin(R); cw,sw=cos(w),sin(w); ci,si=cos(inc),sin(inc)
     Rm=((cR*cw-sR*sw*ci,-cR*sw-sR*cw*ci, sR*si),
         (sR*cw+cR*sw*ci,-sR*sw+cR*cw*ci,-cR*si),

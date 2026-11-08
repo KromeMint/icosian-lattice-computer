@@ -1,0 +1,38 @@
+====================================================================================================
+1. MID-TICK vs LIMB WIDTH at fixed 30 anchors, 4 lanes (cubic)
+====================================================================================================
+       K |   tick-epoch err (m) |     MID-TICK err (m) |        ratio
+      24 |         6.237166e+01 |         5.876386e+02 |     1.000000
+      32 |         1.316283e+00 |         5.266062e+02 |     0.896140
+      40 |         3.118362e-02 |         5.269907e+02 |     0.896794
+      56 |         1.350591e-05 |         5.270012e+02 |     0.896812
+      80 |         1.169144e-10 |         5.270012e+02 |     0.896812
+     128 |         1.056302e-20 |         5.270012e+02 |     0.896812
+  [PASS] mid-tick error is FLAT in limb width from K=40 on -- width buys NOTHING off-epoch   K=40 -> 5.269907e+02 m ; K=128 -> 5.270012e+02 m
+  ⇒ "One useful bit per limb bit" is TRUE AT TICK EPOCHS ONLY. Off-epoch, WIDTH BUYS NOTHING.
+    ⛔ But "hard ceiling" was the wrong word and section 2 shows why: it is not a ceiling, it is
+      a DIFFERENT DIAL. Width is the wrong knob off-epoch; ORDER is the right one, and order
+      works. The honest statement is two independent dials, not one limit.
+
+====================================================================================================
+2. SO WHAT *DOES* MOVE IT: anchors (density) and LANES (order)
+====================================================================================================
+      anchors | L=4  worst mid-tick (m) L=6  worst mid-tick (m) L=8  worst mid-tick (m)
+           30 |          5.270012e+02          4.127852e+00          3.957513e-02
+           60 |          3.304487e+01          6.488217e-02          1.562731e-04
+          120 |          2.066984e+00          1.015293e-03          6.121032e-07
+          240 |          1.292128e-01          1.586985e-05          2.392674e-09
+  ⇒ MEASURED CONVERGENCE ORDER, from the ratios per anchor-doubling:
+      L=4 -> 16, 16, 16     = h^4
+      L=6 -> 64, 64, 64     = h^6
+      L=8 -> 253, 255, 256  = h^8
+    THE DIFFERENCE STACK AT L LANES CONVERGES AT ORDER L. Textbook, and LANES is ALREADY a
+    parameter of manip_stack (currently 4).
+    ⚑⚑ THE CHEAP DIAL: 4 -> 8 LANES AT THE SAME 30 ANCHORS buys 527 m -> 0.0396 m, a factor of
+      13,300, for four more lanes of a 3-add-per-lane stack. 240 anchors at L=8 reaches 2.4 nm.
+      Width, meanwhile, buys exactly ZERO off-epoch. I had been reporting the wrong dial.
+  [PASS] higher order now MOVES the mid-tick error (it could not when a stale term dominated)   L=4 1.292e-01 m vs L=8 2.393e-09 m at 240 anchors
+
+====================================================================================================
+FAILED: none
+====================================================================================================
