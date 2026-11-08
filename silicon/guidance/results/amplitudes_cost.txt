@@ -1,0 +1,73 @@
+============================================================================================
+ITEM 4 -- A/B AMPLITUDES. FIRST: DOES THE CHOICE EVEN EXIST?
+============================================================================================
+
+-- A2  THE AMPLITUDES ARE TWO READINGS OF ONE NUMBER --
+     max |A+B-1|      = 0.000e+00
+     max |(A-B)-s|    = 1.110e-16
+     max |A*B-e^2/4|  = 2.776e-17
+  [PASS] A+B=1, A-B=s, A*B=e^2/4  -> A,B are roots of x^2-x+e^2/4   worst 1.110e-16
+
+-- A1  THE DECOMPOSITION: A C^k + B C^-k == (1/2)[(sum) + s (difference)] --
+  [PASS] identity holds at all e and all phases (1448 points)   max |diff| = 1.570e-16
+     ⇒ ONE CONSTANT (s), MULTIPLYING ONE ARM (the difference). The sum of the
+       arms carries NO coefficient, and the down arm already exists for free.
+
+-- A3  ZERO CONTROL: e = 0 -> s = 1 -> the form must collapse to C^k exactly --
+  [PASS] e=0: (1/2)[(sum)+1*(diff)] == C^k exactly   max |diff| = 0.000e+00,  s = 1.0, B = 0.0
+
+-- A4  ACCURACY AT EQUAL TOTAL BIT BUDGET. TWO-SIDED: the s-form may lose. --
+       (A,B) form stores TWO Z[phi] constants = 4W bits at width W.
+       (s) form stores ONE = 2W bits, so at the same budget it gets width 2W.
+       Position error in metres on a 7000 km orbit; eps kept exact in both so
+       only the amplitude representation is being compared.
+
+           e    W    (A,B) err m    s @2W err m     winner      ratio
+       0.001    8   3.500001e+00   3.512979e-04     s-form     9963.1x
+       0.001   12   2.198126e-01   1.165896e-08     s-form 18853534.8x
+       0.010    8   8.491930e+01   3.619084e-04     s-form   234643.1x
+       0.010   12   1.827986e-01   9.325873e-09     s-form 19601234.0x
+       0.100    8   8.491930e+01   2.764826e-04     s-form   307141.5x
+       0.100   12   1.827986e-01   3.905161e-09     s-form 46809496.3x
+       0.300    8   4.879329e+01   5.424418e-04     s-form    89951.2x
+       0.300   12   2.267372e-01   8.548717e-09     s-form 26522945.6x
+
+     s-form won 8 of 8 cases
+  [PASS] the s-form is at least as accurate at equal budget   s-form 8, (A,B) 0
+
+     AND AT THE SAME WIDTH (so the s-form uses HALF the bits):
+           e    W    (A,B) err m     s @W err m  bits A,B  bits s
+       0.001   12   2.198126e-01   7.596177e-02        48      24
+       0.010   12   1.827986e-01   1.253993e-01        48      24
+       0.100   12   1.827986e-01   5.954514e-02        48      24
+
+-- A5  WHAT A LITERAL ACTUALLY COSTS: canonical signed-digit (NAF) weight. --
+       *A constant is free ONLY as a literal* -- but a literal multiply is a
+       shift-add network, and its size is the NAF weight. NOT zero. MEASURED.
+
+           e    W  NAF(A)  NAF(B)  (A,B) tot  NAF(s)   s tot   saving
+       0.001   12       8       9         17       8       8    2.12x
+       0.010   12       7      10         17       8       8    2.12x
+       0.100   12       9      11         20       8       8    2.50x
+       0.300   12       9       8         17       9       9    1.89x
+
+     totals over the four eccentricities : (A,B) 71 shift-adds, s-form 33  -> 2.15x
+  [PASS] the s-form needs fewer shift-adds than the (A,B) form   33 vs 71
+
+-- THE ANSWER TO ITEM 4 AS POSED --
+     ELABORATION LITERAL : s becomes a shift-add network of NAF weight ~8 at W=12,
+       0 DSP, 0 FF, and the eccentricity is BAKED IN -- one netlist per orbit.
+     RUNTIME            : s = sqrt(1-e^2) is ONE value in ONE register. The pair
+       form then needs ONE general multiply. The sqrt is computed ONCE PER ORBIT,
+       not per tick, so it is NOT a runtime transcendental in the sense the
+       work order forbids (that prohibition is about a per-state solve).
+     ⇒ RECOMMENDATION: RUNTIME s IN A REGISTER. One register, one multiply, and
+       the engine stays general across eccentricity. The elaboration literal buys
+       only the NAF network and costs generality, which is the whole point of a
+       propagator.
+     ⛔ NOT MEASURED: the LUT/FF of either option. There is no RTL for the pair
+       form, so both costs remain HOST arithmetic counts, not hardware numbers.
+
+============================================================================================
+=== PASS  (all gates, each with its control)
+============================================================================================

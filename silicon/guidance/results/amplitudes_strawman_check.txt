@@ -1,0 +1,22 @@
+DO NOT BEAT A STRAW MAN. Three forms, same bit budget where stated:
+  (A,B) NAIVE      : quantise A and B INDEPENDENTLY  -> breaks A+B=1
+  (A,B) CONSTRAINED: quantise A, set B = 1 - Aq exactly -> A+B=1 holds by construction
+  s-form           : quantise s only, sum arm has coefficient exactly 1
+
+      e   W       naive m   constrained m      s-form m    cons/s
+  0.001   8  3.500001e+00    3.500001e+00  3.500001e+00    1.0000
+  0.001  12  2.198126e-01    4.026112e-01  7.596177e-02    5.3002
+  0.001  16  6.788863e-04    1.315576e-03  3.512979e-04    3.7449
+  0.010   8  8.491930e+01    9.463446e+01  4.276785e+01    2.2127
+  0.010  12  1.827986e-01    3.081979e-01  1.253993e-01    2.4577
+  0.010  16  3.619092e-04    3.619092e-04  3.619092e-04    1.0000
+  0.100   8  8.491930e+01    4.472315e+01  4.019615e+01    1.1126
+  0.100  12  1.827986e-01    2.423438e-01  5.954514e-02    4.0699
+  0.100  16  2.764826e-04    2.764826e-04  2.764826e-04    1.0000
+  0.300   8  4.879329e+01    4.879329e+01  4.879329e+01    1.0000
+  0.300  12  2.267372e-01    2.267372e-01  6.903723e-02    3.2843
+  0.300  16  4.877416e-04    4.877416e-04  5.424410e-04    0.8992
+
+NOTE: constrained (A,B) with B=1-Aq is ALGEBRAICALLY the s-form with s=2Aq-1.
+Check that identity directly:
+  max |(1-Aq) - (1-s')/2| with s'=2Aq-1 : 0.000e+00  -> SAME FORM, different constant
