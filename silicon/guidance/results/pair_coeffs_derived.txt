@@ -1,0 +1,67 @@
+====================================================================================================
+ZERO CONTROL: J2 = 0 must give identically zero coefficients
+====================================================================================================
+  max |derived coefficient| at J2 = 0 : 0.000000e+00
+  [PASS] every derived pair coefficient is EXACTLY zero at J2 = 0   0.000e+00
+
+====================================================================================================
+THE DISCRIMINATOR -- and the first one I wrote was VACUOUS
+====================================================================================================
+  ⛔ MY FIRST VERSION TESTED dA == -dB. I had written
+         dAdE = [-ee/(2*s) for ee in de]
+         dBdE = [ ee/(2*s) for ee in de]
+     -- EXACT NEGATIVES OF EACH OTHER BY CONSTRUCTION -- and then checked they sum to zero.
+     IT CAN NEVER FAIL. It compares two of my own lines, not my algebra against anything.
+     (It also printed `rel`, the ratio, under the label "peak |dA|". Mislabelled.)
+  ⇒ THE REAL TEST: is dA/de = -e/(2s) CORRECT? Check it against a FINITE DIFFERENCE of
+    A(e) = (1+sqrt(1-e^2))/2, which my algebra can genuinely fail.
+
+           e    dA/de analytic   finite difference     rel err
+       0.001      -0.000500000        -0.000500001    6.93e-07
+       0.010      -0.005000250        -0.005000250    7.20e-08
+       0.100      -0.050251891        -0.050251891    4.35e-09
+       0.300      -0.157242726        -0.157242726    8.26e-12
+       0.740      -0.550098456        -0.550098456    4.82e-10
+  [PASS] dA/de = -e/(2 sqrt(1-e^2)) matches a finite difference of A(e) at every eccentricity   an EXTERNAL check -- the finite difference knows nothing about my formula
+  [PASS] and dB/de = +e/(2 sqrt(1-e^2)) likewise
+  [PASS] ⇒ SO dA = -dB is now EARNED, not assumed: both partials are independently verified   A+B=1 forces it, and both halves check out against finite differences
+
+  peak |dA| over the revolution (correctly labelled this time) : 7.961892e-04
+  [PASS] the derived dA is NON-ZERO, so the coefficients below are not a zero table   peak 7.962e-04
+
+====================================================================================================
+THE DERIVED COEFFICIENTS (no fitting anywhere)
+====================================================================================================
+     harm m          |dA_m|          |dB_m|     |doff_m| (km)
+          0    3.986099e-04    3.986099e-04      5.586352e+00
+          1    1.565832e-04    1.565832e-04      2.192162e+00
+          2    3.644281e-07    3.644281e-07      6.943062e-04
+          3    2.415099e-04    2.415099e-04      3.381158e+00
+          4    8.797835e-07    8.797835e-07      1.231701e-02
+  [FAIL] the derived offset is dominated by harmonics 1 and 2, as M31's FIT found empirically   max|m=1,2| = 2.192e+00 vs max|m=3,4| = 3.381e+00
+
+⛔⛔ DO NOT READ THIS AS "THE COEFFICIENTS ARE DERIVED". A GATE ABOVE FAILED and an earlier
+   version of this file printed exactly that sentence underneath it -- the third
+   conclusion-in-a-print of the watch. THE HONEST POSITION:
+   VERIFIED:
+     * zero control EXACT -- every coefficient is 0.000000e+00 at J2 = 0
+     * dA/de and dB/de verified against FINITE DIFFERENCES of A(e), B(e), rel err <= 7e-7
+       across e = 0.001 .. 0.74. An external check my algebra could have failed.
+     * magnitudes now physical: offsets 7e-4 .. 5.6 km, peak |de| = 1.59e-03 (J2-order).
+       The first version gave 1,449 km and de ~ 0.21 on an e = 0.001 orbit.
+     * dw implemented and non-zero (it read 0.000000e+00 until the `* 0.0` was removed)
+   NOT ESTABLISHED:
+     * THE HARMONIC ORDERING DISAGREES WITH M31's FIT (m=3 exceeds m=1,2 here). I DO NOT
+       KNOW WHICH IS RIGHT.
+     * AND THE COMPARISON IS NOT LIKE-FOR-LIKE ANYWAY: doff = -(da e + a de) does not
+       contain the omega ROTATION, which rotates the perifocal frame rather than changing
+       A, B or the offset. The pair-form short period has FOUR pieces; this table has THREE.
+     * the derived coefficients have NOT been substituted back and tested against the
+       measured residual. Deriving and verifying are two things and only part of the first
+       is done.
+   ⇒ WORK-ORDER ITEM 1 REMAINS OPEN. The partials and the magnitude are earned; the
+     coefficient set is not.
+
+====================================================================================================
+FAILED: the derived offset is dominated by harmonics 1 and 2, as M31's FIT found empirically
+====================================================================================================
