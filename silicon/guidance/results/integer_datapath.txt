@@ -1,0 +1,63 @@
+============================================================================================
+ITEM 3 -- THE INTEGER DATAPATH. IS IT ADDS AND SHIFTS, OR MULTIPLIES?
+============================================================================================
+
+g5 = node 1  limbs ((0, -1), (-1, 0), (1, -1), (0, 0))
+g6 = node 87  limbs ((1, 0), (0, -1), (0, 0), (1, -1))
+
+-- N1  ARE THE TICK CONSTANTS LIMB-TRIVIAL? (this is what makes them free) --
+     every limb of g5 and g6, as a set : [-1, 0, 1]
+  [PASS] all limbs of g5, g6 lie in {0, +-1}   observed [-1, 0, 1]
+
+-- N2  THE TICK AS AN 8x8 INTEGER MATRIX, BY ENTRY CENSUS --
+      The tick is Z-linear in the eight limbs, so extract the matrix from the
+      REAL qmul and count what is actually in it.
+
+     entry census over all 64 entries : -4:2  -2:16  0:38  2:8
+     nonzero entries 26 of 64 ; of those, 0 are +-1
+     the raw map carries a factor of 4 (two deferred halvings), so the
+     DATAPATH entries are these divided by 4 -- an exact >>> 2:
+     entries/4 census : -1:2  -0.5:16  0:38  0.5:8
+  [PASS] every matrix entry is in {0, +-1, +-2, +-4} -> SHIFTS AND ADDS, NO MULTIPLIER   values present: [-4, -2, 0, 2]
+
+     ⇒ ONE TICK = 18 integer add/subtract, 0 MULTIPLIES, plus one >>> 2
+       plate.py's GENERIC count for the same operation : 128 int-mult, 144 int-add
+       ⇒ THE 128 MULTIPLIES ARE ALL BY LITERALS AND ALL OF THEM FOLD AWAY.
+
+-- Z1  DOES MY MATRIX ACTUALLY MODEL THE TICK? (a derived model is a SECOND --
+       OPINION until checked against the artifact -- M13)
+  [PASS] matrix/4 reproduces the real tick on all 120 nodes   120/120 agree, and every entry divided by 4 exactly
+
+-- Z2  EXACTNESS: every halving must have ZERO REMAINDER, over a full cycle --
+  [PASS] all 7200 halvings exact over 120 nodes x 30 ticks (zhalf never fired)   no remainder anywhere
+       ⛔ AND THE ASSERT IS NOT DECORATION -- plant a violation:
+  [PASS] planted odd-numerator halving is REJECTED   zhalf((3,0)) raised, so the exactness check is live
+
+-- Z3  IS `a + b*phi` EVER FORMED IN THE DATAPATH? --
+       zphi.py carries phi as a SYMBOL with phi^2 = phi+1; zmul is
+       (a*c + b*d, a*d + b*c + b*d) -- pure integer, no sqrt(5) anywhere.
+  [PASS] zphi.py contains no floating point at all   no math.sqrt, no float(), no decimal literals
+
+-- Z4  Z[phi] FIXED-POINT ACCURACY vs LIMB WIDTH. MEASURED, NOT PREDICTED. --
+       Z[phi] is a 2-D lattice, so the accuracy per limb bit is an open question
+       and guessing it is not measuring it. Target: A = (1+sqrt(1-e^2))/2, e = 0.01.
+
+       A = 0.99997499937496870
+        W     best |err|     bits   bits/W             p            q
+        4   2.500063e-05   15.288    3.822            16            0
+        6   2.500063e-05   15.288    2.548            64            0
+        8   6.759604e-06   17.175    2.147           167           55
+       10   2.201414e-08   25.437    2.544           147          542
+       12   2.201414e-08   25.437    2.120           588         2168
+       14   8.873937e-10   30.070    2.148         -6010        13840
+       16   2.585065e-11   35.171    2.198         40039        15757
+
+     SLOPE = 1.7407 bits of accuracy per limb bit
+     1.0 would mean Z[phi] buys nothing over a plain integer;
+     2.0 would mean the 2-D lattice is being used in full.
+  [FAIL] accuracy improves monotonically with width (no precision wall)   errors strictly decreasing, slope 1.7407 bits/bit
+
+============================================================================================
+=== FAIL  (1 gate(s) did not pass)
+      - accuracy improves monotonically with width (no precision wall)
+============================================================================================
