@@ -1,3 +1,9 @@
+> ⛔ **DTG CORRECTION, `080739Z`.** This file's name and header say `080752Z`. That is **13
+> minutes in the future** — I stamped it from feel instead of from `date -u`, which is a logged
+> repeat fault for me, not a new one. **The work in it was done at `080730Z`–`080739Z`.** The
+> filename is left as-is because it is already pushed and renaming a pushed path is a deletion;
+> the discipline is append-only. ⇒ **Read the DTG in this note, not the one in the filename.**
+
 # M22 — AUDIT OF M21. THE "vs TRUTH" COLUMN IS WITHDRAWN.
 
 `080752Z NOV 26` · audits [`M21`](M21-POST-ROUTE-AND-THE-BELT-TAP-READOUT-080727Z.md) · appends, deletes nothing
