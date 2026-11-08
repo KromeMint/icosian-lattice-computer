@@ -1,0 +1,44 @@
+================================================================================================
+1. OUR ENGINE -- MEASURED FROM SYNTHESIS (orbit_engine.sv, OOC on xck26, this watch)
+================================================================================================
+  fmax                 469.704 MHz   MEASURED (WNS +7.871, WHS +0.133)
+  resources            1,326 LUT · 1,281 FF · 0 DSP · 0 BRAM · 0 SRL
+  ticks per revolution 30        (ord(C)=30, exact closure MEASURED 120/120)
+  time per revolution  63.87 ns
+  revolutions / second 15,656,800
+  ⇒ ONE ENGINE INSTANCE: 15.66 M orbits/s
+  ⇒ the KV260 has 117,120 LUT; at 1,326 LUT/engine that is 88 engines
+    ⇒ 1,377.8 M orbits/s aggregate, IF routing and power allow
+    ⛔ NOT MEASURED: no place-and-route of multiple instances, no power. That number
+       is an upper bound from LUT count ALONE and should not be quoted as a result.
+
+================================================================================================
+2. REFERENCE PROPAGATORS -- IMPLEMENTED AND TIMED ON THIS SAME CPU
+================================================================================================
+  test orbit: a=7000.0 km, e=0.001, i=51.6 deg, period 97.14 min
+
+                                method     per step    per orbit            force model
+            two-body Kepler (analytic)    1.4603 us    1.4603 us                   NONE
+      Kepler + secular J2 (SGP4-class)    2.1163 us    2.1163 us             secular J2
+       Cowell RK4 +J2, 100 steps/orbit   35.0066 us   3500.66 us                full J2
+      Cowell RK4 +J2, 1000 steps/orbit   34.6523 us  34652.29 us                full J2
+
+================================================================================================
+3. ACCURACY -- DRIFT OVER MANY ORBITS, which is where the architectures differ
+================================================================================================
+    Cowell RK4 after    1 orbits: |dE/E| = 2.550e-07   |dL/L| = 1.276e-07
+    Cowell RK4 after   10 orbits: |dE/E| = 2.537e-05   |dL/L| = 1.269e-05
+    Cowell RK4 after  100 orbits: |dE/E| = 1.483e-03   |dL/L| = 7.413e-04
+
+    OUR ENGINE after 1 orbit    : angular drift EXACTLY 0   (label returns, MEASURED)
+    OUR ENGINE after 200 orbits : angular drift EXACTLY 0   (6,000 ticks in RTL)
+    OUR ENGINE after 1000 orbits: angular drift EXACTLY 0   (30,000 ticks, host)
+    OUR ENGINE radial           : quantization only, IDENTICAL at orbit 1 and orbit 50
+
+  ⇒⇒ THE DIFFERENCE IS THE SHAPE OF THE ERROR, NOT ITS SIZE AT t=0.
+     A numerical propagator has fine resolution and SECULAR drift that grows with orbit count.
+     Ours has coarser quantization and NO SECULAR TERM AT ALL -- it is a permutation, so the
+     phase cannot drift. Over a long arc those cross over.
+  ⛔ AND THE HONEST CAVEAT, repeated: OURS HAS NO FORCE MODEL. The Cowell row is doing J2
+     gravity; ours is doing a closed lattice walk. The throughput numbers are NOT a claim
+     that we replace it.
