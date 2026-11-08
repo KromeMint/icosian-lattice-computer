@@ -1,0 +1,17 @@
+THE TWO CONVENTIONS ON THE SAME FOUR MEASURED VALUES:
+  Re<q,Cq>         cos   mine: acos(cos)   gen: 2acos(|cos|)
+    (0,-1)   -0.809017           144.000              72.000
+    (-1,0)   -0.500000           120.000             120.000
+    (1,-1)   -0.309017           108.000             144.000
+     (0,0)    0.000000            90.000             180.000
+
+  mine : {144, 120, 108, 90}   <- 4D angle between unit quaternions
+  gen  : { 72, 120, 144, 180}  <- ROTATION angle (q with Re=cos(theta/2) rotates by theta)
+
+⇒ IDENTICAL DATA. A unit quaternion with Re(q)=cos(theta/2) represents a rotation by
+  theta, so 2*arccos(|Re|) is the PHYSICAL rotation and arccos(Re) is the 4D angle.
+  The abs() FOLDS ANTIPODES: q and -q are the same rotation.
+
+⛔ AND MY RECORD SAID SO. The M-series entry reads "72 / 120 / 144 / 180 (FOLDED)".
+  I read past the word FOLDED and did not ask what it folds. One word in my own
+  record was the entire answer, and I spent a measurement rediscovering it.
