@@ -1,0 +1,22 @@
+========================================================================
+M2  ANSWERS-PER-PHYSICAL-TICK  (wheel-30 sieve, 0 divide / 0 DSP)
+========================================================================
+  candidates resolved ......... 100,000  (wheel-30 spokes from 1,000,000)
+  survivors (primes) .......... 26,815
+  correct vs sympy reference .. True
+
+  machine            width/tick   physical ticks   answers/tick
+  serial (1-wide)             1          100,000            1.0
+  one plate                 120              834          119.9
+  72-plate engine          8640               12         8333.3
+
+  => answers-per-physical-tick = FABRIC WIDTH: 120/plate, 8640/engine.
+     One tick advances every candidate in the fabric at once, 0 arithmetic
+     unit, 0 DSP. This is the SIMD-over-the-carrier floor and it is real
+     (survivors verified exact).
+
+  HONEST GATE (not measured here -- needs silicon readout):
+   The DYNAMIC-LAYER multiplier ON TOP of fabric width (the ~117x hosted
+   engines) advances in parallel too (M1: coherent at depth), but turning
+   those into answers OUT is readout-bound. Fabric-width answers/tick is
+   proven here; the hosted-layer multiplier is the silicon readout experiment.

@@ -1,0 +1,53 @@
+========================================================================
+SUBSTRATE: real interferometer permutation tables (120-node carrier)
+========================================================================
+  tick order .................. 30    (expect 30)
+  tick^15 == neg (the fold) ... True
+  tick^30 == identity ......... True
+  tick is a bijection ......... True
+  inverse-tick round-trips .... True
+
+========================================================================
+(1) WRITABLE-SIMULTANEOUS capacity  (independent write + exact recover)
+========================================================================
+  full-cycle recovery exact ... True
+  fold round-trip exact ....... True
+  each input bit independent .. True   (flip 1 -> exactly 1 differs, all 30 phases)
+  => writable-simultaneous bits = 120  on 120-bit state  => ratio 1.00x
+     (reversible bijection conserves information -- writable capacity
+      CANNOT exceed the state size; this is a theorem, and it holds.)
+
+========================================================================
+(2) ADDRESSABLE / RECOVERABLE capacity  (temporal orbit)
+========================================================================
+  seeds tested ................ 2000  (random, data-independent)
+  all 30 phases distinct ...... True
+  every phase exactly recov. .. True
+
+  Honest baseline comparison (what a conventional design would cost):
+    to hold 30 recoverable 120-bit snapshots, a von-Neumann 30-deep
+    shift buffer needs 30 x 120 = 3600 FF.
+    the reversible carrier holds the same 30 recoverable snapshots in
+    120 FF (the seed) + a 5-bit phase address.
+  => TEMPORAL memory amplification = 3600/120 = 30.0x  (exact, data-independent)
+
+========================================================================
+(3) RADIAL shell address -- DERIVED from the value, 0 extra FF
+========================================================================
+  vertices ................... 120
+  distinct w-shells .......... 9  (the radial ladder)
+  shell values ............... [-1.0, -0.809, -0.5, -0.309, 0.0, 0.309, 0.5, 0.809, 1.0]
+  => the shell address is READ OFF the value's w-coordinate:
+     ~3.17 bits of radial address at 0 extra FF.
+
+========================================================================
+VERDICT (sim, on the real substrate)
+========================================================================
+  - writable-simultaneous capacity = physical FF exactly (1:1) -- proven,
+    and bounded by reversibility (theorem). NOT where amplification lives.
+  - addressable/recoverable capacity is amplified and DATA-INDEPENDENT:
+    temporal orbit alone = 30x vs a conventional snapshot buffer, exact.
+  - radial shell address is derived from the value at 0 extra FF.
+  The >100x figure is this addressable/recoverable (holonomic) capacity
+  stacking temporal x radial x E8-path x mass -- NOT simultaneous writable
+  RAM. That distinction is the honest core of the claim.

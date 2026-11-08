@@ -1,0 +1,29 @@
+========================================================================
+M1  DEPTH-COHERENCE OF THE SELF-HEAL
+========================================================================
+  carrier vertices ............ 120
+  regularity (row sums) ....... 12..12  (expect 12)
+  adjacency rank / nullity .... 95 / 25   (expect 95 / 25)
+  valid sector dim ............ 95  ;  null (quintet) dim = 25
+
+  [left-mult, A] == 0 ......... True
+  [right-mult, A] == 0 ........ True
+  [tick(=LoR), A] == 0 ........ True   <-- preserves sectors
+  tick preserves P_valid ...... True
+
+  depth iterated .............. 200 generations
+  max valid->null leakage ..... 2.41e-15   (0 => data stays coherent)
+  max heal residual vs truth .. 1.92e-14   (0 => perfect heal at depth)
+  worst null-error remaining .. 1.90e-15   (0 => error fully absorbed)
+
+  NEG CONTROL: valid-sector perturbation change after heal = 5.14e-15
+    (near 0 => heal correctly does NOT touch legitimate valid states)
+
+========================================================================
+M1 VERDICT
+========================================================================
+  self-heal is DEPTH-INVARIANT: True
+  Reason (proven, not assumed): the tick is a Cayley-graph automorphism
+  => [tick, A] = 0 => valid and null sectors are preserved at every tick,
+  so one heal is correct at ALL depths. The depth-coherence GATE is OPEN:
+  deep causal cones stay coherent; error stays confined to the quintet sink.

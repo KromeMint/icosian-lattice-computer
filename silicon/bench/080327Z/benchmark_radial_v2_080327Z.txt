@@ -1,0 +1,52 @@
+============================================================================================
+RADIAL BENCHMARK v2 — bifurcation sweep, x^3 = mu*x + c
+============================================================================================
+  clock : DERIVED from the tick critical path — 2.27 GHz (16-bit datum, 7 nm, 2-stage)
+  cpu   : 12 logical cores, measured, same one-pass algorithm
+
+  40,000 candidate evaluations (100 parameters x 400 samples)
+    machine                     plates    rounds        time  vs 1core  vs allcore  per plate
+    CPU sweep, 1 core                -         -      0.50ms      1.0x                       
+    CPU sweep, all cores             -         -      1.39ms      0.4x        1.0x           
+    radial depth 1                  13     3,077      0.04ms     14.2x       39.4x      3.03x
+    radial depth 2                 157       255      0.00ms    171.3x      475.4x      3.03x
+    radial depth 3               1,885        22      0.00ms   1985.0x     5510.3x      2.92x
+    (v1 baseline, 30x Newton)        -         -     21.57ms  <- v1 divided by THIS, not the sweep
+
+  1,000,000 candidate evaluations (1,000 parameters x 1,000 samples)
+    machine                     plates    rounds        time  vs 1core  vs allcore  per plate
+    CPU sweep, 1 core                -         -      6.33ms      1.0x                       
+    CPU sweep, all cores             -         -      4.18ms      1.5x        1.0x           
+    radial depth 1                  13    76,924      0.88ms      7.2x        4.7x      0.37x
+    radial depth 2                 157     6,370      0.07ms     86.8x       57.3x      0.37x
+    radial depth 3               1,885       531      0.01ms   1041.5x      687.8x      0.36x
+    (v1 baseline, 30x Newton)        -         -    747.16ms  <- v1 divided by THIS, not the sweep
+
+  4,000,000 candidate evaluations (2,000 parameters x 2,000 samples)
+    machine                     plates    rounds        time  vs 1core  vs allcore  per plate
+    CPU sweep, 1 core                -         -     25.40ms      1.0x                       
+    CPU sweep, all cores             -         -     19.99ms      1.3x        1.0x           
+    radial depth 1                  13   307,693      3.52ms      7.2x        5.7x      0.44x
+    radial depth 2                 157    25,478      0.29ms     87.2x       68.6x      0.44x
+    radial depth 3               1,885     2,123      0.02ms   1046.0x      823.2x      0.44x
+    (v1 baseline, 30x Newton)        -         -   3123.33ms  <- v1 divided by THIS, not the sweep
+
+============================================================================================
+HOW TO READ THIS
+============================================================================================
+  LATENCY is the exact claim. Round count is pure geometry:
+  ceil(candidates / width). Wider carrier, fewer serialised rounds.
+  Nothing about the clock or the ALU can change it.
+
+  THROUGHPUT ('vs allcore') is the ESTIMATE. It assumes every plate
+  in a round advances concurrently. That is exactly the assumption
+  no measurement here tests, and the whole column scales with it.
+
+  PER PLATE is the number that says whether the ARCHITECTURE wins.
+  Speedup is linear in width by construction, so a bigger depth
+  scoring bigger is arithmetic, not evidence. If per-plate is flat
+  across depths, extra depth is buying silicon and not insight.
+
+  The v1 headline (up to 179,268x) came from dividing by the 30x
+  Newton row against a single core. Both sides of that ratio were
+  wrong in the same direction.

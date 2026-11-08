@@ -1,19 +1,19 @@
 % Full benchmark output — current sim state (NO MILLER-RABIN — fully native (primality by the cheap-divide finder, 0 FN/0 FP))
-% Timing · power · compute · results — repo HEAD fe7860b
-% 152154Z SEP 26
+% Timing · power · compute · results — repo HEAD 4d012af
+% 080319Z NOV 26
 
 # 1. Benchmarks — results + timing (software-model wall time)
 
 | benchmark | wall time | result |
 |-----------|-----------|--------|
-| Prime scale + Goldbach | 2.75 s | PASS/EXACT |
-| More primes (gaps/twins/k-tuples/factor) | 1.17 s | PASS/EXACT |
-| Native cheap-divide finder (no MR) | 1.32 s | PASS/EXACT |
-| Structural arithmetic (add/sub/cmp/loop) | 1.79 s | PASS/EXACT |
-| Standards (Bloom/hash/PRNG) | 14.19 s | PASS/EXACT |
-| Golden float (exact real arithmetic) | 10.74 s | PASS/EXACT |
-| Golden-float FP vs IEEE-754 | 1.22 s | PASS/EXACT |
-| **total suite** | **33.18 s** | all pass |
+| Prime scale + Goldbach | 3.09 s | PASS/EXACT |
+| More primes (gaps/twins/k-tuples/factor) | 1.24 s | PASS/EXACT |
+| Native cheap-divide finder (no MR) | 1.38 s | PASS/EXACT |
+| Structural arithmetic (add/sub/cmp/loop) | 1.83 s | PASS/EXACT |
+| Standards (Bloom/hash/PRNG) | 14.11 s | PASS/EXACT |
+| Golden float (exact real arithmetic) | 11.27 s | PASS/EXACT |
+| Golden-float FP vs IEEE-754 | 1.38 s | PASS/EXACT |
+| **total suite** | **34.29 s** | all pass |
 
 Wall times are the **Python oracle+verification harness on the CPU**, not machine execution.
 

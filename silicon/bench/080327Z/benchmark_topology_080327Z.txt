@@ -1,0 +1,53 @@
+====================================================================================================
+TOPOLOGY BENCHMARK — radial vs tower at MATCHED PLATE COUNT
+====================================================================================================
+  clock : DERIVED, 2.27 GHz   cpu: 12 logical cores, measured
+  datum : 16 bits    root seam: 84 bits/tick (both shapes)
+
+  FILL LATENCY — the geometric claim, independent of workload
+      plates   radial fill   tower fill   advantage
+          13           9 tk         65 tk          7x
+         157          13 tk        785 tk         60x
+       1,885          17 tk       9425 tk        554x
+
+  4,000,000 candidates. CPU: 24.97ms 1-core, 19.57ms all-core (measured)
+
+  LOCAL — each plate generates its own candidates
+    machine                 plates    rounds   limiter        time  vs allcore
+    radial depth 1              13   307,693   compute      3.11ms        6.3x
+    tower 13 scales             13   307,693   compute      3.11ms        6.3x
+
+    radial depth 2             157    25,478   compute      0.26ms       75.9x
+    tower 157 scales           157    25,478   compute      0.26ms       75.8x
+
+    radial depth 3           1,885     2,123   compute      0.02ms      910.4x
+    tower 1885 scales        1,885     2,123   compute      0.03ms      763.4x
+
+  STREAMED — candidates enter through the root seam
+    machine                 plates    rounds   limiter        time  vs allcore
+    radial depth 1              13   307,693   compute      3.11ms        6.3x
+    tower 13 scales             13   307,693   compute      3.11ms        6.3x
+
+    radial depth 2             157    25,478       hub      0.34ms       58.4x
+    tower 157 scales           157    25,478       hub      0.34ms       58.3x
+
+    radial depth 3           1,885     2,123       hub      0.34ms       58.4x
+    tower 1885 scales        1,885     2,123       hub      0.34ms       57.7x
+
+====================================================================================================
+WHAT THIS SAYS
+====================================================================================================
+  The fill-latency table is the real radial result: 4*depth+5 against
+  5*plates. At 1,885 plates that is 17 ticks versus 9,425 -- and it is
+  pure geometry, so no clock or ALU assumption can take it away.
+
+  The STREAMED table is the cost nobody was charging. Every candidate
+  crosses one 84-bit root seam, so the tree below it starves: adding
+  depth adds plates that cannot be fed. Check the limiter column --
+  once it reads 'hub', extra silicon buys nothing at all.
+
+  So the architecture only pays off in the LOCAL regime, where plates
+  generate their own candidates and only the sparse results come back.
+  A parameter sweep IS such a workload -- the candidates are a regular
+  grid any plate can compute from its own index. That is the design
+  constraint the earlier benchmarks hid by pinning HOPS at 3.

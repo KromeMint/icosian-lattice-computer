@@ -1,19 +1,19 @@
-% Full benchmark output — current sim state
-% Timing · power · compute · results — repo HEAD ed66480
-% 152136Z SEP 26
+% Full benchmark output — current sim state (with Miller-Rabin cross-check)
+% Timing · power · compute · results — repo HEAD 4d012af
+% 080310Z NOV 26
 
 # 1. Benchmarks — results + timing (software-model wall time)
 
 | benchmark | wall time | result |
 |-----------|-----------|--------|
-| Prime scale + Goldbach | 2.87 s | PASS/EXACT |
-| More primes (gaps/twins/k-tuples/factor) | 1.07 s | PASS/EXACT |
-| Native cheap-divide finder (no MR) | 1.33 s | PASS/EXACT |
-| Structural arithmetic (add/sub/cmp/loop) | 1.79 s | PASS/EXACT |
-| Standards (Bloom/hash/PRNG) | 13.35 s | PASS/EXACT |
-| Golden float (exact real arithmetic) | 10.68 s | PASS/EXACT |
-| Golden-float FP vs IEEE-754 | 1.22 s | PASS/EXACT |
-| **total suite** | **32.30 s** | all pass |
+| Prime scale + Goldbach | 3.16 s | PASS/EXACT |
+| More primes (gaps/twins/k-tuples/factor) | 1.22 s | PASS/EXACT |
+| Native cheap-divide finder (no MR) | 1.41 s | PASS/EXACT |
+| Structural arithmetic (add/sub/cmp/loop) | 1.94 s | PASS/EXACT |
+| Standards (Bloom/hash/PRNG) | 14.40 s | PASS/EXACT |
+| Golden float (exact real arithmetic) | 11.77 s | PASS/EXACT |
+| Golden-float FP vs IEEE-754 | 1.33 s | PASS/EXACT |
+| **total suite** | **35.23 s** | all pass |
 
 Wall times are the **Python oracle+verification harness on the CPU**, not machine execution.
 
@@ -27,8 +27,8 @@ Wall times are the **Python oracle+verification harness on the CPU**, not machin
 | — Miller–Rabin calls | 191,813 |
 | — structural binops | 80,040 |
 | — set-membership lookups | 3,325,000 |
-| machine-equiv ticks (native, no MR) | 38,944,895 (~3.89e+07) |
-| machine-equiv ticks (incl MR) | 572,760,474 (~5.73e+08) — MR = 93% |
+| machine-equiv ticks (native) | 38,944,895 (~3.89e+07) |
+| Miller-Rabin ticks | 533,815,579 (93% of total) |
 
 # 3. Power & compute-per-unit (MEASURED power anchor = 3.524 W, INA260)
 
@@ -37,8 +37,7 @@ Wall times are the **Python oracle+verification harness on the CPU**, not machin
 | sieve throughput | 7.50e+08 int/s | 1.01e+10 int/s |
 | **compute / joule** | **2.13e+08 int/J** | 2.87e+09 int/J* |
 | compute / $ (electricity, $0.15/kWh) | 5.11e+15 int/$ | — |
-| this suite's native work on the machine | 1.56 s | 0.116 s |
-| this suite incl MR on the machine | 22.9 s | 1.70 s |
+| **this suite on the machine** | **22.91 s** | **1.700 s** |
 
 \* @337 MHz reuses the 25 MHz measured power, so it OVERSTATES efficiency (dynamic power rises with clock).
 The one hard anchor is **2.1×10⁸ int/J at a measured 3.524 W**.

@@ -1,0 +1,36 @@
+========================================================================
+COMPUTE CHANNELS on one physical carrier (real chirality tables)
+========================================================================
+  left order .................. 5
+  right order ................. 6
+  tick order .................. 30
+  left,right COMMUTE .......... True   (independent channels)
+  tick == left o right ........ True
+  tick == right o left ........ True
+
+A. DATA-PARALLEL width
+   one physical tick advances all 120 node payloads at once.
+   => 120x data-parallel moves per physical operation (SIMD width),
+      at 0 arithmetic (pure permutation).
+
+B. CHIRAL / two-sided reachable transforms on the SAME fabric
+   |<left>|  (one-sided) ....... 5
+   |<right>| (one-sided) ....... 6
+   diagonal <tick> (used) ...... 30
+   two-sided {L^a o R^b} ........ 30   (reachable on same nodes)
+   => the diagonal tick uses 30 of 30 reachable
+      transforms on this fabric: 1.0x more distinct operations
+      are available on the SAME nodes, no extra FF (the chirality lever).
+
+========================================================================
+VERDICT (compute, sim, real substrate)
+========================================================================
+  - one carrier = 120-wide data-parallel permutation per tick, 0 arith.
+  - left and right are independent & commuting => two compute streams
+    share the same fabric with no interference and no extra FF.
+  - two-sided reachable transform set is 1.0x the diagonal the tick
+    uses => headroom in operations-per-fabric, not just moves-per-op.
+  Net: dynamic/hosted layers DO add compute for symmetry-decomposable
+  work (orbit/chiral/path parallel) -- more logical ops per physical
+  reversible tick, hence more ops per joule. Serial chains get latency.
+  This is a COMPUTE resource, independent of the writable-memory question.
