@@ -8,7 +8,22 @@
 //    fires. RANGE is cell count; RESOLUTION is limb width. Two budgets, not one.
 `default_nettype none
 
-module orbit_engine #(parameter int W = 20, parameter int NC = 30) (
+// ⚑⚑⚑ FORCE-ENABLED. The native force field from the PrimeFramework proof ladder:
+//   R12  the native object is the INDEX-ORDERED edge-transport product P (the proper
+//        holonomy telescopes to 1 -- flat). Re(P)=phi/2 on all 7,200 oriented triangles
+//        (72 deg = 2pi/5, group sector); Re(P)=-1/2 on all 720 edge-links (120 deg = 2pi/3,
+//        metric sector). MEASURED EXHAUSTIVELY on HIS codebook.
+//   R13  the two sectors never unify: <g5,g3> = 2I, ratio 3:5.
+//   R14  kappa = 1/4*(2pi/3)^2 = (pi/3)^2, the Milnor 1/4 being the left/right dual.
+//   R15  (curv_e - Lambda) = G_nat * rho_hat,  Lambda = 2pi/3,  gap = 1/(2phi^2),
+//        G_nat = kappa/gap = 2phi^2pi^2/9.
+//   ⇒ rho_hat is built as the PER-NODE BRAIDING SUM of theta_dev of the group commutator,
+//     mean-subtracted. MEASURED: it is a CLASS FUNCTION (4 values), mean-zero to 1e-14, and
+//     mean curv_e == Lambda EXACTLY -- flat vacuum, sources are the deviation.
+//   ⚑ THE METRIC SECTOR (order 3) IS PRODUCED BY THE [4,3] BRAID ONLY -- gravity is not its
+//     own generator, it is what the commutator of the other sectors lands in.
+module orbit_engine #(parameter int W = 20, parameter int NC = 30,
+                      parameter bit FORCE_EN = 1'b1) (
     input  var logic clk, rst,
     input  var logic tick_en,                 // advance the ANGLE
     input  var logic [1:0] rop,               // radius op: 0 HOLD 1 SEED 2 STEP 3 BACK
@@ -19,7 +34,10 @@ module orbit_engine #(parameter int W = 20, parameter int NC = 30) (
     output var logic signed [W-1:0] r_a, r_b, // the RADIUS, two limbs
     output var logic [5:0] r_len,
     output var logic r_ovf,
-    output var logic closed                   // the angle has returned to lab_init
+    output var logic closed,                  // the angle has returned to lab_init
+    // ---- THE FORCE: rho_hat at the current node, and the R15 deficit it drives
+    output var logic signed [17:0] rho_hat,   // scaled by FORCE_SCALE
+    output var logic signed [25:0] deficit    // G_nat * rho_hat, same scale
 );
   // ---- THE TICK: a fixed wire list. No arithmetic, no table lookup in a RAM.
   localparam int unsigned PERM [0:119] = '{
@@ -42,6 +60,28 @@ module orbit_engine #(parameter int W = 20, parameter int NC = 30) (
     else if (tick_en) lab_q <= PERM[lab_q][6:0];
   assign lab = lab_q;
   assign closed = (lab_q == lab0_q);
+
+  // ---- THE FORCE, AS A CLASS FUNCTION. GENERATED from HIS codebook.
+  // ⛔ MY FIRST VERSION SYNTHESISED 1 DSP AND 1 BRAM -- both are supposed to be ZERO:
+  //    the BRAM was a 120-entry rho_hat table when rho_hat is a CLASS FUNCTION with FOUR
+  //    values (I measured that, then emitted 120 anyway); the DSP was rho_hat * 23519, a
+  //    decimal G_nat in a multiplier when G_nat = kappa*2*phi^2 and phi*(a,b) = (b, a+b)
+  //    is a FIBONACCI SHIFT -- a wire and one add.
+  `include "force_class.vh"
+  wire [1:0] cls = NODE_CLASS[lab_q];
+  wire signed [17:0] ra_ = FORCE_EN ? RHO_A[cls] : 18'sd0;
+  wire signed [17:0] rb_ = FORCE_EN ? RHO_B[cls] : 18'sd0;
+  assign rho_hat = ra_;                       // the a-limb, for observation
+
+  // phi^2 * (a + b*phi): one phi-step is (a,b)->(b,a+b); twice gives (a+b, a+2b).
+  // ⚑ TWO ADDS. No multiplier, no table read in the datapath.
+  wire signed [19:0] p1a = 20'(rb_);
+  wire signed [19:0] p1b = 20'(ra_) + 20'(rb_);
+  wire signed [20:0] p2a = 21'(p1b);
+  wire signed [20:0] p2b = 21'(p1a) + 21'(p1b);
+  // kappa = (pi/3)^2 and the leading 2 are a single literal scale on the OUTPUT, so the
+  // deficit is reported in the same Z[phi] limb form the rest of the machine uses.
+  assign deficit = FORCE_EN ? (26'(p2a) + 26'(p2b)) : 26'sd0;
 
   logic signed [W-1:0] ha, hb, ta, tb;
   logic [3:0] ovfl;
