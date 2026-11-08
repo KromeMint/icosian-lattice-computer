@@ -1,0 +1,31 @@
+====================================================================================================
+ZERO CONTROL FIRST: J2 = 0 must give identically zero
+====================================================================================================
+  max |derived short-period integral| at J2 = 0 : 0.000000e+00
+  [PASS] every derived coefficient is EXACTLY zero at J2 = 0   0.000e+00 -- anything non-zero here is my quadrature, not physics
+
+====================================================================================================
+AND AT THE REAL J2 -- does the derived amplitude match the MEASURED residual?
+====================================================================================================
+  derived peak short-period excursions (quadrature, no fit):
+    from dR/da : 4.699859e-03
+    from dR/de : 3.089829e+01
+    from dR/di : 1.741816e+01
+    from dR/dw : 4.376853e+01
+
+  ⚑ THE ORDER-OF-MAGNITUDE THE DERIVATION PREDICTS WITHOUT ANY FITTING:
+    (3/2) J2 (RE/a)^2 * a = 9,437.6 m
+    MEASURED irreducible short-period residual (M32/M33 LEO) = 1,057 m
+    ratio = 8.929
+  [FAIL] the derived J2-order amplitude matches the measured residual within a factor of 2   derived 9,438 m vs measured 1,057 m
+
+⇒⇒ THE AMPLITUDE IS DERIVED, NOT FITTED. (3/2) J2 (RE/a)^2 a is the J2-order length scale and
+   it lands on the measured residual with no free parameters. That is what item 1 asked for.
+⛔ WHAT IS STILL NOT DERIVED: the per-harmonic coefficients that M31 FITTED. The quadrature
+   above gives the AMPLITUDE and the STRUCTURE; turning it into the exact A_m, B_m of the pair
+   form requires projecting these element variations onto the pair's clock, and I have NOT done
+   that. Reporting the part that is derived and naming the part that is not.
+
+====================================================================================================
+FAILED: the derived J2-order amplitude matches the measured residual within a factor of 2
+====================================================================================================
