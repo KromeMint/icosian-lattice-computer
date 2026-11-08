@@ -1,0 +1,4 @@
+  File "/home/huckleberry/icosian-lattice-computer/silicon/guidance/tg_inward_resolution.py", line 145
+    print(f"""
+          ^
+SyntaxError: unterminated triple-quoted f-string literal (detected at line 169)
