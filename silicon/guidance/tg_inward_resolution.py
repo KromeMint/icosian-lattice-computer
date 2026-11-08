@@ -138,7 +138,9 @@ print(f"\n    {'phases P':>12} {'deg/phase':>11} {'worst snap err':>16} {'ticks 
 SRC={30:'bare carrier',180:'NP=36 nesting',360:'NP=72 nesting',1080:'NP=216 (manip_stack CLK)'}
 for P in (30,180,360,1080,38880,1399680,50388480):
     e=a0*1000*math.pi/P
-    src=SRC.get(P, f'nesting^{round(math.log(P/30)/math.log(36))+1} (NOT MEASURED)')
+    # ⛔ these rows are ARITHMETIC ON AN INFEASIBLE PREMISE, labelled so they cannot be quoted:
+    #   ORDER = 5*NP is LINEAR in plate count, so P=50,388,480 means ~10 MILLION PLATES.
+    src=SRC.get(P, f'needs NP~{P//5:,} plates')
     print(f"    {P:>12,} {360/P:>11.5f} {e:>14,.3f} m {P:>14,} {src:>26}")
 check("D: 1080 phases is NOT enough for metre-class snapping on its own",
       a0*1000*math.pi/1080 > 1.0, f"worst snap error at 1080 phases = {a0*1000*math.pi/1080:,.1f} m")
@@ -165,5 +167,5 @@ print(f"""
      place the direction between coarse phases. ONE MECHANISM, NOT THREE.
   ⚑ THE CO'S "AT THE COST OF LATENCY" IS STILL RIGHT, BUT THE COST IS WIDTH, NOT WAITING:
     more limb bits is a wider adder and a longer carry, which is latency in the datapath rather
-    than more ticks on the clock. The trade he named is real; I had the axis wrong.
+    than more ticks on the clock. The trade he named is real; I had the axis wrong.""")
 print("\n"+"="*100); print("FINAL FAILED: "+(", ".join(FAILED) if FAILED else "none")); print("="*100)
