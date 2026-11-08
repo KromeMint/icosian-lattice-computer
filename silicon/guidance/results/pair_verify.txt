@@ -1,0 +1,18 @@
+====================================================================================================
+ZERO CONTROL: J2 = 0 must give dz identically zero
+====================================================================================================
+  max |dz| at J2 = 0 : 0.000000e+00 km
+  [PASS] the full derived perturbation is EXACTLY zero at J2 = 0   0.000e+00 km
+
+====================================================================================================
+THE FOURTH PIECE: how much does the omega rotation contribute?
+====================================================================================================
+                           piece    peak |contribution| (km)
+                scale  (da/a) z0                 11.611537
+             amplitudes + offset                 11.146643
+         OMEGA ROTATION  i dw z0               4094.613037
+  [PASS] the omega rotation is NOT negligible -- omitting it made M41's comparison invalid   rotation 4094.6130 km vs largest other piece 11.6115 km
+
+====================================================================================================
+FAILED: none
+====================================================================================================
