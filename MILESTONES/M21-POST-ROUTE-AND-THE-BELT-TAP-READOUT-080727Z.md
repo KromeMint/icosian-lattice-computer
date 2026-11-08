@@ -1,3 +1,11 @@
+> ⛔⛔⛔ **AUDITED AND PARTLY WITHDRAWN BY [`M22`](M22-AUDIT-OF-M21-THE-TRUTH-COLUMN-IS-WITHDRAWN-080752Z.md), `080752Z`.
+> READ M22 BEFORE QUOTING SECTION 3 OF THIS FILE.** The `‖Δr‖ vs TRUTH` column is withdrawn — it
+> measures a mean-motion rate error in my own harness initialisation, not either propagator. The
+> `vs MODEL` column stands but is the **readout's** contribution, not the propagator's: the IAM
+> and SGP4-class rows called the same `secular()` and `kep2cart()`, so the tick never advanced
+> state. Non-accumulation is **upheld and strengthened** by M22 (slope over all 100 revolutions).
+> Sections 0, 1, 2 — post-route numbers, the belt tap, the certificate — are **untouched.**
+
 # M21 — POST-ROUTE NUMBERS, AND POSITION COMES OFF THE BELT TAP
 
 `080727Z NOV 26` · supersedes M20's timing claims · appends to, deletes nothing from, M20
