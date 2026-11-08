@@ -1,0 +1,41 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Sat Nov  7 23:03:29 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tbo2/xsim_script.tcl
+# xsim {tbo2} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+--- A: STEP advances the head by *phi. seed = 2 + 0*phi
+    k= 1  head = (0, 2)   ref = (0, 2)   ok
+    k= 2  head = (2, 2)   ref = (2, 2)   ok
+    k= 3  head = (2, 4)   ref = (2, 4)   ok
+    k= 4  head = (4, 6)   ref = (4, 6)   ok
+    k= 5  head = (6, 10)   ref = (6, 10)   ok
+    k= 6  head = (10, 16)   ref = (10, 16)   ok
+    k=12  head = (178, 288)   ref = (178, 288)   ok
+  ok   A: 12 STEPs all exact (limb-for-limb vs the Fibonacci recurrence) = 0
+  ok   A: no overflow at 12 steps on 32-bit limbs = 0
+--- B: BACK must undo STEP exactly (the down arm, in the radial axis)
+  ok   B: head_a back to the seed = 2
+  ok   B: head_b back to the seed = 0
+--- C: the head FREEZES at len0 == NC. The lane is the budget, not the limb.
+    head stopped advancing at STEP k = 30, holding (635622, 1028458); len0 = 30
+  ok   C: the head FREEZES (the lane saturates) rather than overflowing = 1
+  ok   C: it freezes at NC, i.e. k = NC = 30
+  ok   C: len0 is pinned at NC = 30
+  ok   Cÿÿÿ›” ovf NEVER fires -- 32-bit limbs are never stressed = 0
+  ok   C: the seed has reached the TAIL (the lane is full, not wrapped) = 2
+--- D: CONTROL, HOLD must be inert
+  ok   D: HOLD left head_a unchanged = 3
+  ok   D: HOLD left head_b unchanged = 1
+=== PASS (0 errors) ===
+$finish called at time : 846 ns : File "/home/huckleberry/icosian-lattice-computer/silicon/guidance/rtl/tb_orbit.sv" Line 132
+exit
+INFO: xsimkernel Simulation Memory Usage: 300784 KB (Peak: 345504 KB), Simulation CPU Usage: 810 ms
+INFO: [Common 17-206] Exiting xsim at Sat Nov  7 23:03:32 2026...
