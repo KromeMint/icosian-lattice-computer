@@ -1,0 +1,74 @@
+==================================================================================================
+0. THE LADDER SNAP -- positive control against brute force BEFORE it is used
+==================================================================================================
+  the identity the snap rests on, checked in EXACT INTEGERS -- no floats:
+  [PASS] phi * phi^-1 == 1 in exact Z[phi]   (1, 0)
+  [PASS] F[k+1] - F[k]*phi == (-1)^k * phi^-k  in EXACT INTEGERS for k=1..119   k=40 gives phi^-40 == (F[41], -F[40]) == (165580141, -102334155)
+
+      K   max |limb|  limb bits    worst err     vs brute
+      6           37          6    2.777e-02    1.581e-02
+     10          229          8    4.053e-03    2.088e-03
+     14        1,590         11    5.930e-04    3.328e-04
+     18       10,915         14    8.611e-05    1.929e-04
+     24      193,987         18    4.804e-06    1.929e-04
+     30    3,503,036         22    2.673e-07    1.929e-04
+     36   62,888,619         26    1.751e-08    1.929e-04
+  [PASS] the greedy ladder is no worse than brute force at equal limb bound (control)   greedy <= brute, so the fast path is not buying precision it cannot have
+  [PASS] precision is ~1 bit per bit of limb width (a WIDTH choice, not a step-size tradeoff)   21.8 bits precision at 22 limb bits
+
+==================================================================================================
+1. THE PREDICTION: THE BELT SPANS R^3, NOT R^4
+==================================================================================================
+  belt size 30; per loop {0:4, 1:6, 2:6, 3:14}
+  [PASS] the whole 30-node Re=0 belt spans EXACTLY rank 3 (prediction 1)   rank = 3 of 4
+  [PASS] the minimal tap [45,47,49,52] spans EXACTLY rank 3 (prediction 2)   rank = 3 of 4
+  [PASS] ⇒ 4 taps determine a 3-VECTOR with ONE REDUNDANT EQUATION (prediction 3)   the redundancy is a free certificate: no reference arm, no stored copy
+  poles: node 0 = [-2.0, 0.0, 0.0, 0.0]  node 119 = [2.0, 0.0, 0.0, 0.0]
+  [PASS] the POLE PAIR carries the scalar axis and rank 1 only (prediction 4)   rank 1; Re(0)=(-2, 0) Re(119)=(2, 0) -- radius and direction are DIFFERENT taps
+  [PASS] CONTROL: swap one belt node for a POLE and the rank jumps to 4 (so rank-3 is the belt, not my solver)   rank 4 -- a scalar component contaminates the direction read
+
+==================================================================================================
+2. POSITION DIRECTION FROM THE FOUR BELT TAPS -- error vs LIMB WIDTH
+==================================================================================================
+      K  limb bits      worst err       mean err   worst @ 7000 km
+      4          4  71,038.748"  30,964.240"  2,410,838.977 m
+      8          7  12,081.968"   4,656.816"    410,025.243 m
+     12         10   1,857.765"     711.034"     63,046.877 m
+     16         13     264.112"      97.582"      8,963.146 m
+     20         15      37.889"      15.087"      1,285.844 m
+     24         18       6.049"       2.265"        205.286 m
+     28         21       0.816"       0.309"         27.703 m
+     32         24       0.119"       0.044"          4.037 m
+  [PASS] the belt tap reaches sub-arcsecond pointing at practical limb width   0.1190 arcsec at K=32 (24 limb bits)
+  [PASS] ⛔ and ONE belt node does NOT -- the TAP SET is the mechanism, not the width   best single-node angle over 300 targets = 1.085 deg
+
+==================================================================================================
+3. THE REDUNDANT EQUATION AS A CERTIFICATE -- does it fire?
+==================================================================================================
+  null vector n = [+1.000000, -1.618034, +1.000000, -1.000000]   |sum n_i b_i| = 6.661e-16
+  [PASS] a null direction EXISTS among the four taps (that is the redundancy)
+  n . c   on a CONSISTENT read : 9.021e-17
+  n . c   with tap 2 perturbed : 5.000e-02
+  [PASS] ⇒ THE CERTIFICATE FIRES: consistent read ~0, perturbed read nonzero   ratio 5.543e+14 -- a VERDICT, no reference arm
+
+==================================================================================================
+4. THE CERTIFICATE VECTOR, IN EXACT Z[phi] -- is it really [1, -phi, 1, -1]?
+==================================================================================================
+  node  45 limbs = [(0, 0), (-2, 0), (0, 0), (0, 0)]
+  node  47 limbs = [(0, 0), (0, -1), (1, -1), (1, 0)]
+  node  49 limbs = [(0, 0), (0, -1), (-1, 1), (1, 0)]
+  node  52 limbs = [(0, 0), (-1, 0), (0, 1), (1, -1)]
+
+  candidate n = [1, -phi, 1, -1]  -> limbs [(1, 0), (0, -1), (1, 0), (-1, 0)]
+    quaternion component 0:  sum = (0, 0)   zero: True
+    quaternion component 1:  sum = (0, 0)   zero: True
+    quaternion component 2:  sum = (0, 0)   zero: True
+    quaternion component 3:  sum = (0, 0)   zero: True
+  [PASS] sum_i n_i * b_i == 0 in EXACT Z[phi], ALL FOUR components   so the certificate is literals 1, -phi, 1, -1 -- not a fit, not a table
+  [PASS] and it is UNIQUE: null space of a rank-3 map on 4 vectors is 1-dimensional   every certificate is a Z[phi] multiple of this one -- there is exactly ONE relation
+  [PASS] CONTROL: perturb one coefficient (-1 -> -phi) and the relation BREAKS   so the zero above is the specific vector, not an artifact of the tap set
+
+==================================================================================================
+FAILED: none
+==================================================================================================
+rc=0
