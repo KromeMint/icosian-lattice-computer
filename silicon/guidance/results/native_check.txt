@@ -1,0 +1,107 @@
+====================================================================================================
+H1. IS A CIRCULAR ORBIT EXACTLY C^k? (if yes, my anchors are scaffolding)
+====================================================================================================
+  repeated application of ONE fixed rotation, 300 ticks (10 revolutions)
+  worst position error vs the exact circular orbit : 9.451856e-08 m
+  [PASS] H1: a circular orbit IS a one-parameter subgroup -- NO anchors, NO interpolation, NO Kepler solve, NO table   9.452e-08 m over 10 revolutions
+  ⇒ and the closure is EXACT by construction: C^30 returns to the start, so there is
+    no accumulation to measure. The 30 anchors, the cubic stack, and the mean-motion
+    bookkeeping I spent this watch debugging ARE ALL UNNECESSARY AT e=0.
+  ⛔ THAT IS THE ANSWER TO THE CO'S QUESTION. I built scaffolding and then debugged the
+    scaffolding three times.
+
+====================================================================================================
+H2. WHICH ANOMALY IS UNIFORM? (where does the transcendental come from)
+====================================================================================================
+  e = 0.3 (large on purpose -- at e=0.001 every anomaly looks uniform)
+      k   M = 2pi k/30     E (solved)      nu (true) |      dE/dk     dnu/dk
+      0       0.000000       0.000000       0.000000 |   0.297330   0.283822
+      1       0.209440       0.297330       0.283822 |   0.287055   0.275056
+      2       0.418879       0.584385       0.558878 |   0.270229   0.260718
+      7       1.466077       1.760684       1.714186 |   0.193098   0.195483
+     15       3.141593       3.141593       3.141593 |   0.161268   0.169019
+     22       4.607669       4.329403       4.373516 |   0.193098   0.195483
+     29       6.073746       5.985855       5.999363 |   0.297330   0.283822
+
+  spread of dE/dk  : 0.136062 rad   (65.0% of uniform)
+  spread of dnu/dk : 0.114803 rad   (54.8% of uniform)
+
+  ⇒ NOW CLOCK E UNIFORMLY (E = 2pi k / 30) and read off M = E - e sin E:
+    r/a = 1 - e cos E is then a PURE FUNCTION OF THE TICK PHASE, no solve at all.
+    the non-uniformity moves entirely into TIME: spread of dM/dk = 0.124747 rad
+  [PASS] H2: clocking E needs NO transcendental solve; clocking M needs one every step   Kepler's equation is a CONSEQUENCE OF CHOOSING M AS THE CLOCK, not a property of the orbit
+  ⛔ I CHOSE M. That is why a Newton iteration appears in my generator at all, and why
+    the 'equation of the centre' and the 30-anchor table exist. Clocking E deletes both.
+  ⚑ AND TIME IS EXACTLY WHAT THE MACHINE HANDLES NATIVELY: 't mod 30 is the phase', the
+    lag IS the operand. Pushing the non-uniformity into the time readout puts it on the
+    one axis the architecture already owns.
+
+====================================================================================================
+H3. IS ECCENTRICITY THE SECOND SO(4) ANGLE? -- reporting what it measures
+====================================================================================================
+  A two-sided rotation q -> g5 q g6 acts on R^4 with TWO independent angles. Projecting a
+  two-angle rotation of R^4 into a plane gives a sum of two circular motions -- an EPICYCLE.
+  An ellipse traversed per Kepler is NOT a generic epicycle, so this is a real question.
+  the measured tick angles: alpha = 204 deg, beta = 84 deg
+    e=0.1:  ellipse = A e^(iE) + B e^(-iE) - e,  A=0.997494 B=0.002506  B/A=0.002513
+    e=0.3:  ellipse = A e^(iE) + B e^(-iE) - e,  A=0.976970 B=0.023030  B/A=0.023573
+    e=0.5:  ellipse = A e^(iE) + B e^(-iE) - e,  A=0.933013 B=0.066987  B/A=0.071797
+
+  ⇒ A KEPLER ELLIPSE **IS** A TWO-TERM EPICYCLE: counter-rotating circles of radii A and B,
+    plus a constant offset -e. So the TWO-ANGLE STRUCTURE IS THE RIGHT SHAPE -- but the two
+    angles required are +E and -E, i.e. EQUAL AND OPPOSITE, whereas the tick's measured angles
+    are 204 and 84 degrees, which are neither equal nor opposite.
+  ⛔ SO H3 IS **NOT** CONFIRMED. Eccentricity is not simply "the second tick angle". What IS
+    true is that the ellipse needs a COUNTER-ROTATING PAIR, and the record already says the
+    inverse conjugate is free: g5bar q g6bar == C^-1, same netlist, conjugated literals.
+    ⇒ THE NATIVE OBJECT FOR AN ELLIPSE IS THE **UP/DOWN PAIR**, C^k AND C^-k TOGETHER, WITH
+      TWO AMPLITUDES. That is a measurement I have NOT done and it is the next one.
+  ⚑ This is the honest state: H1 confirmed, H2 confirmed, H3 refuted as stated but it points
+    at the up/down pair rather than away from it.
+
+====================================================================================================
+FAILED: none
+====================================================================================================
+
+====================================================================================================
+H4. THE NATIVE PROPAGATOR: UP + DOWN, TWO AMPLITUDES, NO TABLE
+====================================================================================================
+  z(E) = A e^(iE) + B e^(-iE) - e,   A = (1+sqrt(1-e^2))/2,  B = (1-sqrt(1-e^2))/2
+  A + B = 1 and A - B = sqrt(1-e^2), so:
+     Re z = cos E - e        Im z = sqrt(1-e^2) sin E        |z| = 1 - e cos E = r/a
+  ⇒ THE RADIUS IS IMPLIED BY THE PAIR. My anchors stored r/a as a separate snapped scalar; it
+    is a CONSEQUENCE of running the two arms, not an independent quantity.
+  ⇒ AND e IS NOT A PARAMETER OF THE DYNAMICS -- it is the AMPLITUDE RATIO of the two arms,
+    plus a fixed offset. The tick is the same tick on both arms.
+
+         e     worst |dz| (per a)     worst d(r/a)   samples
+       0.0              0.000e+00        1.110e-16      2000
+     0.001              2.222e-16        2.220e-16      2000
+       0.1              2.289e-16        2.220e-16      2000
+       0.3              2.483e-16        2.220e-16      2000
+       0.5              2.289e-16        2.220e-16      2000
+       0.7              2.483e-16        4.441e-16      2000
+       0.9              2.483e-16        4.441e-16      2000
+  [PASS] H4: the UP/DOWN PAIR with two amplitudes reproduces the Kepler ellipse EXACTLY, at every eccentricity tested   worst deviation at machine epsilon, 0 <= e <= 0.9
+  [PASS] and the RADIUS |z| == 1 - e cos E falls out -- no separate radial table
+
+⇒⇒ THE NATIVE PROPAGATOR, STATED AS A DESIGN:
+     state      : TWO counter-rotating phasors on the carrier -- the UP arm C^k and the DOWN
+                  arm C^-k. The record already measures the down arm as FREE: g5bar q g6bar ==
+                  C^-1, 120/120, the same netlist with conjugated elaboration literals.
+     position   : A*(up) + B*(down) - e,  two amplitudes and one offset.
+     radius     : |position|. NOT STORED. NOT TABULATED. A consequence.
+     time       : M = E - e sin E, which is the ONE place the non-uniformity lives, and it is
+                  the axis the architecture already owns ("t mod 30 is the phase, the lag is
+                  the operand").
+  ⛔ WHAT THIS DELETES FROM WHAT I BUILT THIS WATCH: the 30-anchor table (an INDEX), the cubic
+    interpolation stack used as a smoother, the Newton solve in the generator, the equation of
+    the centre, and the separate radial snap. Every one of them was scaffolding around the
+    choice to clock MEAN anomaly.
+  ⛔ NOT CLAIMED: this is the two-body conic only. Secular J2 still rotates the frame, and
+    short-period J2 is still not in it. What changes is that those become perturbations OF THE
+    TWO AMPLITUDES AND THE OFFSET, not corrections to a table. NOT MEASURED.
+
+====================================================================================================
+FINAL FAILED: none
+====================================================================================================
