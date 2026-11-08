@@ -1,0 +1,31 @@
+========================================================================================================
+ZERO CONTROL FIRST, EVERY REGIME. J2=0 => the fit MUST recover Kepler.
+========================================================================================================
+                regime     a (km)        e  i (deg)     J2=0 fit RMS (m)
+        LEO / ISS-like     6778.0   0.0003    51.64             0.000000
+          LEO sun-sync     7078.0   0.0012    98.20             0.000003
+             MEO / GPS    26560.0   0.0100    55.00             0.000008
+                   GEO    42164.0   0.0002     0.10             0.000005
+      MOLNIYA (e=0.74)    26560.0   0.7400    63.40             0.000016
+  [PASS] every regime's ZERO CONTROL passes -- the fitter and model agree where the answer is known   worst 0.000016 m
+
+========================================================================================================
+THE NATIVE PAIR FORM vs A CONVERGED FULL-J2 INTEGRATION
+========================================================================================================
+                regime   pair worst (m)   pair median (m)  short-period RMS (m)  zero ctl (m)
+        LEO / ISS-like          1,686.8             925.6               1,086.3      0.000000
+          LEO sun-sync          6,125.1           3,488.3               3,952.9      0.000003
+             MEO / GPS            297.4             210.9                 214.1      0.000008
+                   GEO          1,743.9           1,389.8               1,394.2      0.000005
+      MOLNIYA (e=0.74)          5,711.9           4,079.4               4,031.2      0.000016
+
+⇒ READ THE COLUMNS AS A PAIR. "short-period RMS" is what the BEST POSSIBLE secular model cannot
+  remove -- irreducible physics the model does not contain. "pair worst" is that plus the pair
+  form's own contribution. Where they are close, THE PAIR FORM IS ADDING NOTHING, which is the
+  point: it is exact, and the gap is physics.
+⛔ The zero-control column is the floor each row is measured against. A row whose control is not
+  ~0 would be reporting my optimiser, and tonight one of them was.
+
+========================================================================================================
+FAILED: none
+========================================================================================================
