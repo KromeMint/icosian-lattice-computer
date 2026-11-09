@@ -6,8 +6,8 @@
 `default_nettype none
 module zorbit_bad #(
     parameter int LW = 3,
-    parameter int WN = 25,   // pair-form datapath
-    parameter int W  = 25    // readout datapath, sized from the host's max magnitude
+    parameter int WN = 24,   // pair-form datapath
+    parameter int W  = 24    // readout datapath, sized from the host's max magnitude
 ) (
     input  var logic clk, rst, en,
     input  var logic signed [LW-1:0] seed [0:7],
@@ -15,6 +15,11 @@ module zorbit_bad #(
     output var logic signed [W-1:0]  Y [0:1],   // Im coord as a Z[phi] pair
     output var logic                 exact_fail, ovf_any
 );
+  // ⛔ THE ELABORATION ASSERTION THAT REPLACES ovf. Host-measured max |value| over
+  //   all 30 phases is 5239383, so W must hold it signed. An assumption written
+  //   only in prose is NOT a constraint (M58).
+  if (W < 24)
+    $error("zorbit: W too small for the measured max 5239383");
   localparam int SA = -730;
   localparam int SB = 1084;
   localparam int WSP = 10;
@@ -25,24 +30,30 @@ module zorbit_bad #(
       .clk(clk), .rst(rst), .en(en), .seed(seed), .num(num), .exact_fail(pf));
 
   // THE PROJECTION. 8 golden multiplies by elaboration literals, then two sums.
+  // ⛔ ovf IS LEFT UNCONNECTED ON PURPOSE, 090408Z. golden_mul_cp's ovf is a 2W-bit
+  //   compare that CANNOT FIRE at this W -- measured 3.22x headroom, and the control
+  //   fires at W=23, so that is a measurement and not a vacuous pass. The timing
+  //   report put it ON THE CRITICAL PATH: qu_reg -> exact_fail_reg/D, 15 levels,
+  //   8 CARRY8, slack -2.193 ns. M58 ruled exactly this and said fix it AT THE CALL
+  //   SITE; the ruling had never been applied here. The guarantee moves to the
+  //   elaboration assertion above, plus a LIVE accumulator range check below.
   logic signed [W-1:0] ra [0:3], rb [0:3], ia [0:3], ib [0:3];
-  logic ovr [0:3], ovi [0:3];
   golden_mul_cp #(.W(W), .CA(-276), .CB(52)) u_pr0 (
-      .x(W'(num[0])), .y(W'(num[1])), .ya(ra[0]), .yb(rb[0]), .ovf(ovr[0]));
+      .x(W'(num[0])), .y(W'(num[1])), .ya(ra[0]), .yb(rb[0]), .ovf());
   golden_mul_cp #(.W(W), .CA(986), .CB(-785)) u_pr1 (
-      .x(W'(num[2])), .y(W'(num[3])), .ya(ra[1]), .yb(rb[1]), .ovf(ovr[1]));
+      .x(W'(num[2])), .y(W'(num[3])), .ya(ra[1]), .yb(rb[1]), .ovf());
   golden_mul_cp #(.W(W), .CA(1010), .CB(-28)) u_pr2 (
-      .x(W'(num[4])), .y(W'(num[5])), .ya(ra[2]), .yb(rb[2]), .ovf(ovr[2]));
+      .x(W'(num[4])), .y(W'(num[5])), .ya(ra[2]), .yb(rb[2]), .ovf());
   golden_mul_cp #(.W(W), .CA(0), .CB(0)) u_pr3 (
-      .x(W'(num[6])), .y(W'(num[7])), .ya(ra[3]), .yb(rb[3]), .ovf(ovr[3]));
+      .x(W'(num[6])), .y(W'(num[7])), .ya(ra[3]), .yb(rb[3]), .ovf());
   golden_mul_cp #(.W(W), .CA(225), .CB(25)) u_pi0 (
-      .x(W'(num[0])), .y(W'(num[1])), .ya(ia[0]), .yb(ib[0]), .ovf(ovi[0]));
+      .x(W'(num[0])), .y(W'(num[1])), .ya(ia[0]), .yb(ib[0]), .ovf());
   golden_mul_cp #(.W(W), .CA(-200), .CB(225)) u_pi1 (
-      .x(W'(num[2])), .y(W'(num[3])), .ya(ia[1]), .yb(ib[1]), .ovf(ovi[1]));
+      .x(W'(num[2])), .y(W'(num[3])), .ya(ia[1]), .yb(ib[1]), .ovf());
   golden_mul_cp #(.W(W), .CA(425), .CB(-200)) u_pi2 (
-      .x(W'(num[4])), .y(W'(num[5])), .ya(ia[2]), .yb(ib[2]), .ovf(ovi[2]));
+      .x(W'(num[4])), .y(W'(num[5])), .ya(ia[2]), .yb(ib[2]), .ovf());
   golden_mul_cp #(.W(W), .CA(-72), .CB(-555)) u_pi3 (
-      .x(W'(num[6])), .y(W'(num[7])), .ya(ia[3]), .yb(ib[3]), .ovf(ovi[3]));
+      .x(W'(num[6])), .y(W'(num[7])), .ya(ia[3]), .yb(ib[3]), .ovf());
 
   // eps = e * proj(num at k=0): both factors known at elaboration, so ONE constant pair.
   localparam int EPSXA = -26931;
@@ -55,9 +66,23 @@ module zorbit_bad #(
     Y[0] = (ia[0] + ia[1] + ia[2] + ia[3]) - W'(EPSYA);
     Y[1] = (ib[0] + ib[1] + ib[2] + ib[3]) - W'(EPSYB);
   end
+  // THE LIVE GUARD, replacing 8 wide dead compares with 4 narrow live ones: sum in
+  //   W+3 bits and require the top bits to be a sign extension. This CAN fire, and
+  //   it sits where the 3.22x margin actually is -- on the accumulator, not the
+  //   individual products. A permanently-zero output would be worse than no port.
+  logic signed [W+2:0] wa [0:3];
   always_comb begin
+    wa[0] = $signed({{3{ra[0][W-1]}}, ra[0]}) + $signed({{3{ra[1][W-1]}}, ra[1]})
+          + $signed({{3{ra[2][W-1]}}, ra[2]}) + $signed({{3{ra[3][W-1]}}, ra[3]});
+    wa[1] = $signed({{3{rb[0][W-1]}}, rb[0]}) + $signed({{3{rb[1][W-1]}}, rb[1]})
+          + $signed({{3{rb[2][W-1]}}, rb[2]}) + $signed({{3{rb[3][W-1]}}, rb[3]});
+    wa[2] = $signed({{3{ia[0][W-1]}}, ia[0]}) + $signed({{3{ia[1][W-1]}}, ia[1]})
+          + $signed({{3{ia[2][W-1]}}, ia[2]}) + $signed({{3{ia[3][W-1]}}, ia[3]});
+    wa[3] = $signed({{3{ib[0][W-1]}}, ib[0]}) + $signed({{3{ib[1][W-1]}}, ib[1]})
+          + $signed({{3{ib[2][W-1]}}, ib[2]}) + $signed({{3{ib[3][W-1]}}, ib[3]});
     ovf_any = 1'b0;
-    for (int i = 0; i < 4; i++) if (ovr[i] || ovi[i]) ovf_any = 1'b1;
+    for (int i = 0; i < 4; i++)
+      if (wa[i][W+2:W-1] != {4{wa[i][W-1]}}) ovf_any = 1'b1;
   end
   assign exact_fail = pf;
 endmodule

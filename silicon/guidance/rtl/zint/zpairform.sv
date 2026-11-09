@@ -32,11 +32,15 @@ module zpairform #(
                             .coincide(coincide), .exact_fail(pf));
 
   // s * (difference), one golden multiply per Z[phi] component. s is a LITERAL.
+  // ⛔ ovf LEFT UNCONNECTED, 090408Z. M58 measured that golden_mul_cp's 2W-bit ovf compare
+  //   CANNOT FIRE here and sits on the critical path; its own ruling was "fix at the CALL
+  //   SITE, not in the verified module" -- and that ruling had never been applied in this
+  //   file. `dif` is at most 4 in magnitude and s is a WS-bit literal, so the product is
+  //   bounded by ~12*2^WS; the W >= 13 elaboration check above is the constraint.
   logic signed [W-1:0] pa [0:3], pb [0:3];
-  logic ovf [0:3];
   for (genvar i = 0; i < 4; i++) begin : amp
     golden_mul_cp #(.W(W), .CA(SA), .CB(SB)) u (
-      .x(W'(dif[2*i])), .y(W'(dif[2*i+1])), .ya(pa[i]), .yb(pb[i]), .ovf(ovf[i]));
+      .x(W'(dif[2*i])), .y(W'(dif[2*i+1])), .ya(pa[i]), .yb(pb[i]), .ovf());
   end
 
   // num = sum * 2^WS + s_num * diff      (the 1/2 is the host's, with the 2^WS)
@@ -48,7 +52,7 @@ module zpairform #(
   end
   always_ff @(posedge clk)
     if (rst) exact_fail <= 1'b0;
-    else if (en) exact_fail <= exact_fail | pf | ovf[0] | ovf[1] | ovf[2] | ovf[3];
+    else if (en) exact_fail <= exact_fail | pf;   // pf is the LIVE bit: the tick's exactness
 endmodule
 
 // ⛔ restore the default so this file's directive cannot leak (M57).
