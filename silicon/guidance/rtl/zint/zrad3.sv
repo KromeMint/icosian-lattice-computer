@@ -1,63 +1,108 @@
 // zrad3.sv -- GENERATED. |z|^-3 FROM THE PAIR FORM. NOTHING FITTED.
 //   z = A.C^k + B.C^-k - e  =>  |z| = 1 - e cos E  EXACTLY (no sqrt, measured 2.22e-16)
-//   x := 1 - |z| = e cos E  -- ONE SUBTRACT upstream, and |x| <= e by construction.
+//   x := 1 - |z| = e cos E  -- ONE SUBTRACT upstream, |x| <= e.
 //   |z|^-3 = (1-x)^-3 = SUM C(n+2,2) x^n   TRIANGULAR numbers from a TWO-TERM
-//   recurrence t_n = t_{n-1} + (n+1). Coefficients 1,3,6,10,...,91 -- max 7 BITS,
-//   every one a shift-add (3=2+1, 15=16-1, 28=32-4, 36=32+4, 66=64+2).
+//   recurrence t_n = t_(n-1) + (n+1). Coefficients 1,3,6,...,91 -- max 7 BITS.
 //
-//   MEASURED vs the fitted zinv3 it replaces (6.428e-04 @ 4,267 LUT / 1,141 folded):
-//     e=0.0167 Earth   -> 0.00e+00      e=0.0934 Mars -> 5.10e-12
-//     e=0.2056 Mercury -> 1.75e-07  = 3,679x BETTER THAN THE FIT
-//   control: planting 10->11 in the recurrence degrades it to 1.52e-02 (87,000x).
-//
-//   ⚑ THE DATAPATH TAPERS: |t_n x^n| falls ~2.25 bits per term, so stage n is
-//     NARROWER than stage n-1. Widths below are the MEASURED magnitudes, not a guess.
+//   ⛔⛔ THE PRODUCT NEEDS ITS OWN WIDTH. The FIRST version of this file wrote
+//      $signed(p)*$signed(x) in a self-determined 28-bit context, so the product
+//      OVERFLOWED BEFORE THE >>> S. Every term vanished, acc == p0, and the TB read
+//      220/220 mismatches. gen_zinv3.py carries the SAME warning and I reproduced
+//      the bug anyway. Products are now built in 84 bits explicitly.
 `default_nettype none
 module zrad3 #(parameter int W = 28, parameter int S = 24) (
-    input  var logic signed [W-1:0] x,        // 1 - |z|, S fraction bits, |x| <= e
-    output var logic signed [W-1:0] inv3      // |z|^-3
+    input  var logic signed [W-1:0] x,
+    output var logic signed [W-1:0] inv3
 );
-  logic signed [27:0] p0;        // x^0, 28 b (term ~2^-0)
-  logic signed [27:0] p1;        // x^1, 28 b (term ~2^-0)
-  logic signed [26:0] p2;        // x^2, 27 b (term ~2^-1)
-  logic signed [24:0] p3;        // x^3, 25 b (term ~2^-3)
-  logic signed [22:0] p4;        // x^4, 23 b (term ~2^-5)
-  logic signed [20:0] p5;        // x^5, 21 b (term ~2^-7)
-  logic signed [19:0] p6;        // x^6, 20 b (term ~2^-8)
-  logic signed [17:0] p7;        // x^7, 18 b (term ~2^-10)
-  logic signed [15:0] p8;        // x^8, 16 b (term ~2^-12)
-  logic signed [13:0] p9;        // x^9, 14 b (term ~2^-14)
-  logic signed [11:0] p10;        // x^10, 12 b (term ~2^-16)
-  logic signed [9:0] p11;        // x^11, 10 b (term ~2^-18)
-  logic signed [9:0] p12;        // x^12, 10 b (term ~2^-20)
+  logic signed [27:0] p0;
+  logic signed [27:0] p1;
+  logic signed [26:0] p2;
+  logic signed [24:0] p3;
+  logic signed [22:0] p4;
+  logic signed [20:0] p5;
+  logic signed [19:0] p6;
+  logic signed [17:0] p7;
+  logic signed [15:0] p8;
+  logic signed [13:0] p9;
+  logic signed [11:0] p10;
+  logic signed [9:0] p11;
+  logic signed [9:0] p12;
+  logic signed [83:0] pr1;
+  logic signed [83:0] pr2;
+  logic signed [83:0] pr3;
+  logic signed [83:0] pr4;
+  logic signed [83:0] pr5;
+  logic signed [83:0] pr6;
+  logic signed [83:0] pr7;
+  logic signed [83:0] pr8;
+  logic signed [83:0] pr9;
+  logic signed [83:0] pr10;
+  logic signed [83:0] pr11;
+  logic signed [83:0] pr12;
+  logic signed [83:0] cm1;
+  logic signed [83:0] cm2;
+  logic signed [83:0] cm3;
+  logic signed [83:0] cm4;
+  logic signed [83:0] cm5;
+  logic signed [83:0] cm6;
+  logic signed [83:0] cm7;
+  logic signed [83:0] cm8;
+  logic signed [83:0] cm9;
+  logic signed [83:0] cm10;
+  logic signed [83:0] cm11;
+  logic signed [83:0] cm12;
   logic signed [27:0] acc [0:12];
   always_comb begin
     p0 = 28'sd1 <<< S;
-    p1 = 28'((((p0) * (x)) >>> S));
-    p2 = 27'((((p1) * (x)) >>> S));
-    p3 = 25'((((p2) * (x)) >>> S));
-    p4 = 23'((((p3) * (x)) >>> S));
-    p5 = 21'((((p4) * (x)) >>> S));
-    p6 = 20'((((p5) * (x)) >>> S));
-    p7 = 18'((((p6) * (x)) >>> S));
-    p8 = 16'((((p7) * (x)) >>> S));
-    p9 = 14'((((p8) * (x)) >>> S));
-    p10 = 12'((((p9) * (x)) >>> S));
-    p11 = 10'((((p10) * (x)) >>> S));
-    p12 = 10'((((p11) * (x)) >>> S));
-    acc[0] = 28'((p0));
-    acc[1] = acc[0] + 28'((p1) * 3);   // C(1+2,2) = 3
-    acc[2] = acc[1] + 28'((p2) * 6);   // C(2+2,2) = 6
-    acc[3] = acc[2] + 28'((p3) * 10);   // C(3+2,2) = 10
-    acc[4] = acc[3] + 28'((p4) * 15);   // C(4+2,2) = 15
-    acc[5] = acc[4] + 28'((p5) * 21);   // C(5+2,2) = 21
-    acc[6] = acc[5] + 28'((p6) * 28);   // C(6+2,2) = 28
-    acc[7] = acc[6] + 28'((p7) * 36);   // C(7+2,2) = 36
-    acc[8] = acc[7] + 28'((p8) * 45);   // C(8+2,2) = 45
-    acc[9] = acc[8] + 28'((p9) * 55);   // C(9+2,2) = 55
-    acc[10] = acc[9] + 28'((p10) * 66);   // C(10+2,2) = 66
-    acc[11] = acc[10] + 28'((p11) * 78);   // C(11+2,2) = 78
-    acc[12] = acc[11] + 28'((p12) * 91);   // C(12+2,2) = 91
+    pr1 = (84)'($signed(p0)) * (84)'($signed(x));
+    p1  = 28'(pr1 >>> S);
+    pr2 = (84)'($signed(p1)) * (84)'($signed(x));
+    p2  = 27'(pr2 >>> S);
+    pr3 = (84)'($signed(p2)) * (84)'($signed(x));
+    p3  = 25'(pr3 >>> S);
+    pr4 = (84)'($signed(p3)) * (84)'($signed(x));
+    p4  = 23'(pr4 >>> S);
+    pr5 = (84)'($signed(p4)) * (84)'($signed(x));
+    p5  = 21'(pr5 >>> S);
+    pr6 = (84)'($signed(p5)) * (84)'($signed(x));
+    p6  = 20'(pr6 >>> S);
+    pr7 = (84)'($signed(p6)) * (84)'($signed(x));
+    p7  = 18'(pr7 >>> S);
+    pr8 = (84)'($signed(p7)) * (84)'($signed(x));
+    p8  = 16'(pr8 >>> S);
+    pr9 = (84)'($signed(p8)) * (84)'($signed(x));
+    p9  = 14'(pr9 >>> S);
+    pr10 = (84)'($signed(p9)) * (84)'($signed(x));
+    p10  = 12'(pr10 >>> S);
+    pr11 = (84)'($signed(p10)) * (84)'($signed(x));
+    p11  = 10'(pr11 >>> S);
+    pr12 = (84)'($signed(p11)) * (84)'($signed(x));
+    p12  = 10'(pr12 >>> S);
+    acc[0] = 28'($signed(p0));
+    cm1  = (84)'($signed(p1)) * 84'sd3;   // C(1+2,2) = 3
+    acc[1] = acc[0] + 28'(cm1);
+    cm2  = (84)'($signed(p2)) * 84'sd6;   // C(2+2,2) = 6
+    acc[2] = acc[1] + 28'(cm2);
+    cm3  = (84)'($signed(p3)) * 84'sd10;   // C(3+2,2) = 10
+    acc[3] = acc[2] + 28'(cm3);
+    cm4  = (84)'($signed(p4)) * 84'sd15;   // C(4+2,2) = 15
+    acc[4] = acc[3] + 28'(cm4);
+    cm5  = (84)'($signed(p5)) * 84'sd21;   // C(5+2,2) = 21
+    acc[5] = acc[4] + 28'(cm5);
+    cm6  = (84)'($signed(p6)) * 84'sd28;   // C(6+2,2) = 28
+    acc[6] = acc[5] + 28'(cm6);
+    cm7  = (84)'($signed(p7)) * 84'sd36;   // C(7+2,2) = 36
+    acc[7] = acc[6] + 28'(cm7);
+    cm8  = (84)'($signed(p8)) * 84'sd45;   // C(8+2,2) = 45
+    acc[8] = acc[7] + 28'(cm8);
+    cm9  = (84)'($signed(p9)) * 84'sd55;   // C(9+2,2) = 55
+    acc[9] = acc[8] + 28'(cm9);
+    cm10  = (84)'($signed(p10)) * 84'sd66;   // C(10+2,2) = 66
+    acc[10] = acc[9] + 28'(cm10);
+    cm11  = (84)'($signed(p11)) * 84'sd78;   // C(11+2,2) = 78
+    acc[11] = acc[10] + 28'(cm11);
+    cm12  = (84)'($signed(p12)) * 84'sd91;   // C(12+2,2) = 91
+    acc[12] = acc[11] + 28'(cm12);
     inv3 = acc[12];
   end
 endmodule

@@ -282,3 +282,47 @@ because `A+B=1, AB=e²/4`; `|d|² = r₁²+r₂²−2r₁r₂cos ψ` has no `cos
 native variable `y = 1−|1−w|` beats Gegenbauer 7–18× (Gegenbauer's variable reaches **2.7989**,
 outside its disc) but needs that modulus. Two bodies are two clocks; the relative element runs on
 the **synodic** beat — whether that linearises the modulus is **NOT TESTED**.
+
+---
+
+## ⛔⛔⛔ CORRECTION + NEW BLOCK — 091034Z NOV 26 (M94)
+
+**Three numbers in the M93 section above are wrong.** `zrad3` was synthesised and quoted from a
+**broken netlist** (`$signed(p)*$signed(x)` in a self-determined 28-bit context overflowed before
+the `>>> S`; every term vanished, 220/220 mismatches). Corrected: **9,932 CLB LUT** not 2,768,
+**2.452e-05** not 1.75e-07 (that was the float series, not the fixed-point datapath), and
+**2.3× MORE** LUT than the fit, not 35% fewer. `zrad3` is now fixed and verified 220/220, but it
+is **correct and NOT native** — 12 runtime×runtime multiplies.
+
+### THE POWER CHAIN IS HARMONICS OF THE CARRIER
+
+```
+x = e cos E                                  one subtract off the pair form
+x^n = e^n cos^n E
+cos^n E = 2^-(n-1) SUM_j C(n,j) cos((n-2j)E) multiple angles -- binomial, DERIVED
+⇒ |z|^-3 = SUM_m B_m(e) cos(mE)
+```
+**`cos(mE)` is phase `m·k` of the tick — 0 LUT, the carrier already walks it**, so the runtime
+power chain disappears. `B_m` depends only on `e` (fixed per body) and emits as a **literal**.
+The carrier's 30 phases give Nyquist `m ≤ 15`, and **0.0000% of the |B| mass lies above it** —
+the phase count is *sufficient*, not a compromise.
+
+### `rtl/zint/zharm3.sv` — generated, verified, synthesised
+
+```
+./silicon/guidance/rtl/zint/run_zharm3.sh 0.0167 0.0934 0.2056     # rc=0
+```
+
+| body | e | harmonics | sim vs host | control | CLB LUT | CARRY8 |
+|---|---|---|---|---|---|---|
+| Earth | 0.0167 | 5 | **0/200** | 200/200 | **1,825** | 260 |
+| Mars | 0.0934 | 8 | **0/200** | 200/200 | **2,542** | 371 |
+| Mercury | 0.2056 | 10 | **0/200** | 200/200 | **3,585** | 517 |
+
+⚑ **Area scales with eccentricity** — a rounder orbit costs less silicon.
+vs `zinv3` (the fit): **16% fewer LUT, 3,725× more accurate.** vs `zrad3`: **2.8× smaller,
+142× more accurate.**
+
+⛔ **Still not fully native:** 517 CARRY8 means `B_m · cos(mE)` are binary multiplier arrays.
+The fit, the table and the power chain are gone; *"adds and shifts"* is **not** yet true of the
+coefficients. ⛔ `zharm3` is **not wired into the force path** — it consumes `cos(mE)` as inputs.
