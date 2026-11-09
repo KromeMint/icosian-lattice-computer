@@ -326,3 +326,59 @@ vs `zinv3` (the fit): **16% fewer LUT, 3,725× more accurate.** vs `zrad3`: **2.
 ⛔ **Still not fully native:** 517 CARRY8 means `B_m · cos(mE)` are binary multiplier arrays.
 The fit, the table and the power chain are gone; *"adds and shifts"* is **not** yet true of the
 coefficients. ⛔ `zharm3` is **not wired into the force path** — it consumes `cos(mE)` as inputs.
+
+---
+
+## ⚑⚑⚑ THE DOT IS NINE VALUES, NOT A MULTIPLIER — 091216Z NOV 26 (M95)
+
+`⟨q1,q2⟩ = Re(conj(q1)·q2)`, and the trace is conjugation-invariant, so **Re is a CLASS
+FUNCTION**: the dot between carrier elements takes as many values as there are conjugacy
+classes, not as many as there are pairs.
+
+**MEASURED exhaustively, all 14,400 ordered pairs — EXACTLY NINE:**
+
+| limbs | value | count | | limbs | value | count |
+|---|---|---|---|---|---|---|
+| (4,0) | +1 | 120 | | (2,−2) | −1/(2φ) | 1,440 |
+| **(0,2)** | **+φ/2** | 1,440 | | (−2,0) | −1/2 | 2,400 |
+| (2,0) | +1/2 | 2,400 | | (0,−2) | −φ/2 | 1,440 |
+| **(−2,2)** | **+1/(2φ)** | 1,440 | | (−4,0) | −1 | 120 |
+| (0,0) | 0 | 3,600 | | | | |
+
+Determined by the relative element's label alone (**14,400/14,400**), Re constant within
+each of the 9 classes (**120/120**). ⚑ Every value has limbs in **{0,±2,±4}** — **φ/2 IS
+the pair (0,2)**. The lattice holds them; no arithmetic produces them. The carrier's limbs
+are **3 bits**, so the whole dot is 4-bit work.
+
+```
+|d|² = s1² + s2² − 2·s1·s2·c      c one of nine literals, selected BY THE DATUM
+```
+On the exponent lane `s² = φ^(2m)` is a **SHIFT** (because `φ² = φ+1` folds the basis) and
+`s1·s2 = φ^(m1+m2)` is an **ADD** — **zero integer multipliers for the whole norm.**
+
+### `rtl/zint/zdot.sv` — 162 CLB LUT, **0 CARRY8**, 0 DSP
+```
+./silicon/guidance/rtl/zint/gen_zdot.py --selftest    # host gates, no Vivado
+ZDOT_EXH   pairs=14400  off_lattice_faults=0
+shells     120/1440/2400/1440/3600/1440/2400/1440/120   all ok
+ZDOT_CTL   planted build left the 9 shells on 12,960 of 14,400
+```
+
+| | what it computes | CLB LUT | CARRY8 |
+|---|---|---|---|
+| `znbody` norm path | `\|d\|²` via general quaternions | ~31,800 | ~3,400 |
+| **`zdot`** | the same geometry, structurally | **162** | **0** |
+
+**196×.** The work order's test is *"did it stay in adds and shifts"* — `znbody` is 0 DSP
+and **5,205 CARRY8**; `zdot` is 0 DSP and **zero**.
+
+⛔ **`znbody.sv` (51,055 LUT) is CORRECT and the WRONG OBJECT** — a general-purpose
+quaternion ALU on a machine whose point is not needing one. Verified (rel 0/150, norm
+0/150, zero control 0/10) and kept as the measurement of what the general form costs.
+Four real bugs found in it: `plate1.qmul`'s exact `>>>1` is **vertex-only**; the φ-limb
+identity I stated as general **failed 0/2050** on general states; the **radial scale was
+signed** and wrapped negative above 2²³; the **conjugate overflowed** on the most-negative
+limb. I diagnosed "product width" three times before probing a value, and was wrong each time.
+
+⛔ **`zdot` takes CARRIER ELEMENTS.** A real body is an amplitude-weighted combination, so
+a full separation is these 9-valued dots **times amplitude products**. NOT BUILT.
