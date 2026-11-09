@@ -1,1 +1,0 @@
--debug "typical" --nolog "tb_zpair8" -s "s_zp" 

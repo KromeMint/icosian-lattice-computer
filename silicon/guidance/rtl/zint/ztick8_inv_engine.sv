@@ -19,3 +19,9 @@ module ztick8_inv_engine #(parameter int LW = 3) (
     end
   end
 endmodule
+
+// ⛔ RESTORE THE DEFAULT. M57: this file's `default_nettype none` LEAKED ACROSS
+//   read_verilog and broke the pre-existing golden_mul_cp.sv (bare `input logic`). The old
+//   module was never at fault -- MY directive escaped its own file. Scoping it here is the
+//   one-line fix, and it touches nothing of his.
+`default_nettype wire
