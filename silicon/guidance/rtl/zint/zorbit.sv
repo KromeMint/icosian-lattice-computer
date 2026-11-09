@@ -38,22 +38,22 @@ module zorbit #(
   //   SITE; the ruling had never been applied here. The guarantee moves to the
   //   elaboration assertion above, plus a LIVE accumulator range check below.
   logic signed [W-1:0] ra [0:3], rb [0:3], ia [0:3], ib [0:3];
-  golden_mul_cp #(.W(W), .CA(-277), .CB(52)) u_pr0 (
-      .x(W'(num[0])), .y(W'(num[1])), .ya(ra[0]), .yb(rb[0]), .ovf());
-  golden_mul_cp #(.W(W), .CA(986), .CB(-785)) u_pr1 (
-      .x(W'(num[2])), .y(W'(num[3])), .ya(ra[1]), .yb(rb[1]), .ovf());
-  golden_mul_cp #(.W(W), .CA(1010), .CB(-28)) u_pr2 (
-      .x(W'(num[4])), .y(W'(num[5])), .ya(ra[2]), .yb(rb[2]), .ovf());
-  golden_mul_cp #(.W(W), .CA(0), .CB(0)) u_pr3 (
-      .x(W'(num[6])), .y(W'(num[7])), .ya(ra[3]), .yb(rb[3]), .ovf());
-  golden_mul_cp #(.W(W), .CA(225), .CB(25)) u_pi0 (
-      .x(W'(num[0])), .y(W'(num[1])), .ya(ia[0]), .yb(ib[0]), .ovf());
-  golden_mul_cp #(.W(W), .CA(-200), .CB(225)) u_pi1 (
-      .x(W'(num[2])), .y(W'(num[3])), .ya(ia[1]), .yb(ib[1]), .ovf());
-  golden_mul_cp #(.W(W), .CA(425), .CB(-200)) u_pi2 (
-      .x(W'(num[4])), .y(W'(num[5])), .ya(ia[2]), .yb(ib[2]), .ovf());
-  golden_mul_cp #(.W(W), .CA(-72), .CB(-555)) u_pi3 (
-      .x(W'(num[6])), .y(W'(num[7])), .ya(ia[3]), .yb(ib[3]), .ovf());
+  zt_0 #(.W(W)) u_pr0 (
+      .x(W'(num[0])), .y(W'(num[1])), .ya(ra[0]), .yb(rb[0]));
+  zt_1 #(.W(W)) u_pr1 (
+      .x(W'(num[2])), .y(W'(num[3])), .ya(ra[1]), .yb(rb[1]));
+  zt_2 #(.W(W)) u_pr2 (
+      .x(W'(num[4])), .y(W'(num[5])), .ya(ra[2]), .yb(rb[2]));
+  zt_3 #(.W(W)) u_pr3 (
+      .x(W'(num[6])), .y(W'(num[7])), .ya(ra[3]), .yb(rb[3]));
+  zt_4 #(.W(W)) u_pi0 (
+      .x(W'(num[0])), .y(W'(num[1])), .ya(ia[0]), .yb(ib[0]));
+  zt_5 #(.W(W)) u_pi1 (
+      .x(W'(num[2])), .y(W'(num[3])), .ya(ia[1]), .yb(ib[1]));
+  zt_6 #(.W(W)) u_pi2 (
+      .x(W'(num[4])), .y(W'(num[5])), .ya(ia[2]), .yb(ib[2]));
+  zt_7 #(.W(W)) u_pi3 (
+      .x(W'(num[6])), .y(W'(num[7])), .ya(ia[3]), .yb(ib[3]));
 
   // eps = e * proj(num at k=0): both factors known at elaboration, so ONE constant pair.
   localparam int EPSXA = -26931;

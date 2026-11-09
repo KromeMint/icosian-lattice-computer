@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version      : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date              : Sun Nov  8 22:25:36 2026
+| Date              : Mon Nov  9 00:02:16 2026
 | Host              : huckleberry-OMEN-30L-Desktop-GT13-1xxx running 64-bit Linux Mint 22.3
 | Command           : report_timing_summary -file zo_t.rpt
 | Design            : zorbit

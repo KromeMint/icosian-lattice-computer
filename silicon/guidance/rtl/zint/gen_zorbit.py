@@ -184,7 +184,11 @@ def ipar(name, v):
     assert -(2**63) <= v < 2**63, f"{name}={v} does not fit in longint"
     return f"  localparam longint {name} = {lit};"
 
-def emit(b, path_sv, path_vh):
+def emit(b, path_sv, path_vh, tree=False, modpfx="ztm"):
+    """tree=True replaces each golden_mul_cp with a GENERATED balanced-tree Z[phi] multiply
+       (M83: the inferred summation was a LINEAR CHAIN, 8 CARRY8 in series at every width;
+       the tree is bit-identical, verified 42094/42094 with a planted fault, and cuts the
+       depth 16 -> 12 levels). The tree modules are written beside path_sv."""
     PR, PI, eps = b["PR"], b["PI"], b["eps"]
     W, WS, WP = b["W"], b["WS"], b["WP"]
     L = []
@@ -229,12 +233,25 @@ def emit(b, path_sv, path_vh):
     A("  //   SITE; the ruling had never been applied here. The guarantee moves to the")
     A("  //   elaboration assertion above, plus a LIVE accumulator range check below.")
     A("  logic signed [W-1:0] ra [0:3], rb [0:3], ia [0:3], ib [0:3];")
-    for i in range(4):
-        A(f"  golden_mul_cp #(.W(W), .CA({PR[i][0]}), .CB({PR[i][1]})) u_pr{i} (")
-        A(f"      .x(W'(num[{2*i}])), .y(W'(num[{2*i+1}])), .ya(ra[{i}]), .yb(rb[{i}]), .ovf());")
-    for i in range(4):
-        A(f"  golden_mul_cp #(.W(W), .CA({PI[i][0]}), .CB({PI[i][1]})) u_pi{i} (")
-        A(f"      .x(W'(num[{2*i}])), .y(W'(num[{2*i+1}])), .ya(ia[{i}]), .yb(ib[{i}]), .ovf());")
+    if tree:
+        import os as _os
+        from gen_zphi_mul_t import emit as _temit
+        _d = _os.path.dirname(_os.path.abspath(path_sv)) or "."
+        for i, (ca, cb) in enumerate(list(PR) + list(PI)):
+            _temit(_os.path.join(_d, f"{modpfx}_{i}.sv"), ca, cb, f"{modpfx}_{i}")
+        for i in range(4):
+            A(f"  {modpfx}_{i} #(.W(W)) u_pr{i} (")
+            A(f"      .x(W'(num[{2*i}])), .y(W'(num[{2*i+1}])), .ya(ra[{i}]), .yb(rb[{i}]));")
+        for i in range(4):
+            A(f"  {modpfx}_{i+4} #(.W(W)) u_pi{i} (")
+            A(f"      .x(W'(num[{2*i}])), .y(W'(num[{2*i+1}])), .ya(ia[{i}]), .yb(ib[{i}]));")
+    else:
+        for i in range(4):
+            A(f"  golden_mul_cp #(.W(W), .CA({PR[i][0]}), .CB({PR[i][1]})) u_pr{i} (")
+            A(f"      .x(W'(num[{2*i}])), .y(W'(num[{2*i+1}])), .ya(ra[{i}]), .yb(rb[{i}]), .ovf());")
+        for i in range(4):
+            A(f"  golden_mul_cp #(.W(W), .CA({PI[i][0]}), .CB({PI[i][1]})) u_pi{i} (")
+            A(f"      .x(W'(num[{2*i}])), .y(W'(num[{2*i+1}])), .ya(ia[{i}]), .yb(ib[{i}]), .ovf());")
     A("")
     A("  // eps = e * proj(num at k=0): both factors known at elaboration, so ONE constant pair.")
     A(ipar("EPSXA", eps[0][0]))

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Sun Nov  8 22:25:14 2026
+| Date         : Mon Nov  9 00:01:54 2026
 | Host         : huckleberry-OMEN-30L-Desktop-GT13-1xxx running 64-bit Linux Mint 22.3
 | Command      : report_utilization -file zo_util.rpt
 | Design       : zorbit
@@ -32,13 +32,13 @@ Table of Contents
 +-------------------------+------+-------+------------+-----------+-------+
 |        Site Type        | Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+------+-------+------------+-----------+-------+
-| CLB LUTs*               | 3953 |     0 |          0 |    117120 |  3.38 |
-|   LUT as Logic          | 3953 |     0 |          0 |    117120 |  3.38 |
+| CLB LUTs*               | 3002 |     0 |          0 |    117120 |  2.56 |
+|   LUT as Logic          | 3002 |     0 |          0 |    117120 |  2.56 |
 |   LUT as Memory         |    0 |     0 |          0 |     57600 |  0.00 |
 | CLB Registers           |   50 |     0 |          0 |    234240 |  0.02 |
 |   Register as Flip Flop |   50 |     0 |          0 |    234240 |  0.02 |
 |   Register as Latch     |    0 |     0 |          0 |    234240 |  0.00 |
-| CARRY8                  |  535 |     0 |          0 |     14640 |  3.65 |
+| CARRY8                  |  280 |     0 |          0 |     14640 |  1.91 |
 | F7 Muxes                |    0 |     0 |          0 |     58560 |  0.00 |
 | F8 Muxes                |    0 |     0 |          0 |     29280 |  0.00 |
 | F9 Muxes                |    0 |     0 |          0 |     14640 |  0.00 |
@@ -171,13 +171,13 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| LUT2     | 2003 |                 CLB |
-| LUT6     |  647 |                 CLB |
-| LUT4     |  577 |                 CLB |
-| LUT3     |  555 |                 CLB |
-| CARRY8   |  535 |                 CLB |
-| LUT5     |  381 |                 CLB |
-| LUT1     |  286 |                 CLB |
+| LUT3     | 1006 |                 CLB |
+| LUT6     |  843 |                 CLB |
+| LUT4     |  588 |                 CLB |
+| LUT2     |  588 |                 CLB |
+| LUT5     |  496 |                 CLB |
+| CARRY8   |  280 |                 CLB |
+| LUT1     |  121 |                 CLB |
 | FDRE     |   50 |            Register |
 +----------+------+---------------------+
 
