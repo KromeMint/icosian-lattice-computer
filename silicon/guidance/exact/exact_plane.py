@@ -214,3 +214,24 @@ def rotated_bases(digits=40):
         out.append((k, a1.copy(), a2.copy()))
         a1, a2 = Cn @ a1, Cn @ a2
     return out, float(phi)
+
+
+def exact_basis_B(digits=60):
+    """the 204-deg plane, same derivation with lambda_B = p17(t). The tick rotates BOTH
+       planes for free from the SAME registers, so this is a second readout channel at the
+       cost of its projection literals only -- no extra tick, no extra state."""
+    C = C_over_ring(); CT = transpose(C)
+    S = mat_add(C, CT)
+    lamB = p_cheb_B()
+    K = mat_sub(S, ident(4, lamB))
+    B = kernel_basis(K)
+    assert len(B) == 2, f"the B-plane kernel is dimension {len(B)}, must be 2"
+    v = B[0]; Cv = mat_vec(C, v)
+    e1 = v
+    e2 = [R.sub(Cv[k], R.mul(R.smul(F(1, 2), lamB), v[k])) for k in range(4)]
+    assert R.is_zero(dot(e1, e2)), "B-plane pair not orthogonal in the ring"
+    tv = t_exact(digits)
+    E1 = [ev(x, tv) for x in e1]; E2 = [ev(x, tv) for x in e2]
+    L1 = isqrt_frac(sum(x*x for x in E1), digits)
+    L2 = isqrt_frac(sum(x*x for x in E2), digits)
+    return [x/L1 for x in E1], [x/L2 for x in E2], tv, tv**3 - 3*tv
