@@ -83,3 +83,84 @@ original developer machine.
 
 See `REPRODUCING.md` for the clean-clone and board procedures, `ARCHITECTURE.md` for the
 math and datapath, and `PROVENANCE.md` for the record.
+
+---
+
+# GUIDANCE / ORBIT STACK — state as of 090825Z NOV 26
+
+Work order `05 HAIL - DESK/01 HAIL - DESKTOP/00 WORK ORDER 081200Z NATIVE GUIDANCE.md`.
+Derivations: `silicon/guidance/DERIVATIONS.md` · `DERIVATIONS_3BODY.md` ·
+`DERIVATIONS_EXACT_PLANE.md` · `NATIVENESS_AUDIT.md` — every step tagged
+**DERIVED / MEASURED / ASSUMED / CITED / RETRACTED**.
+
+## The top stack, bottom to top
+
+| layer | module | what it is | status |
+|---|---|---|---|
+| ring | `plate1/zphi.py` | ℤ[φ]: `(a+bφ)(c+dφ)` = 3 int-mults, φ²=φ+1 | exact; verified against φ's companion matrix, 28,561 products |
+| carrier | `plate1/plate.py` | the 120 icosians, 2I | closed 14400/14400, unit norm 120/120, conj = inverse |
+| tick | `rtl/zint/ztick8.sv` + `_inv` | `C(q)=g₅qg₆`, **18 adds, 0 multiplies**, limbs stay in [−2,2] | sim-verified, synthesised, **55 LUT** |
+| pair | `rtl/zint/zpair8.sv` | up/down arms; the down arm is conjugated literals | `C³⁰=I`, `C¹⁵=−I` in RTL |
+| amplitude | `rtl/zint/zpairform.sv` | `num = sum·2^WS + s·diff` (M50's identity) | `ovf` retired — it could not fire (M79) |
+| readout | `rtl/zint/zorbit.sv` | project onto the tick's 84° invariant plane | **0/120 bit-exact** vs plate1's own `qmul` |
+| multiply | `rtl/zint/gen_zphi_mul_t.py` | ℤ[φ] literal multiply, **balanced tree** | bit-identical to `golden_mul_cp`, 42,094 comparisons |
+| growth | `rtl/golden_norm.sv` | "all 8 lanes even ⇒ shift, s−1" | the exponent lane; **not yet in my readout path** |
+| secular | `silicon/guidance/rtl/perturb_unit.sv` | secular rates as carry accumulators, ONE ADD/rev | pre-existing; secular only |
+| force | `silicon/guidance/rtl/orbit_engine.sv` | tick as a wire list + φ-ladder radius + `rho_hat` | pre-existing, FORCE_EN |
+| baseline | `silicon/guidance/rtl/native/kepler_prop.sv` | the **conventional** propagator, built fairly | the comparison side |
+
+⛔ `silicon/guidance/rtl/native/` is **RETRACTED** (M36): `native_tick.sv` overflows in 12
+ticks for want of normalisation. `zint/` is its working replacement.
+
+## Measured, on the FPGA part (xck26-sfvc784-2LV-c, OOC, 0 DSP)
+
+| build | CLB LUT | FF | CARRY8 | logic levels | fmax (synth) |
+|---|---|---|---|---|---|
+| `ztick8` (the tick alone) | **55** | 25 | 0 | — | — |
+| `zorbit` tree, Ws=Wp=10 | **3,642** | 50 | 280 | — | — |
+| `zorbit` registered (timed) | 4,449 | 338 | 535 | 16 | 227.7 MHz |
+| + balanced-tree multiply | 3,643 | 221 | 498 | **12** | **257.3 MHz** |
+
+⛔ fmax is **invariant to width and literal structure** (M82): 212–241 MHz across W=18..33.
+⛔ **NO PAR, NO BITSTREAM, NO SILICON.** Synth→route derate on this project is **2.49×**.
+
+## Physical accuracy — vs JPL Horizons / DE441, two independent epochs
+
+`python3 silicon/guidance/horizons/validate_stack.py` — 3 gates, rc=0.
+
+| epoch | body | Kepler alone | + variational | resid/a |
+|---|---|---|---|---|
+| 2020–2024 | Mercury | 33,304 km | **705 km** | 1.22e-05 |
+| | Venus | 92,152 km | **2,148 km** | 1.99e-05 |
+| | EMB | 73,163 km | **1,423 km** | 9.51e-06 |
+| | Mars | 205,304 km | **11,965 km** | 5.25e-05 |
+| 2010–2014 | Mercury | 24,133 km | **2,696 km** | 4.66e-05 |
+| (held out) | Venus | 38,462 km | **2,146 km** | 1.98e-05 |
+| | EMB | 85,096 km | **4,393 km** | 2.94e-05 |
+| | Mars | 72,952 km | **15,636 km** | 6.86e-05 |
+
+Corrected residual spans **9.51e-06 … 6.86e-05 of a** across all 8 body-epochs, spread 7.2×.
+One Horizons state in; nothing else fitted.
+
+## ⛔ THE RTL TARGET, and what disqualified the cheap version
+
+The variational correction is **not yet in RTL**. A literal "perturbation top" form — secular +
+harmonics of λ and λ_perturber — reaches **99.2–99.7% in sample** and then **fails cold**:
+coefficients fitted on 2020–2024 applied to 2010–2014 give Mars **3,971,922 km, 54× worse than
+no correction at all**. The phases are baked into the coefficients. **A fit is not a method**,
+so the top form is only admissible with coefficients **derived** from the variational solution.
+
+⇒ the RTL target is therefore the **variational form itself**, which needs runtime multiplies
+and a `1/r³` divide — a different datapath from the tick's adds-and-shifts, and **not built**.
+
+## Reproduce the guidance stack
+
+```
+python3 silicon/guidance/mars/mars_intercept.py        # Mars intercept, 16 gates
+python3 silicon/guidance/mars/mercury_3body.py         # Mercury + GR + 3-body, 11 gates
+python3 silicon/guidance/threebody/verify_3body.py     # the 3-body derivations, 21 gates
+python3 silicon/guidance/horizons/validate_stack.py    # vs DE441, 2 epochs, 3 gates
+python3 silicon/guidance/exact/density.py              # (pair)/2^s is dense, 4 gates
+python3 silicon/guidance/audit/audit_native.py         # ring + quaternion audit
+cd silicon/guidance/rtl/zint && python3 gen_zorbit.py  # emit the readout RTL
+```
