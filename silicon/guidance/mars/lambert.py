@@ -16,11 +16,13 @@ AU     = 1.495978707e8             # km
 PLANETS = {
  "earth": dict(a=1.00000011, e=0.01671022, i=0.00005,  raan=-11.26064, argp=102.94719, M0=100.46435),
  "mars":  dict(a=1.52366231, e=0.09341233, i=1.85061,  raan=49.57854,  argp=336.04084, M0=355.45332),
+ "mercury":dict(a=0.38709893,e=0.20563069,i=7.00487, raan=48.33167, argp=77.45645, M0=252.25084),
  "venus": dict(a=0.72333199, e=0.00677323, i=3.39471,  raan=76.68069,  argp=131.53298, M0=181.97973),
  "jupiter":dict(a=5.20336301,e=0.04839266, i=1.30530,  raan=100.55615, argp=14.75385,  M0=34.40438),
  "saturn":dict(a=9.53707032, e=0.05415060, i=2.48446,  raan=113.71504, argp=92.43194,  M0=49.94432),
 }
 # GM of the perturbing bodies, km^3/s^2 -- EXTERNAL calibration, same class as MU_SUN.
+C_LIGHT = 299792.458          # km/s -- published
 GM = {"earth":398600.4418, "mars":42828.375214, "venus":324858.592,
       "jupiter":126712764.8, "saturn":37940585.2}
 
