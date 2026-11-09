@@ -198,3 +198,87 @@ multiplies by the runtime mantissa), so this block is **not** adds-and-shifts li
 4,267 LUT it is **larger than the whole orbit readout (3,642)** — the most expensive block in
 the stack. What was removed is the **divide**, and the operands stay narrow because φ-
 normalisation confines the mantissa to a factor of φ. Two claims, only the first one earned.
+
+---
+
+## ⛔⛔⛔ CORRECTION TO BOTH SECTIONS ABOVE — 091004Z NOV 26 (M93)
+
+**`zinv3.sv`'s coefficients are `np.polyfit` output.** The section above costs, verifies and
+defends a block whose numbers are a **fit** — which work order item 1 forbids in one line
+(*"DERIVE the short-period coefficients instead of FITTING them"*) and which M91 had already
+caught in the perturbation tops. Everything measured about `zinv3` above remains true; what is
+withdrawn is treating it as the answer.
+
+### THERE WAS NEVER A GENERAL RECIPROCAL TO BUILD
+
+The found form already carries it, read in the other anomaly:
+
+```
+r   = a(1 − e cos E)            z = A·C^k + B·C^-k − e, already in the machine
+1/r = (1 + e cos ν)/(a(1−e²))   MEASURED 1.063e-15 · control (read in E) 4.012e+00
+cos ν = Re(z)/|z|               a COMPONENT of the pair form, 1.166e-15
+|z| = 1 − e cos E               falls out of the arms, NO SQRT, 2.220e-16
+```
+
+### `rtl/zint/zrad3.sv` — THE DERIVED REPLACEMENT
+
+`x := 1 − |z| = e cos E` is **one subtract**, bounded by `e`, and
+`|z|⁻³ = Σ C(n+2,2) xⁿ` — **triangular numbers from a two-term add recurrence**, nothing fitted.
+
+| | accuracy (Mercury, e=0.2056) | CLB LUT | CARRY8 |
+|---|---|---|---|
+| `zinv3` unrolled — ⛔ fitted | 6.428e-04 | 4,267 | 454 |
+| `zinv3_seq` folded — ⛔ fitted, 824/824 bit-exact | 6.428e-04 | **1,141** | 108 |
+| `zcascade` folded — derived but **table-indexed** | — | 5,990 | 493 |
+| `zcasc_u` unrolled — derived, 26-bit literals | — | **54,859** | 8,098 |
+| **`zrad3` unrolled — ✅ derived, 7-bit literals** | **1.75e-07** | **2,768** | 250 |
+
+**35% fewer LUT and 3,679× more accurate than the fit it replaces.** Control fires: planting
+`10 → 11` in the recurrence degrades it to 1.52e-02 (87,000×). The datapath **tapers ~2.25 bits
+per term**, self-truncating at n=14.
+
+⛔ **`zrad3` HAS NO TESTBENCH.** Area measured; correctness NOT. Not working until a TB says so.
+⛔ `zcasc_u` is the work order's own warning realised: *"0 DSP IS NOT A NATIVITY TEST. finder72
+is 0 DSP and 42,437 LUT."* Mine is 0 DSP and 54,859.
+⛔ My host "330 adds" for the cascade was a **mislabel** — each rung is a ℤ[φ] multiply by a
+growing Fibonacci literal, not an add.
+
+### ⚑ φ/2 IS THE CARRIER CONTRACTION, AND IT DERIVES THE REPRESENTATION
+
+Field equations line 285: `ζ⁽ʳ⁾ = Σ (φ/2)^{rn}`, *"the default decay is the carrier contraction
+φ/2."* **φ's embeddings are 1.618 / 0.618 — one grows**, so `φ^-k` limbs reach 514,229 at k=28
+while its value shrinks (they track the conjugate at a flat **0.7236 = φ/√5**). **φ/2's are
+0.809 / 0.309 — both shrink.** ⇒ this is *why* the state is `(ℤ[φ] pair)/2^s`: golden mantissa,
+**binary** exponent. `(φ/2)·(2φ) = φ² = (1,1)`, **norm 1, a unit** — and `golden_norm.sv`'s
+"all 8 lanes even ⇒ shift right" **is** that zoom, contracting only when nothing is lost
+(one bit per limb, recoverable 3000/3000).
+
+### ⛔ WITHDRAWN
+- *"The ring forces a binary multiplier array."* I tested φ and 2, never **φ/2**.
+- *"Summing perturbers drops a braid term."* **Left and right actions commute exactly, 120/120**;
+  same-side generators differ 120/120 (control). Plane and apse are the two **commuting** sides of
+  `su(2)_L ⊕ su(2)_R`. ⇒ **`perturb_unit`'s two accumulators are structurally correct.**
+
+### ⚑ BENCHMARK vs CONVENTIONAL — Mars, 4 years, one state in, real DE441
+
+| method | wall | residual |
+|---|---|---|
+| **native full stack** | **741 ms** | **15,636 km** |
+| RK4 N-body, 64,000 steps | 44,720 ms | 65,622 km |
+
+**At 60× the cost, RK4 is still 4.2× less accurate.** The native arc is **closed form — 36.1
+µs/state regardless of horizon**; RK4's cost is linear in elapsed time. ⚠ Both Python+numpy, so
+the **ratio is algorithmic, not an absolute speed claim**.
+
+### `silicon/guidance/horizons/inv3_modes.py` — THE MANTISSA IS NOT OPTIONAL
+Swapping only the inverse-cube evaluation inside the validated stack, 8 body-epochs: the **pure
+golden ladder (mantissa forced to 1, zero multiplies) is 45–212× worse than exact and loses to
+NO CORRECTION AT ALL on every body in both epochs.** The exponent lane carries the scaling for
+free; the mantissa is earned.
+
+### OPEN
+The **separation modulus** is the one real blocker — `|z|²` is a perfect square `(1−e cos E)²`
+because `A+B=1, AB=e²/4`; `|d|² = r₁²+r₂²−2r₁r₂cos ψ` has no `cos²ψ` term and cannot be. The
+native variable `y = 1−|1−w|` beats Gegenbauer 7–18× (Gegenbauer's variable reaches **2.7989**,
+outside its disc) but needs that modulus. Two bodies are two clocks; the relative element runs on
+the **synodic** beat — whether that linearises the modulus is **NOT TESTED**.
