@@ -382,3 +382,43 @@ limb. I diagnosed "product width" three times before probing a value, and was wr
 
 ⛔ **`zdot` takes CARRIER ELEMENTS.** A real body is an amplitude-weighted combination, so
 a full separation is these 9-valued dots **times amplitude products**. NOT BUILT.
+
+---
+
+## ⛔⛔⛔ THE φ-LADDER WAS A DEAD INSTANTIATION — 091239Z NOV 26 (M96)
+
+**`orbit_engine.sv` has not elaborated since M20.** `Module <fib_lane_shift> not found`,
+`XELAB_RC=1`. **`fib_lane_shift.sv` was never in git** — it was synthesised and *routed*
+from `/dev/shm/orbrtl/` (**tmpfs**) on 7–8 Nov, so the source died with the reboot and
+only its reports survived.
+
+⛔ The top-stack table above lists `orbit_engine.sv` as "pre-existing, FORCE_EN", and its
+line 5 — *"RADIUS = fib_lane_shift … STEP = ×φ, BACK = ×φ⁻¹, each a wire"* — was cited
+through M93–M95 as evidence the radius walk is free. **That was a comment above a dead
+instantiation.** Rebuilt now, and the substance holds — but it was asserted, not measured.
+
+### `rtl/fib_lane_shift.sv` — rebuilt, then rebuilt again 27× smaller
+
+`×φ = (a,b)→(b,a+b)` and `×φ⁻¹ = (a,b)→(b−a,a)` are **both exact integer maps**
+(14,641/14,641 each way), so `BACK` never needed stored history and the 30 cells held
+what one add regenerates.
+
+| state form | CLB LUT | FF | CARRY8 |
+|---|---|---|---|
+| committed report (lost original) | 4,968 | 4,828 | 16 |
+| first rebuild, stored ladder | 4,162 | **4,828** (exact match) | 6 |
+| **head + seed + len** | **152** | **224** | 6 |
+
+**I matched the original's FF count and took that as proof of shape. Matching a wasteful
+original is not correctness.**
+
+Verified against Fibonacci as oracle (`φᵏ = (F(k−1), F(k))`): seed ok, **29 steps 0
+mismatches**, saturation freezes (0 moves, does not wrap), **BACK retraces 0 mismatches**,
+`ovf` quiet. Width control: at W=12, `φᵏ` overflows at k=18 and the flag fires with
+exactly 12 step mismatches — predicted crossing matches measured.
+
+⚠ Trade recorded in the file: at W=20 stored and lean are identical; at W=12 the stored
+form could pop uncorrupted history where the lean recomputes from wrapped limbs. Same
+overflow event, same flag — stored history only recovers a number that was already wrong.
+
+⛔ **`ring216_4` is still instantiated and undefined.**
