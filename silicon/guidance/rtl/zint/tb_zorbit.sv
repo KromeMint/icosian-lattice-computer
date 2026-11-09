@@ -11,12 +11,12 @@ module tb_zorbit;
   logic signed [2:0] seed [0:7];
   initial for (int i = 0; i < 8; i++) seed[i] = 3'(SEED_LIMB[i]);
 
-  localparam int WW = 27;
+  localparam int WW = 25;
   logic signed [WW-1:0] X [0:1], Y [0:1], Xb [0:1], Yb [0:1];
   logic ef, ov, efb, ovb;
-  zorbit     #(.LW(3), .WN(27), .W(WW)) dut  (.clk(clk), .rst(rst), .en(en), .seed(seed),
+  zorbit     #(.LW(3), .WN(25), .W(WW)) dut  (.clk(clk), .rst(rst), .en(en), .seed(seed),
                                               .X(X),  .Y(Y),  .exact_fail(ef),  .ovf_any(ov));
-  zorbit_bad #(.LW(3), .WN(27), .W(WW)) duth (.clk(clk), .rst(rst), .en(en), .seed(seed),
+  zorbit_bad #(.LW(3), .WN(25), .W(WW)) duth (.clk(clk), .rst(rst), .en(en), .seed(seed),
                                               .X(Xb), .Y(Yb), .exact_fail(efb), .ovf_any(ovb));
 
   int nchk = 0, nbad = 0, nbadf = 0;

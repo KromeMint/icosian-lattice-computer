@@ -2,12 +2,12 @@
 //   the complete native orbit readout: vertex seed -> pair form -> plane projection.
 //   derivation: silicon/guidance/DERIVATIONS.md sections 2.2, 3.2, 6.3
 //   e = 0.01, s literal at 2^10, projection literals at 2^10
-//   host-measured worst radius error over the 30 phases: 2.1339 m on 7000 km
+//   host-measured worst radius error over the 30 phases: 5.9926 m on 7000 km
 `default_nettype none
 module zorbit_bad #(
     parameter int LW = 3,
-    parameter int WN = 27,   // pair-form datapath
-    parameter int W  = 27    // readout datapath, sized from the host's max magnitude
+    parameter int WN = 25,   // pair-form datapath
+    parameter int W  = 25    // readout datapath, sized from the host's max magnitude
 ) (
     input  var logic clk, rst, en,
     input  var logic signed [LW-1:0] seed [0:7],
@@ -27,28 +27,28 @@ module zorbit_bad #(
   // THE PROJECTION. 8 golden multiplies by elaboration literals, then two sums.
   logic signed [W-1:0] ra [0:3], rb [0:3], ia [0:3], ib [0:3];
   logic ovr [0:3], ovi [0:3];
-  golden_mul_cp #(.W(W), .CA(-1396), .CB(762)) u_pr0 (
+  golden_mul_cp #(.W(W), .CA(-276), .CB(52)) u_pr0 (
       .x(W'(num[0])), .y(W'(num[1])), .ya(ra[0]), .yb(rb[0]), .ovf(ovr[0]));
-  golden_mul_cp #(.W(W), .CA(762), .CB(-635)) u_pr1 (
+  golden_mul_cp #(.W(W), .CA(986), .CB(-785)) u_pr1 (
       .x(W'(num[2])), .y(W'(num[3])), .ya(ra[1]), .yb(rb[1]), .ovf(ovr[1]));
-  golden_mul_cp #(.W(W), .CA(1059), .CB(-55)) u_pr2 (
+  golden_mul_cp #(.W(W), .CA(1010), .CB(-28)) u_pr2 (
       .x(W'(num[4])), .y(W'(num[5])), .ya(ra[2]), .yb(rb[2]), .ovf(ovr[2]));
-  golden_mul_cp #(.W(W), .CA(2159), .CB(-1397)) u_pr3 (
+  golden_mul_cp #(.W(W), .CA(0), .CB(0)) u_pr3 (
       .x(W'(num[6])), .y(W'(num[7])), .ya(ra[3]), .yb(rb[3]), .ovf(ovr[3]));
-  golden_mul_cp #(.W(W), .CA(-3195), .CB(1799)) u_pi0 (
+  golden_mul_cp #(.W(W), .CA(225), .CB(25)) u_pi0 (
       .x(W'(num[0])), .y(W'(num[1])), .ya(ia[0]), .yb(ib[0]), .ovf(ovi[0]));
-  golden_mul_cp #(.W(W), .CA(1320), .CB(-935)) u_pi1 (
+  golden_mul_cp #(.W(W), .CA(-200), .CB(225)) u_pi1 (
       .x(W'(num[2])), .y(W'(num[3])), .ya(ia[1]), .yb(ib[1]), .ovf(ovi[1]));
-  golden_mul_cp #(.W(W), .CA(0), .CB(0)) u_pi2 (
+  golden_mul_cp #(.W(W), .CA(425), .CB(-200)) u_pi2 (
       .x(W'(num[4])), .y(W'(num[5])), .ya(ia[2]), .yb(ib[2]), .ovf(ovi[2]));
-  golden_mul_cp #(.W(W), .CA(1997), .CB(-638)) u_pi3 (
+  golden_mul_cp #(.W(W), .CA(-72), .CB(-555)) u_pi3 (
       .x(W'(num[6])), .y(W'(num[7])), .ya(ia[3]), .yb(ib[3]), .ovf(ovi[3]));
 
   // eps = e * proj(num at k=0): both factors known at elaboration, so ONE constant pair.
-  localparam int EPSXA = -22815;
-  localparam int EPSXB = 21688;
-  localparam int EPSYA = -52367;
-  localparam int EPSYB = 9011;
+  localparam int EPSXA = -26931;
+  localparam int EPSXB = 21750;
+  localparam int EPSYA = 3174;
+  localparam int EPSYB = 22057;
   always_comb begin
     X[0] = (ra[0] + ra[1] + ra[2] + ra[3]) - W'(EPSXA);
     X[1] = (rb[0] + rb[1] + rb[2] + rb[3]) - W'(EPSXB);

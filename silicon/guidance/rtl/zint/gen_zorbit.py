@@ -48,7 +48,24 @@ def zfix(x, W):
         if best is None or e < best[0]: best = (e, a, b)
     return best[1], best[2]
 
+def planeA_exact():
+    """THE PRIMARY PATH, 090320Z: exact ring algebra, no eigensolver, no trig.
+       Returns (BA as a float 4x2, Cm as a float 4x4, u1, u2, phi) -- the Fractions are
+       carried so the literals are rounded from EXACT values, not from floats."""
+    sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/silicon/guidance/exact")
+    from exact_plane import exact_basis, C_over_ring
+    import ring30 as RG
+    u1, u2, tv, phi = exact_basis(60)
+    BA = np.column_stack([np.array([float(x) for x in u1]),
+                          np.array([float(x) for x in u2])])
+    Cr = C_over_ring()
+    Cm = np.array([[RG.tofloat(Cr[i][j]) for j in range(4)] for i in range(4)])
+    return BA, Cm, u1, u2, phi
+
+
 def planeA():
+    """THE CROSS-CHECK ONLY. Kept so the exact path can be compared against it; the
+       projector must agree or the generator refuses to emit."""
     G5, G6 = exact(g5), exact(g6)
     def qm(p, q):
         a,b,c,d = p; e,f,g,h = q
@@ -67,8 +84,14 @@ def planeA():
             return np.column_stack((p, q)), Cm
     raise SystemExit("NOT MEASURED: no 84-degree invariant plane found")
 
-def build(seed_node=97, ecc=0.01, WS=10, WP=10, a_km=7000.0):
-    BA, Cm = planeA()
+def build(seed_node=97, ecc=0.01, WS=10, WP=10, a_km=7000.0, rot=None, lit_margin=200.0):
+    BA, Cm, U1, U2, PHI_EXACT = planeA_exact()
+    # ⛔ THE GATE: the exact plane and the eigensolver plane must be the SAME 2-plane.
+    #    Compare PROJECTORS, which do not depend on basis choice inside the plane.
+    BF, _ = planeA()
+    dproj = float(np.abs(BA @ BA.T - BF @ BF.T).max())
+    assert dproj < 1e-12, (f"the exact plane and the eigensolver plane DISAGREE "
+                           f"(projector diff {dproj:.3e}) -- refusing to emit")
     sv = np.array(limbs(V[seed_node]), dtype=object)
     MUP, MDN = tickmat(g5, g6), tickmat(qconj(g5), qconj(g6))
     up, dn = [sv], [sv]
@@ -79,9 +102,28 @@ def build(seed_node=97, ecc=0.01, WS=10, WP=10, a_km=7000.0):
     ph0 = math.atan2(BA[:, 1] @ exact(V[seed_node]), BA[:, 0] @ exact(V[seed_node]))
     s_true = math.sqrt(1.0 - ecc*ecc)
     SA, SB = zfix(s_true, WS)
-    PR = [zfix(c, WP) for c in BA[:, 0]]
-    PI = [zfix(c, WP) for c in BA[:, 1]]
-    EA, EB = zfix(ecc, WP)
+    sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/silicon/guidance/exact")
+    from exact_plane import zfix_exact, rotated_bases, cheapest_literal, naf_weight
+    from fractions import Fraction as _F
+    if rot is None:
+        PR = [zfix_exact(c, WP, PHI_EXACT) for c in U1]   # rounded from EXACT values
+        PI = [zfix_exact(c, WP, PHI_EXACT) for c in U2]
+    else:
+        # ⛔ COST-OPTIMAL LITERALS ON AN EXACTLY-DERIVABLE ROTATION OF THE PLANE.
+        #   Any rotation inside the plane is a valid readout basis -- it only moves the
+        #   phase origin, which the seed's own phase absorbs -- so C^k gives 30 choices and
+        #   the cheapest literals are free. MEASURED spread: 22..55 NAF weight.
+        #   AND the objective is cost SUBJECT TO an accuracy margin, never minimum residual.
+        #   ⚠ per-literal residual does NOT compose: at margin 1 the END-TO-END error is
+        #     1599 m against a 1016 m floor. 8 literals accumulate through the dot product,
+        #     so the per-literal tolerance must be ~200x tighter than the target. MEASURED.
+        bases, phi_f = rotated_bases(40)
+        k, a1, a2 = bases[rot % 30]
+        tol = (1016.0 / 7000e3) / lit_margin
+        PR = [cheapest_literal(float(c), WP, tol, phi_f)[:2] for c in a1]
+        PI = [cheapest_literal(float(c), WP, tol, phi_f)[:2] for c in a2]
+        BA = np.column_stack((a1, a2))
+    EA, EB = zfix_exact(_F(ecc).limit_denominator(10**12), WP, PHI_EXACT)
 
     rows = []
     maxmag = 0
