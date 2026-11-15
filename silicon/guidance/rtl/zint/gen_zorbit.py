@@ -13,8 +13,11 @@ WHY A VERTEX SEED AND WHY THE PROJECTION IS AT THE READOUT:
   point lies in an invariant plane (cos 12 is degree 4 over Q, Z[phi] is degree 2). So the
   tick stays on the carrier and the irrational constants live in the readout literals.
 """
-import sys, math, json
-sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/plate1")
+import sys, os, math, json
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+EXACT = os.path.join(ROOT, "silicon", "guidance", "exact")
+sys.path.insert(0, os.path.join(ROOT, "plate1"))
 import numpy as np
 from zphi import qmul, qconj
 from plate import V, g5, g6
@@ -52,7 +55,7 @@ def planeA_exact():
     """THE PRIMARY PATH, 090320Z: exact ring algebra, no eigensolver, no trig.
        Returns (BA as a float 4x2, Cm as a float 4x4, u1, u2, phi) -- the Fractions are
        carried so the literals are rounded from EXACT values, not from floats."""
-    sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/silicon/guidance/exact")
+    sys.path.insert(0, EXACT)
     from exact_plane import exact_basis, C_over_ring
     import ring30 as RG
     u1, u2, tv, phi = exact_basis(60)
@@ -102,7 +105,7 @@ def build(seed_node=97, ecc=0.01, WS=10, WP=10, a_km=7000.0, rot=None, lit_margi
     ph0 = math.atan2(BA[:, 1] @ exact(V[seed_node]), BA[:, 0] @ exact(V[seed_node]))
     s_true = math.sqrt(1.0 - ecc*ecc)
     SA, SB = zfix(s_true, WS)
-    sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/silicon/guidance/exact")
+    sys.path.insert(0, EXACT)
     from exact_plane import zfix_exact, rotated_bases, cheapest_literal, naf_weight
     from fractions import Fraction as _F
     if rot is None:

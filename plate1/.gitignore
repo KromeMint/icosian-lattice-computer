@@ -1,0 +1,10 @@
+# plate1 holds the Z[phi] carrier library that the guidance generators import.
+# Only the Python sources are tracked; Vivado runs and their logs are not.
+*
+!.gitignore
+!carrier.py
+!golden.py
+!plate.py
+!plate_core.py
+!tickstack.py
+!zphi.py

@@ -48,7 +48,9 @@ HOW THE NORM USES IT
   structural claim -- every carrier pair lands in one of nine shells, with the exact
   census, and the default case NEVER fires -- is both lighter and stronger.
 """
-import sys
+import sys, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 
 SHELLS = [(4, 0), (0, 2), (2, 0), (-2, 2), (0, 0), (2, -2), (-2, 0), (0, -2), (-4, 0)]
 CENSUS = [120, 1440, 2400, 1440, 3600, 1440, 2400, 1440, 120]
@@ -58,7 +60,7 @@ zadd = lambda x, y: (x[0]+y[0], x[1]+y[1])
 
 
 def carrier():
-    sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/plate1")
+    sys.path.insert(0, os.path.join(ROOT, "plate1"))
     from plate import V
     return V
 

@@ -18,8 +18,9 @@ THE PROVENANCE CHAIN HERE IS:
 import sys, os
 from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
-sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/plate1")
+sys.path.insert(0, os.path.join(ROOT, "plate1"))
 import ring30 as R
 from zphi import qmul, qconj, ZERO as ZZ, TWO
 from plate import g5, g6
