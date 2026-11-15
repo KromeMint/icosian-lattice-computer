@@ -1,0 +1,44 @@
+==============================================================================
+1. DOES THE RTL SEAM EQUAL sigma THEN x phi^2?
+==============================================================================
+  checked 169 inputs, mismatches: 0
+  ⇒ CONFIRMED: golden_seam.sv across == mul(sigma(u), phi^2), exactly.
+  across->back round-trip failures: 0  (SPEC-0039 says mod-2^W self-consistent)
+
+==============================================================================
+2. x phi^k FROM PRIMITIVES ONLY -- no integer multiply
+==============================================================================
+  MISMATCH k=-12 u=(1, 0) got=(1, 0) want=(233, -144)
+  MISMATCH k=-12 u=(0, 1) got=(0, 1) want=(-144, 89)
+  MISMATCH k=-12 u=(3, -2) got=(3, -2) want=(987, -610)
+  MISMATCH k=-12 u=(-5, 4) got=(-5, 4) want=(-1741, 1076)
+  MISMATCH k=-11 u=(1, 0) got=(0, 1) want=(144, -89)
+  k in -12..12, four test values each: 47 mismatches
+
+==============================================================================
+3. WHAT DOES RESTRICTING WEIGHTS TO +/- phi^k COST?
+==============================================================================
+  20,000 N(0,1) weights, nearest representable value
+    weights in +/- phi^k   relative RMS error  0.1375
+    weights in +/- 2^k     relative RMS error  0.1953   [CONTROL: shift-add nets]
+    ratio (phi vs 2)                           0.704
+
+  ⇒ phi^k is a FINER grid than 2^k: log(2)/log(phi) = 1.440,
+    so phi^k has ~1.44x as many levels per octave.
+    A golden-quantized layer is strictly more accurate than a shift-add layer
+    AT THE SAME ZERO-MULTIPLIER COST. That is a real, checkable advantage.
+
+==============================================================================
+⛔ WHAT THIS DOES *NOT* SHOW
+==============================================================================
+  - Nothing here is RTL or silicon. It is the exact algebra the RTL implements.
+  - A phi^k weight costs |k| adds. Large |k| is EXPENSIVE: the cost is unary in the
+    exponent, not constant. A real layer must bound |k| and that bound is unmeasured.
+  - Accumulation across a dot product still needs golden_add per term. Free of DSP,
+    not free of logic.
+  - golden_mul.sv (4 integer multiplies) is still what the repo ships. The multiply-free
+    path above is NOT the implemented multiplier. DERIVED, NOT ACHIEVED -- same gap my
+    own notes already named.
+
+FAILURES (1):
+  mul_phi_pow does not match exact multiplication

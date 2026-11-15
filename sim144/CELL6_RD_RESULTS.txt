@@ -1,0 +1,12 @@
+A  readout fidelity, all 720 nodes at t=0 vs the FF-INIT rule: 0 mismatches
+A' negative control (compare against index+1): 719 mismatches                 [CONTROL FIRED]
+B  t=15 all 720 nodes vs reference: 0 mismatches
+   fold at 15: involution=1 free=1  (the antipode signature)
+C  t=30 recall to t=0, all 720 nodes: 0 mismatches
+D  on-chip verdict: nz=1 (want 1)  eq@15=0 (want 0)  eq@30=1 (want 1)
+E  OLD observable ^sq[plate0] at t=0,15,30: 99 96 99
+   (7 bits folded from 840; invariant under all 108 plate-local routes --
+    it witnesses seam traffic only and cannot verify a permutation)
+
+RESULT: ALL PASS -- real readout, order 30, free fold at 15, on-chip verdict
+- tb_cell6_rd.sv:140: Verilog $finish

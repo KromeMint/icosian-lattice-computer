@@ -1,0 +1,11 @@
+filled via the single injection port + 30 shifts
+A  marker written at (p0,slot0,w0): reads 100    OK
+B  after 1 tick it is at slot 1: reads 36                         moved+transformed
+D  words changed by ONE tick: 1260 of 1620  [CONTROL FIRED -- machine is live]
+C  t=30 EXACT recall, all 1620 payload words: 0 mismatches
+   (30 slots x 1 lap, 6 plate advances with NP=6, seam fired 6x = identity)
+E  ovf, whole payload zeroed: 0                   OK
+   ovf after injecting a=100 b=-100 and shifting to a seam slot: 1                          [CONTROL FIRED]
+
+RESULT: GOLDEN ORBIT ALL PASS -- one injection point, static permutation, exact 30-tick recall
+- tb_golden_orbit.sv:126: Verilog $finish

@@ -1,0 +1,86 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Nov  1 14:58:40 2026
+| Host         : huckleberry-OMEN-30L-Desktop-GT13-1xxx running 64-bit Linux Mint 22.3
+| Command      : report_utilization -hierarchical -file /home/huckleberry/icosian-lattice-computer/silicon/reports/util_216_synth_hier.rpt
+| Design       : icosian216_top
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------+-----------------------------------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+|            Instance           |                  Module                 | Total LUTs | Logic LUTs | LUTRAMs | SRLs |   FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------------------+-----------------------------------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+| icosian216_top                |                                   (top) |      52532 |      52417 |       0 |  115 | 185788 |      4 |      0 |    0 |          0 |
+|   (icosian216_top)            |                                   (top) |         51 |         51 |       0 |    0 |     26 |      0 |      0 |    0 |          0 |
+|   u_eng                       |                           icosian216_rd |      51272 |      51272 |       0 |    0 | 184055 |      0 |      0 |    0 |          0 |
+|     u_cell[9].u               |  scaled_perm_coupled_rd__parameterized8 |       1402 |       1402 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[0].u               |                  scaled_perm_coupled_rd |       2168 |       2168 |       0 |    0 |   5931 |      0 |      0 |    0 |          0 |
+|     u_cell[10].u              |  scaled_perm_coupled_rd__parameterized9 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[11].u              | scaled_perm_coupled_rd__parameterized10 |       1408 |       1408 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[12].u              | scaled_perm_coupled_rd__parameterized11 |       1401 |       1401 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[13].u              | scaled_perm_coupled_rd__parameterized12 |       1402 |       1402 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[14].u              | scaled_perm_coupled_rd__parameterized13 |       1401 |       1401 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[15].u              | scaled_perm_coupled_rd__parameterized14 |       1408 |       1408 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[16].u              | scaled_perm_coupled_rd__parameterized15 |       1402 |       1402 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[17].u              | scaled_perm_coupled_rd__parameterized16 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[18].u              | scaled_perm_coupled_rd__parameterized17 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[19].u              | scaled_perm_coupled_rd__parameterized18 |       1408 |       1408 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[1].u               |  scaled_perm_coupled_rd__parameterized0 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[20].u              | scaled_perm_coupled_rd__parameterized19 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[21].u              | scaled_perm_coupled_rd__parameterized20 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[22].u              | scaled_perm_coupled_rd__parameterized21 |       1401 |       1401 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[23].u              | scaled_perm_coupled_rd__parameterized22 |       1407 |       1407 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[24].u              | scaled_perm_coupled_rd__parameterized23 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[25].u              | scaled_perm_coupled_rd__parameterized24 |       1401 |       1401 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[26].u              | scaled_perm_coupled_rd__parameterized25 |       1402 |       1402 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[27].u              | scaled_perm_coupled_rd__parameterized26 |       1416 |       1416 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[28].u              | scaled_perm_coupled_rd__parameterized27 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[29].u              | scaled_perm_coupled_rd__parameterized28 |       1401 |       1401 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[2].u               |  scaled_perm_coupled_rd__parameterized1 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[30].u              | scaled_perm_coupled_rd__parameterized29 |       1401 |       1401 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[31].u              | scaled_perm_coupled_rd__parameterized30 |       1408 |       1408 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[32].u              | scaled_perm_coupled_rd__parameterized31 |       1402 |       1402 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[33].u              | scaled_perm_coupled_rd__parameterized32 |       1402 |       1402 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[34].u              | scaled_perm_coupled_rd__parameterized33 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[35].u              | scaled_perm_coupled_rd__parameterized34 |       1409 |       1409 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[3].u               |  scaled_perm_coupled_rd__parameterized2 |       1408 |       1408 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[4].u               |  scaled_perm_coupled_rd__parameterized3 |       1400 |       1400 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[5].u               |  scaled_perm_coupled_rd__parameterized4 |       1401 |       1401 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[6].u               |  scaled_perm_coupled_rd__parameterized5 |       1402 |       1402 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[7].u               |  scaled_perm_coupled_rd__parameterized6 |       1409 |       1409 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|     u_cell[8].u               |  scaled_perm_coupled_rd__parameterized7 |       1402 |       1402 |       0 |    0 |   5089 |      0 |      0 |    0 |          0 |
+|   u_ila                       |                                   ila_0 |        812 |        697 |       0 |  115 |   1404 |      4 |      0 |    0 |          0 |
+|     inst                      |                         ila_v6_2_20_ila |        812 |        697 |       0 |  115 |   1404 |      4 |      0 |    0 |          0 |
+|       ila_core_inst           |                    ila_v6_2_20_ila_core |        811 |        696 |       0 |  115 |   1398 |      4 |      0 |    0 |          0 |
+|         (ila_core_inst)       |                    ila_v6_2_20_ila_core |         31 |          0 |       0 |   31 |     74 |      0 |      0 |    0 |          0 |
+|         u_ila_cap_ctrl        |         ila_v6_2_20_ila_cap_ctrl_legacy |         89 |         42 |       0 |   47 |    189 |      0 |      0 |    0 |          0 |
+|           u_cap_addrgen       |             ila_v6_2_20_ila_cap_addrgen |         71 |         34 |       0 |   37 |    183 |      0 |      0 |    0 |          0 |
+|             (u_cap_addrgen)   |             ila_v6_2_20_ila_cap_addrgen |         29 |         28 |       0 |    1 |    120 |      0 |      0 |    0 |          0 |
+|         u_ila_regs            |                ila_v6_2_20_ila_register |        593 |        592 |       0 |    1 |    966 |      0 |      0 |    0 |          0 |
+|           (u_ila_regs)        |                ila_v6_2_20_ila_register |        279 |        278 |       0 |    1 |    160 |      0 |      0 |    0 |          0 |
+|           U_XSDB_SLAVE        |      xsdbs_v1_0_6_xsdbs__parameterized0 |         76 |         76 |       0 |    0 |    213 |      0 |      0 |    0 |          0 |
+|         u_trig                |                 ila_v6_2_20_ila_trigger |         51 |         17 |       0 |   34 |     80 |      0 |      0 |    0 |          0 |
+|         xsdb_memory_read_inst |              ltlib_v1_0_4_generic_memrd |         38 |         36 |       0 |    2 |     55 |      0 |      0 |    0 |          0 |
+|   u_ps                        |                              bd_wrapper |        265 |        265 |       0 |    0 |      0 |      0 |      0 |    0 |          0 |
+|     bd_i                      |                                      bd |        264 |        264 |       0 |    0 |      0 |      0 |      0 |    0 |          0 |
+|       ps                      |                                 bd_ps_0 |        264 |        264 |       0 |    0 |      0 |      0 |      0 |    0 |          0 |
+|         inst                  |  zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e |        264 |        264 |       0 |    0 |      0 |      0 |      0 |    0 |          0 |
+|   u_vio                       |                                   vio_0 |        132 |        132 |       0 |    0 |    303 |      0 |      0 |    0 |          0 |
+|     inst                      |                         vio_v3_0_28_vio |        132 |        132 |       0 |    0 |    303 |      0 |      0 |    0 |          0 |
+|       U_XSDB_SLAVE            |                      xsdbs_v1_0_6_xsdbs |         77 |         77 |       0 |    0 |    161 |      0 |      0 |    0 |          0 |
+|       DECODER_INST            |                     vio_v3_0_28_decoder |         31 |         31 |       0 |    0 |     51 |      0 |      0 |    0 |          0 |
++-------------------------------+-----------------------------------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+
+

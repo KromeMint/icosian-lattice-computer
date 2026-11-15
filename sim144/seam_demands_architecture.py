@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import os as _os
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), ".."))
 # seam_demands_architecture.py
 #
 # CO, 012030Z NOV 26: "lets go with a 216, and lets also make the check too. The seams
@@ -23,7 +25,7 @@
 import re, sympy as sp
 from itertools import permutations
 
-RTL = "/home/huckleberry/icosian-lattice-computer/rtl/prime_group_tick.sv"
+RTL = _os.path.join(_ROOT, "rtl/prime_group_tick.sv")
 OUT=[]
 def say(s=""):
     print(s); OUT.append(s)
@@ -166,4 +168,4 @@ say(); say("="*78)
 if FAILS: say(f"RESULT: {len(FAILS)} FAILURE(S): {FAILS}")
 else: say("RESULT: T1-T3 forced the 6-cell with fold +3 and the 6-ary hierarchy; T4 reported above.")
 say("="*78)
-open("/home/huckleberry/icosian-lattice-computer/sim144/SEAM_ARCHITECTURE_RESULTS.txt","w").write("\n".join(OUT)+"\n")
+open(_os.path.join(_ROOT, "sim144/SEAM_ARCHITECTURE_RESULTS.txt"),"w").write("\n".join(OUT)+"\n")

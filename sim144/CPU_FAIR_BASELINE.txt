@@ -1,0 +1,14 @@
+unrolled kernel            25,920 straight-line assignments, compiled in 136.7 s
+reps                       20,000 in 0.180 s
+CPU moves/sec (FIXED perm) 2,875,695,324
+CPU sec per full pass      9.01 us   (25,920 moves)
+
+=== FABRIC, as a function of the fmax place-and-route returns ===
+  at  50 MHz: 1,296,000,000,000 moves/s =    450.7x this CPU kernel   (1 clock = 20.0 ns per full pass)
+  at 100 MHz: 2,592,000,000,000 moves/s =    901.3x this CPU kernel   (1 clock = 10.0 ns per full pass)
+  at 150 MHz: 3,888,000,000,000 moves/s =   1352.0x this CPU kernel   (1 clock = 6.7 ns per full pass)
+  at 200 MHz: 5,184,000,000,000 moves/s =   1802.7x this CPU kernel   (1 clock = 5.0 ns per full pass)
+
+⛔ STILL NOT A COMPLETE CLAIM: this compares one fixed permutation step. It says
+   nothing about a workload that needs arithmetic, and the 36 cells are independent
+   so this is 36-way parallelism over 6-plate machines, not one 216-wide machine.

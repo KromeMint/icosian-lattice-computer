@@ -12,12 +12,14 @@ Structure, and why each piece is what it is:
     NON-MONOTONE; per-vector direction fitting made the radius WILD. Only the whole frame at
     one scale, scored on the radius, is monotone. (M87: three wrong objectives.)
 """
+import os as _os
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "..", ".."))
 import sys, os, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/plate1")
-sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/silicon/guidance/exact")
+sys.path.insert(0, _os.path.join(_ROOT, "plate1"))
+sys.path.insert(0, _os.path.join(_ROOT, "silicon/guidance/exact"))
 from zphi import qmul, qconj
 from plate import V, g5, g6
 from exact_plane import exact_basis
@@ -112,9 +114,18 @@ def build(L, ecc=0.01, seed_node=97, a_km=7000.0):
     FR = [float(x) for x in u1] + [float(x) for x in u2]
     cap = 2**L - 1
     s = math.sqrt(1.0 - ecc*ecc)
-    sa, sb, sx = fit_sm1(s - 1.0, min(cap, 255))
+    # ⛔ THIS CAP WAS HARDCODED AT 255 AND IT WAS THE SATURATION. The (s-1) literal was
+    #   frozen at 8-bit limbs for every L >= 8, so the ~7e-4 m "floor" at L=16/18 was MY
+    #   quantisation, not the structure. Scale it with L.
+    sa, sb, sx = fit_sm1(s - 1.0, min(cap, 2**min(L, 12) - 1))
     best = None
-    for s_ in range(-L - 8, 3):
+    # the observed best frame tracks -(L+1) closely (L=8 -> -8, 10 -> -11, 12 -> -13, 14 -> -14),
+    # so search a window around it instead of the whole range -- at L=18 the full sweep is
+    # 500k numpy rows x 8 components x 30 exponents.
+    # ⛔ AND THIS WINDOW EXCLUDED 2^-15 AT L=20, which is why L=20 read WORSE than L=18.
+    #   The best frame SATURATES near -15, it does not track -L. Widen on the high side.
+    lo = -(L + 8); hi = 4
+    for s_ in range(lo, hi):
         sc = 2.0**(-s_)
         P = [fit_pair_vec(c*sc, cap)[:2] for c in FR]
         em, mxm, mxo = radius_err(up, dn, P, sa, sb, sx, ecc, a_km)

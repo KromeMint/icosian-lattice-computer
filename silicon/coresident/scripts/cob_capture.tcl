@@ -1,4 +1,5 @@
-set dst /home/user/Desktop/KV260-scan15/runs/coresident-both
+set ROOT [file normalize [file join [file dirname [info script]] .. .. ..]]
+set dst $::env(HOME)/Desktop/KV260-scan15/runs/coresident-both
 open_hw_manager; connect_hw_server; open_hw_target
 set_property PARAM.FREQUENCY 1000000 [current_hw_target]
 set dev ""

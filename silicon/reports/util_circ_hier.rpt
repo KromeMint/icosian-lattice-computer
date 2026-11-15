@@ -1,0 +1,174 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Mon Nov  2 09:42:22 2026
+| Host         : huckleberry-OMEN-30L-Desktop-GT13-1xxx running 64-bit Linux Mint 22.3
+| Command      : report_utilization -hierarchical -return_string
+| Design       : golden_cell6_circ
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------+----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|         Instance        |        Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------------+----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| golden_cell6_circ       |                (top) |      20698 |      20608 |       0 |   90 | 9541 |      0 |      0 |    0 |          0 |
+|   (golden_cell6_circ)   |                (top) |        178 |         88 |       0 |   90 | 9541 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[0].u_sn      |  golden_seam_node__1 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[0].u_sn)  |  golden_seam_node__1 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[10].u_sn     | golden_seam_node__11 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[10].u_sn) | golden_seam_node__11 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[11].u_sn     | golden_seam_node__12 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[11].u_sn) | golden_seam_node__12 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[1].u_sn      |  golden_seam_node__2 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[1].u_sn)  |  golden_seam_node__2 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[2].u_sn      |  golden_seam_node__3 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[2].u_sn)  |  golden_seam_node__3 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[3].u_sn      |  golden_seam_node__4 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[3].u_sn)  |  golden_seam_node__4 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[4].u_sn      |  golden_seam_node__5 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[4].u_sn)  |  golden_seam_node__5 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[5].u_sn      |  golden_seam_node__6 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[5].u_sn)  |  golden_seam_node__6 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[6].u_sn      |  golden_seam_node__7 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[6].u_sn)  |  golden_seam_node__7 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[7].u_sn      |  golden_seam_node__8 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[7].u_sn)  |  golden_seam_node__8 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[8].u_sn      |  golden_seam_node__9 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[8].u_sn)  |  golden_seam_node__9 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[0].nd[9].u_sn      | golden_seam_node__10 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[0].nd[9].u_sn)  | golden_seam_node__10 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[0].u_sn      | golden_seam_node__13 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[0].u_sn)  | golden_seam_node__13 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[10].u_sn     | golden_seam_node__23 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[10].u_sn) | golden_seam_node__23 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[11].u_sn     | golden_seam_node__24 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[11].u_sn) | golden_seam_node__24 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[1].u_sn      | golden_seam_node__14 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[1].u_sn)  | golden_seam_node__14 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[2].u_sn      | golden_seam_node__15 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[2].u_sn)  | golden_seam_node__15 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[3].u_sn      | golden_seam_node__16 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[3].u_sn)  | golden_seam_node__16 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[4].u_sn      | golden_seam_node__17 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[4].u_sn)  | golden_seam_node__17 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[5].u_sn      | golden_seam_node__18 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[5].u_sn)  | golden_seam_node__18 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[6].u_sn      | golden_seam_node__19 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[6].u_sn)  | golden_seam_node__19 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[7].u_sn      | golden_seam_node__20 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[7].u_sn)  | golden_seam_node__20 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[8].u_sn      | golden_seam_node__21 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[8].u_sn)  | golden_seam_node__21 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[1].nd[9].u_sn      | golden_seam_node__22 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[1].nd[9].u_sn)  | golden_seam_node__22 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[0].u_sn      | golden_seam_node__25 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[0].u_sn)  | golden_seam_node__25 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[10].u_sn     | golden_seam_node__35 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[10].u_sn) | golden_seam_node__35 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[11].u_sn     | golden_seam_node__36 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[11].u_sn) | golden_seam_node__36 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[1].u_sn      | golden_seam_node__26 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[1].u_sn)  | golden_seam_node__26 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[2].u_sn      | golden_seam_node__27 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[2].u_sn)  | golden_seam_node__27 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[3].u_sn      | golden_seam_node__28 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[3].u_sn)  | golden_seam_node__28 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[4].u_sn      | golden_seam_node__29 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[4].u_sn)  | golden_seam_node__29 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[5].u_sn      | golden_seam_node__30 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[5].u_sn)  | golden_seam_node__30 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[6].u_sn      | golden_seam_node__31 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[6].u_sn)  | golden_seam_node__31 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[7].u_sn      | golden_seam_node__32 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[7].u_sn)  | golden_seam_node__32 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[8].u_sn      | golden_seam_node__33 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[8].u_sn)  | golden_seam_node__33 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[2].nd[9].u_sn      | golden_seam_node__34 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[2].nd[9].u_sn)  | golden_seam_node__34 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[0].u_sn      | golden_seam_node__37 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[0].u_sn)  | golden_seam_node__37 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[10].u_sn     | golden_seam_node__47 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[10].u_sn) | golden_seam_node__47 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[11].u_sn     | golden_seam_node__48 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[11].u_sn) | golden_seam_node__48 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[1].u_sn      | golden_seam_node__38 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[1].u_sn)  | golden_seam_node__38 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[2].u_sn      | golden_seam_node__39 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[2].u_sn)  | golden_seam_node__39 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[3].u_sn      | golden_seam_node__40 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[3].u_sn)  | golden_seam_node__40 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[4].u_sn      | golden_seam_node__41 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[4].u_sn)  | golden_seam_node__41 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[5].u_sn      | golden_seam_node__42 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[5].u_sn)  | golden_seam_node__42 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[6].u_sn      | golden_seam_node__43 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[6].u_sn)  | golden_seam_node__43 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[7].u_sn      | golden_seam_node__44 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[7].u_sn)  | golden_seam_node__44 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[8].u_sn      | golden_seam_node__45 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[8].u_sn)  | golden_seam_node__45 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[3].nd[9].u_sn      | golden_seam_node__46 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[3].nd[9].u_sn)  | golden_seam_node__46 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[0].u_sn      | golden_seam_node__49 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[0].u_sn)  | golden_seam_node__49 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[10].u_sn     | golden_seam_node__59 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[10].u_sn) | golden_seam_node__59 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[11].u_sn     | golden_seam_node__60 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[11].u_sn) | golden_seam_node__60 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[1].u_sn      | golden_seam_node__50 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[1].u_sn)  | golden_seam_node__50 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[2].u_sn      | golden_seam_node__51 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[2].u_sn)  | golden_seam_node__51 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[3].u_sn      | golden_seam_node__52 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[3].u_sn)  | golden_seam_node__52 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[4].u_sn      | golden_seam_node__53 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[4].u_sn)  | golden_seam_node__53 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[5].u_sn      | golden_seam_node__54 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[5].u_sn)  | golden_seam_node__54 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[6].u_sn      | golden_seam_node__55 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[6].u_sn)  | golden_seam_node__55 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[7].u_sn      | golden_seam_node__56 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[7].u_sn)  | golden_seam_node__56 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[8].u_sn      | golden_seam_node__57 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[8].u_sn)  | golden_seam_node__57 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[4].nd[9].u_sn      | golden_seam_node__58 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[4].nd[9].u_sn)  | golden_seam_node__58 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[0].u_sn      | golden_seam_node__61 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[0].u_sn)  | golden_seam_node__61 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[10].u_sn     | golden_seam_node__71 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[10].u_sn) | golden_seam_node__71 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[11].u_sn     |     golden_seam_node |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[11].u_sn) |     golden_seam_node |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[1].u_sn      | golden_seam_node__62 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[1].u_sn)  | golden_seam_node__62 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[2].u_sn      | golden_seam_node__63 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[2].u_sn)  | golden_seam_node__63 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[3].u_sn      | golden_seam_node__64 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[3].u_sn)  | golden_seam_node__64 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[4].u_sn      | golden_seam_node__65 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[4].u_sn)  | golden_seam_node__65 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[5].u_sn      | golden_seam_node__66 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[5].u_sn)  | golden_seam_node__66 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[6].u_sn      | golden_seam_node__67 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[6].u_sn)  | golden_seam_node__67 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[7].u_sn      | golden_seam_node__68 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[7].u_sn)  | golden_seam_node__68 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[8].u_sn      | golden_seam_node__69 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[8].u_sn)  | golden_seam_node__69 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   pl[5].nd[9].u_sn      | golden_seam_node__70 |        285 |        285 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     (pl[5].nd[9].u_sn)  | golden_seam_node__70 |         89 |         89 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
++-------------------------+----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+
+
+

@@ -1,0 +1,6 @@
+=== SELF-TEST (no board needed) ===
+positive control (perfect synthetic capture): 2160 labels checked, 0 mismatches, 6 dropped at boundaries
+negative control (one label corrupted): 2160 labels checked, 1 mismatches, 6 dropped at boundaries
+    t= 0 cell=7 plate=3 node=37 read=101 want=100
+
+SELF-TEST PASS -- comparator detects a single corrupted label

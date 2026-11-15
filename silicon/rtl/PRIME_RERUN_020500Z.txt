@@ -1,0 +1,82 @@
+════════════ prime_benchmark_strong.py ════════════
+==========================================================================
+BENCHMARK 1: pi(N) exactness at scale  (reference sieve vs known prime-counting fn)
+==========================================================================
+  pi(    10000) =     1229   known =     1229   EXACT   (0.00s)
+  pi(   100000) =     9592   known =     9592   EXACT   (0.00s)
+  pi(  1000000) =    78498   known =    78498   EXACT   (0.01s)
+  pi( 10000000) =   664579   known =   664579   EXACT   (0.09s)
+  pi(100000000) =  5761455   known =  5761455   EXACT   (1.97s)
+
+==========================================================================
+  OUR FINDER method (wheel-30 survivors -> Miller-Rabin) pi cross-check
+==========================================================================
+  finder pi(1000000) = 78498   known = 78498   EXACT (0 FN/0 FP)   (0.49s)
+
+==========================================================================
+BENCHMARK 2: GOLDBACH  (every even 4..N is a sum of two primes)
+==========================================================================
+  even numbers tested [4,1000000] : 499999
+  Goldbach failures              : 0   -> CONJECTURE HOLDS on range
+  largest 'smallest-prime' needed: p=523 for 2k=503222   (0.40s)
+
+STRONG-PRIME-BENCH DONE
+[exit 0]
+
+════════════ more_primes.py ════════════
+==========================================================================
+EXPANDED PRIME BATTERY  (window [2,10000000), oracle-checked)
+==========================================================================
+
+[1] MAXIMAL PRIME GAPS (first occurrence) — cross-check OEIS A002386 (start prime) / A005250 (gap)
+    gap : after-prime
+      86 : 155921
+      96 : 360653
+     112 : 370261
+     114 : 492113
+     118 : 1349533
+     132 : 1357201
+     148 : 2010733
+     154 : 4652353
+    OEIS A002386 first-occurrence match on knowns: EXACT   (largest gap<=1e7: 154 after 4652353)
+
+[2] pi(N) vs Li(N) and N/ln N  (prime number theorem)
+            N     pi(N)      Li(N)   pi-Li      N/lnN pi/(N/lnN)
+        10000      1229       1245     -16       1086     1.1320
+       100000      9592       9629     -37       8686     1.1043
+      1000000     78498      78642    -144      72382     1.0845
+     10000000    664579     665112    -533     620421     1.0712
+
+[3] TWIN PRIMES vs Hardy-Littlewood
+    twins<10000000 = 58980   HL estimate 2*C2*Li2(N) = 59193   ratio = 0.9964
+
+[4] SPECIAL-FORM HUNTS (sparse export; 0 FN by construction on the wheel+MR finder)
+    cousin(p,p+4)=58622   sexy(p,p+6)=117207   SophieGermain(2p+1)=30657   safe=30657   triplet(p,p+2,p+6)=8543
+
+[5] FACTORIZATION via native cheap-divide counters (smallest prime factor, free sieve byproduct)
+    n=      91  smallest_factor=      7  = 7 x 13   OK
+    n=    8051  smallest_factor=     83  = 83 x 97   OK
+    n=    6857  smallest_factor=   6857  prime   OK
+    n=  209446  smallest_factor=      2  = 2 x 104723   OK
+    n=   78498  smallest_factor=      2  = 2 x 39249   OK
+    n=  999983  smallest_factor= 999983  prime   OK
+    n= 3000009  smallest_factor=      3  = 3 x 1000003   OK
+    (only factors <= sqrt(N)=3162 are in the counter set; RSA-hard semiprimes need counters to sqrt(n))
+
+MORE-PRIMES DONE
+[exit 0]
+
+════════════ native_divide_finder.py ════════════
+==========================================================================
+NATIVE CHEAP-DIVIDE FINDER  (residue-counter recurrence, NO Miller-Rabin, NO divider)
+==========================================================================
+  N=   10000  pi=   1229  known=   1229  EXACT (0 FN/0 FP)   cheap-divide counters = pi(sqrt N)-3 =   22   (0.0s)
+  N=  100000  pi=   9592  known=   9592  EXACT (0 FN/0 FP)   cheap-divide counters = pi(sqrt N)-3 =   62   (0.1s)
+  N= 1000000  pi=  78498  known=  78498  EXACT (0 FN/0 FP)   cheap-divide counters = pi(sqrt N)-3 =  165   (1.6s)
+
+  Each counter: a ceil(log2 p)-bit register + add(step) + conditional-subtract (the 'cheap divide').
+  All counters advance in PARALLEL, one wheel-step (30 integers) per tick -> full sieve throughput.
+  vs Miller-Rabin: 2783 cyc/candidate modexp REMOVED; survivors are prime by construction.
+  scaling: counters grow as pi(sqrt N) -- 10^6->168-ish, 10^8->1229, 10^12->~78498 (slow growth).
+[exit 0]
+

@@ -6,9 +6,11 @@ WHAT IS BEING MEASURED: the error of the native 6-parameter pair form (a,k,h,ix,
 ⛔ THIS IS THE METHOD'S ERROR. It is NOT the intercept error -- the planetary ephemeris is a
    separate external input and is reported separately. Conflating them is M22's error.
 """
+import os as _os
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", ".."))
 import math, sys
 import numpy as np
-sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/silicon/guidance")
+sys.path.insert(0, _os.path.join(_ROOT, "silicon/guidance"))
 import tg_pair_inclined as tgi
 
 MU_SUN = 1.32712440018e11

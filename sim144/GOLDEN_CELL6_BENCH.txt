@@ -1,0 +1,10 @@
+seed check: 648 of 648 payload words match the FF-INIT rule
+A  one tick, all 648 payload words vs the seam oracle: 0 mismatches
+B  T^2 = identity, all 648 words back to seed: 0 mismatches
+C  write port: wrote -55 at (p4,n7,w3), read back -55    OK
+D  ovf with the ENTIRE payload zeroed (a-b=0 at all 72 nodes): ovf=0                      OK
+   ovf with ONE pair a=100 b=-100 (a-b=200, past 8-bit signed): ovf=1                   [CONTROL FIRED]
+E  labels: t=30 recall over 720 nodes: 0 mismatches
+
+RESULT: GOLDEN CELL ALL PASS -- seam oracle, involution, write port, ovf control, labels
+- tb_golden_cell6.sv:142: Verilog $finish

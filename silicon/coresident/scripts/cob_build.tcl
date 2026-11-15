@@ -1,8 +1,9 @@
 # Build the co-resident-BOTH top onto xck26: arith + permutation self-cert + perm_cpu + register CPU.
+set ROOT [file normalize [file join [file dirname [info script]] .. .. ..]]
 set part xck26-sfvc784-2LV-c
-set S    "/home/user/icosian-lattice-computer"
-set dst  "/home/user/Desktop/KV260-scan15/runs/coresident-both"
-set proj /home/user/.cache/cob_proj
+set S    "$ROOT"
+set dst  "$::env(HOME)/Desktop/KV260-scan15/runs/coresident-both"
+set proj $::env(HOME)/.cache/cob_proj
 set plfreq [expr {[info exists ::env(PLFREQ)] ? $::env(PLFREQ) : 100}]
 
 puts "PROG: create_project"

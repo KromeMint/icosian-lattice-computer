@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import os as _os
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), ".."))
 # derive_seam_and_verify_rtl.py
 #
 # STEP 1 of getting a 144-plate functional sim stood up.
@@ -24,7 +26,7 @@ import re, sys
 from itertools import permutations
 import sympy as sp
 
-RTL = "/home/huckleberry/icosian-lattice-computer/rtl/prime_group_tick.sv"
+RTL = _os.path.join(_ROOT, "rtl/prime_group_tick.sv")
 OUT = []
 def say(s=""):
     print(s); OUT.append(s)
@@ -188,4 +190,4 @@ else:
     say("        involution at 15 and four 30-orbits; seam derived to 8 sigma-fixed nodes,")
     say("        closed under multiplication, matching the doc's Q8 independently.")
 say("=" * 78)
-open("/home/huckleberry/icosian-lattice-computer/sim144/DERIVE_SEAM_RESULTS.txt","w").write("\n".join(OUT)+"\n")
+open(_os.path.join(_ROOT, "sim144/DERIVE_SEAM_RESULTS.txt"),"w").write("\n".join(OUT)+"\n")

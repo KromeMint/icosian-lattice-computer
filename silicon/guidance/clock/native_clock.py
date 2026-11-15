@@ -26,11 +26,13 @@ e = 0.001 / 0.01 / 0.1 / 0.2, and the forward evaluation matches a Newton solve 
    form draws an ELLIPSE. 12th mis-specified gate of the same pattern; the physics was
    BETTER than I asserted, since the needed constant e/s was already in the design.
 """
+import os as _os
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", ".."))
 import sys, os, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "exact"))
-sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/plate1")
+sys.path.insert(0, _os.path.join(_ROOT, "plate1"))
 from exact_plane import exact_basis
 from zphi import qmul, qconj
 from plate import V, g5, g6

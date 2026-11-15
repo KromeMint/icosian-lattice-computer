@@ -1,0 +1,7 @@
+=== 216 8-TAP BUS: RTL vs MODEL ===
+  dump ticks present: [0, 15, 30]
+  t=0   agree 1728/1728
+  t=15  agree 1728/1728
+  t=30  agree 1728/1728
+  TOTAL 5184/5184
+  CONTROL: RTL t=15 vs MODEL t=0 disagree 1728/1728  ⇒ control FIRED

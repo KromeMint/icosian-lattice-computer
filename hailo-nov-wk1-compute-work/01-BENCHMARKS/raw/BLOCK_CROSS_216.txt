@@ -1,0 +1,20 @@
+=== 216: BLOCK CROSSING FROM A SEAM3 SLOT (slot 2) ===
+  COUPLED   (ring216_sp3_top, SEAM3 wired b-1 -> b)
+    injected node index 2  (cell 0, plate 0, slot 2)
+    differing nodes per tick : [1]
+    BLOCKS reached :  6 of 6   [0, 1, 2, 3, 4, 5]
+    CELLS  reached :  6 of 36
+    PLATES reached :  6 of 216
+
+  DECOUPLED (ring216_sp3_dec, SEAM3 self-looped)
+    injected node index 2  (cell 0, plate 0, slot 2)
+    differing nodes per tick : [1]
+    BLOCKS reached :  1 of 6   [0]
+    CELLS  reached :  1 of 36
+    PLATES reached :  1 of 216
+
+=== VERDICT ===
+  coupled   blocks 6  cells 6  plates 6
+  DECOUPLED blocks 1  cells 1  plates 1
+  ⇒⇒ CONTROL FIRED. Severing SEAM3 cut block reach 6 -> 1.
+     THE 216 IS ONE MACHINE AT THE BLOCK LEVEL, measured on RTL.

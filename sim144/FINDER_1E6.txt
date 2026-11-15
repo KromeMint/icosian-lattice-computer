@@ -1,0 +1,6 @@
+A  survivor mask vs oracle over 33334 wheel blocks: 0 mismatches
+B  pi from the RTL stream = 78498   (known 78498)  EXACT (0 FN / 0 FP)
+C  control, oracle vs itself shifted one block: 32968 differences                 [CONTROL FIRED]
+
+RESULT: FINDER ALL PASS -- 165 cheap-divide lanes, no divider, pi exact
+- tb_finder.sv:73: Verilog $finish

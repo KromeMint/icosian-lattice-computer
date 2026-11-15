@@ -1,0 +1,24 @@
+routes parsed from RTL         120 per plate  (108 local, 12 seam)
+order of one 6-plate cell      30   (want 30)
+fold at 15                     involution=1 free=1
+plate-advance per 30 ticks     [0, 6]  (NP=7 probe; the '6' of the divisor law)
+
+=== 216-PLATE SUBSTRATE, per clock ===
+plates                         216
+independent lanes (cells)      36   <- parallelism is HERE, not across all 216
+circulating labels             25,920   (181,440 bits of state, all in FF)
+label-moves per clock          25,920
+seam crossings per clock       2,592
+full recall period             30 clocks  => a complete associative pass every 30 clocks
+arithmetic units               0 DSP, 0 BRAM, 0 carry -- the tick is wires
+
+=== CPU BASELINE (same box, MEASURED) ===
+task                           one 25,920-label 7-bit permutation, -O3 -march=native
+reps                           20,000 in 0.346 s
+CPU label-moves/sec            1,498,638,039
+CPU clocks per full pass       NOT MEASURED (needs RAPL/perf; see note)
+
+=== WHAT IS STILL MISSING FOR A FAIR RATIO ===
+fabric fmax                    PENDING -- place-and-route is running now.
+                               fabric moves/sec = 25,920 x fmax. Ratio needs fmax.
+fabric power                   PENDING -- report_power after route.

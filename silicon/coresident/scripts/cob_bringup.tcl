@@ -1,7 +1,8 @@
+set ROOT [file normalize [file join [file dirname [info script]] .. .. ..]]
 connect
 targets
 catch {targets -set -filter {name =~ "*PSU*"}}
-set psu [glob -nocomplain /home/user/.cache/cob_proj/cob.gen/sources_1/bd/bd/ip/*/psu_init.tcl]
+set psu [glob -nocomplain $::env(HOME)/.cache/cob_proj/cob.gen/sources_1/bd/bd/ip/*/psu_init.tcl]
 if {[llength $psu]==0} { puts "PSU_INIT_NOT_FOUND"; disconnect; exit 1 }
 puts "PSU_INIT [lindex $psu 0]"
 source [lindex $psu 0]

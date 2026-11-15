@@ -24,10 +24,12 @@ dyadic normalize that bounds coefficient growth -- which is the part Fraction do
 model, and the honest cost caveat is stated in the output.
 """
 from __future__ import annotations
+import os as _os
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), ".."))
 import sys, time
 import numpy as np
 from fractions import Fraction as F
-sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/compiler")
+sys.path.insert(0, _os.path.join(_ROOT, "compiler"))
 from transformer_block_exponent import make_mlp, make_attn
 
 DEN = 10 ** 14          # rationalisation denominator for the exact path

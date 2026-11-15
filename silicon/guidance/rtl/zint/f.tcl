@@ -1,10 +1,11 @@
+set ROOT [file normalize [file join [file dirname [info script]] .. .. .. ..]]
 set_param general.maxThreads 1
 # ⛔ SEPARATE SESSION. ztick8.sv's `default_nettype none` leaks across read_verilog and breaks
 #   golden_mul_cp.sv (bare `input logic`). The pre-existing module is not at fault and is NOT
 #   edited; my directive is the one that leaks. Recorded as an INTEGRATION BLOCKER.
-read_verilog -sv {/home/huckleberry/icosian-lattice-computer/rtl/golden_mul_cp.sv
-                  /home/huckleberry/icosian-lattice-computer/rtl/golden_mul.sv
-                  /dev/shm/ampsyn/wrap.sv}
+read_verilog -sv "$ROOT/rtl/golden_mul_cp.sv
+                  $ROOT/rtl/golden_mul.sv
+                  /dev/shm/ampsyn/wrap.sv"
 synth_design -top amp_lit -part xck26-sfvc784-2LV-c -mode out_of_context -no_srlextract \
              -generic W=14 -generic CA=867 -generic CB=97 -max_dsp 0
 create_clock -name clk -period 2.000 [get_ports clk]

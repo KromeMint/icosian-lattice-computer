@@ -1,0 +1,30 @@
+=== REACH PROFILE, 36: 4320 nodes, 6 cells, 36 plates, 1 block(s) ===
+  injecting at 16 slots of plate 0, cell 0, drawn from 4 classes
+
+  class  slot  cells  plates  blocks  %engine  ticks to leave plate
+  SEAM1     0      6      12       1    33.3%                    1
+  SEAM1    55      6      12       1    33.3%                    1
+  SEAM1    61      6      12       1    33.3%                    1
+  SEAM1    87      6      12       1    33.3%                    1
+  SEAM2     1      6      12       1    33.3%                    1
+  SEAM2    40      6      12       1    33.3%                    1
+  SEAM2    60      6      12       1    33.3%                    1
+  SEAM2    80      6      12       1    33.3%                    1
+  SEAM3     2      1       1       1     2.8%                 None
+  SEAM3    28      1       1       1     2.8%                 None
+  SEAM3    71      1       1       1     2.8%                 None
+  SEAM3   109      1       1       1     2.8%                 None
+  PLAIN     3      6      12       1    33.3%                    2
+  PLAIN    29      1       1       1     2.8%                 None
+  PLAIN    63      6      12       1    33.3%                    4
+  PLAIN    92      1       1       1     2.8%                 None
+
+=== THE DISTRIBUTION, BY CLASS ===
+  SEAM1  n=4  plates reached min 12 max 12 mean 12.0   blocks max 1
+  SEAM2  n=4  plates reached min 12 max 12 mean 12.0   blocks max 1
+  SEAM3  n=4  plates reached min 1 max 1 mean 1.0   blocks max 1
+  PLAIN  n=4  plates reached min 1 max 12 mean 6.5   blocks max 1
+
+  ACROSS ALL CLASSES: plates reached 1..12 of 36
+  nodes PINNED to one plate for all 30 ticks: 6 of 16  [('SEAM3', 2), ('SEAM3', 28), ('SEAM3', 71), ('SEAM3', 109), ('PLAIN', 29), ('PLAIN', 92)]
+  ⇒ a single number for 'the engine's reach' does not exist; reach is a property of WHICH NODE carries the datum.

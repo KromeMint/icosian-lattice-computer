@@ -1,0 +1,35 @@
+======================================================================================
+psi IS A UNIT TOO -- confirm both roots satisfy x^2 = x + 1 and are units in Z[phi]
+======================================================================================
+  phi              = +1.618034   pair (0, 1)    N = -1  UNIT   x^2-x-1 = +0.0e+00
+  psi = 1-phi      = -0.618034   pair (1, -1)   N = -1  UNIT   x^2-x-1 = +0.0e+00
+  phi^-1 = phi-1   = +0.618034   pair (-1, 1)   N = -1  UNIT   x^2-x-1 = -1.2e+00
+  ⇒ phi, psi and phi^-1 are all units. sigma swaps phi <-> psi, and the seam APPLIES sigma.
+  ⇒ psi^k = (-1)^k phi^-k, so psi adds no new MAGNITUDES -- but it is reachable for free
+    via the seam, and the full lattice Z + Z*phi is what actually matters.
+
+======================================================================================
+ACCURACY AT EQUAL ZERO-MULTIPLIER COST
+======================================================================================
+  weight set                                   levels   adds  rel RMS err
+  ------------------------------------------------------------------------
+  +/- 2^k  (shift-add nets)                       122      1       0.1953
+  +/- phi^k  (my earlier, 1-D ladder)             122    |k|       0.1375
+  a + b*phi, cost <= 1 add(s)                      14      1       0.5386
+  a + b*phi, cost <= 2 add(s)                      78      2       0.5198
+  a + b*phi, cost <= 3 add(s)                     380      3       0.1372
+  a + b*phi, cost <= 4 add(s)                    1844      4       0.0322
+  a + b*phi, cost <= 5 add(s)                    5920      5       0.0138
+
+======================================================================================
+VERDICT
+======================================================================================
+  +/- 2^k            cost 1 add    rel RMS 0.1953
+  a+b*phi, cost<=2   cost 2 adds   rel RMS 0.5198   (0.4x better than 2^k)
+  a+b*phi, cost<=3   cost 3 adds   rel RMS 0.1372   (1.4x better than 2^k)
+  my earlier +/-phi^k claim (0.1375) was 1.0x WORSE than the lattice at cost 3,
+  and it needs |k| adds -- up to 30. The ladder was the wrong object.
+
+  ⛔ LIMITS: this is representation error on i.i.d. N(0,1), NOT trained-network
+     accuracy. No layer was trained. Accumulation still costs golden_add per term.
+     And none of this is RTL -- golden_mul.sv still ships four integer multiplies.

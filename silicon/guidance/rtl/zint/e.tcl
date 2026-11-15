@@ -1,3 +1,4 @@
+set ROOT [file normalize [file join [file dirname [info script]] .. .. .. ..]]
 set_param general.maxThreads 1
 # the SEEDED tick at the MEASURED width (LW=12), and LW=13 as a sanity neighbour
 proc tick {LW} {
@@ -19,11 +20,11 @@ proc tick {LW} {
   report_timing_summary -file e_tick_$LW.t -no_header
 }
 # the Ws=10 AMPLITUDE, with timing this time (M56 recorded area only)
-proc amp {} {
+proc amp {} "
   close_design -quiet
-  read_verilog -sv {/home/huckleberry/icosian-lattice-computer/rtl/golden_mul_cp.sv
-                    /home/huckleberry/icosian-lattice-computer/rtl/golden_mul.sv
-                    /dev/shm/ampsyn/wrap.sv}
+  read_verilog -sv {$ROOT/rtl/golden_mul_cp.sv
+                    $ROOT/rtl/golden_mul.sv
+                    /dev/shm/ampsyn/wrap.sv"
   synth_design -top amp_lit -part xck26-sfvc784-2LV-c -mode out_of_context -no_srlextract \
                -generic W=14 -generic CA=867 -generic CB=97 -max_dsp 0
   create_clock -name clk -period 2.000 [get_ports clk]

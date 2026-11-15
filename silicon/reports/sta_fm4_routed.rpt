@@ -1,0 +1,93 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date              : Mon Nov  2 11:34:55 2026
+| Host              : huckleberry-OMEN-30L-Desktop-GT13-1xxx running 64-bit Linux Mint 22.3
+| Command           : report_timing -max_paths 1 -return_string
+| Design            : full_machine4
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : C
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             32.039ns  (required time - arrival time)
+  Source:                 u_pay/cells[1].u/pl[5].nd[4].wr[3].pay_reg[5][4][3][2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Destination:            u_pay/cells[1].u/ovf_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            40.000ns  (clk rise@40.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.955ns  (logic 1.354ns (17.020%)  route 6.601ns (82.980%))
+  Logic Levels:           9  (LUT3=1 LUT4=2 LUT6=6)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 40.030 - 40.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=197057, unset)       0.043     0.043    u_pay/cells[1].u/clk
+    SLICE_X20Y133        FDRE                                         r  u_pay/cells[1].u/pl[5].nd[4].wr[3].pay_reg[5][4][3][2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X20Y133        FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.116     0.159 r  u_pay/cells[1].u/pl[5].nd[4].wr[3].pay_reg[5][4][3][2]/Q
+                         net (fo=14, routed)          1.655     1.814    u_pay/cells[1].u/pstate_o[4634]
+    SLICE_X22Y133        LUT6 (Prop_F6LUT_SLICEL_I2_O)
+                                                      0.136     1.950 r  u_pay/cells[1].u/pl[5].nd[5].wr[3].pay[5][5][3][7]_i_13__0/O
+                         net (fo=1, routed)           0.734     2.684    u_pay/cells[1].u/pl[5].nd[5].wr[3].pay[5][5][3][7]_i_13__0_n_0
+    SLICE_X23Y135        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.088     2.772 r  u_pay/cells[1].u/pl[5].nd[5].wr[3].pay[5][5][3][7]_i_6__0/O
+                         net (fo=1, routed)           1.107     3.879    u_pay/cells[1].u/pl[5].nd[5].wr[3].pay[5][5][3][7]_i_6__0_n_0
+    SLICE_X22Y132        LUT6 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.137     4.016 r  u_pay/cells[1].u/pl[5].nd[5].wr[3].pay[5][5][3][7]_i_1__0/O
+                         net (fo=2, routed)           0.860     4.876    u_pay/cells[1].u/pl[5].nd[4].nacross[31]
+    SLICE_X23Y135        LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.083     4.959 r  u_pay/cells[1].u/ovf_i_364__0/O
+                         net (fo=1, routed)           0.295     5.254    u_pay/cells[1].u/ovf_i_364__0_n_0
+    SLICE_X23Y135        LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.187     5.441 r  u_pay/cells[1].u/ovf_i_236__0/O
+                         net (fo=1, routed)           0.119     5.560    u_pay/cells[1].u/node_ovf__0[64]
+    SLICE_X23Y136        LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.227     5.787 r  u_pay/cells[1].u/ovf_i_171__0/O
+                         net (fo=1, routed)           0.539     6.326    u_pay/cells[1].u/ovf_i_171__0_n_0
+    SLICE_X19Y136        LUT4 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.187     6.513 r  u_pay/cells[1].u/ovf_i_38__0/O
+                         net (fo=1, routed)           0.758     7.271    u_pay/cells[1].u/ovf_i_38__0_n_0
+    SLICE_X9Y123         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.137     7.408 r  u_pay/cells[1].u/ovf_i_7__0/O
+                         net (fo=1, routed)           0.438     7.846    u_pay/cells[1].u/ovf_i_7__0_n_0
+    SLICE_X10Y111        LUT6 (Prop_D6LUT_SLICEM_I5_O)
+                                                      0.056     7.902 r  u_pay/cells[1].u/ovf_i_1__0/O
+                         net (fo=1, routed)           0.096     7.998    u_pay/cells[1].u/ovf_i_1__0_n_0
+    SLICE_X10Y111        FDRE                                         r  u_pay/cells[1].u/ovf_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       40.000    40.000 r  <hidden>
+                                                      0.000    40.000 r  clk
+                         net (fo=197057, unset)       0.030    40.030    u_pay/cells[1].u/clk
+    SLICE_X10Y111        FDRE                                         r  u_pay/cells[1].u/ovf_reg/C
+                         clock pessimism              0.000    40.030    <hidden>
+                         clock uncertainty           -0.035    39.995    <hidden>
+    SLICE_X10Y111        FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.043    40.038    u_pay/cells[1].u/ovf_reg
+  -------------------------------------------------------------------
+                         required time                         40.038    <hidden>
+                         arrival time                          -7.998    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 32.039    <hidden>
+
+
+
+
+

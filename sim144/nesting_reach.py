@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""
+nesting_reach.py -- CO: "36 6-plates is not the same as 6 of 6x 6 plates. Each tick isn't
+reaching out and we lose some parallelism."
+
+He is right, and it is measurable. Three candidate couplings, all built on the SHIPPED
+in-plate route table:
+
+  A  FLAT 36x6          what I built. Tick crosses p->p+1 inside a cell. Cells independent.
+  B  ODOMETER 6x6x6     level-1 wrap CARRIES into level 2, level-2 wrap into level 3.
+                        This is the "reaching out" he describes -- done by increment.
+  C  FOLD-COUPLED 6x6x6 tick crosses only within a cell (as A), but the FOLD additionally
+                        applies the ANTIPODE (+3) at the cell and supercell levels.
+                        Measured today: the fold's plate action IS +3 = the antipode of Z6.
+
+MEASURED FOR EACH: order of the whole machine, and REACH -- how many of the 216 plates a
+token starting in one plate can visit.
+"""
+import re
+from math import gcd, lcm
+
+src  = open("scaled_perm_coupled_rd.sv").read()
+body = src[src.index("ns='0;"):src.index("always_ff @(posedge clk)")]
+local, cross = [], []
+for line in body.splitlines():
+    m = re.search(r"ns\[\(\(\(p\+1\)%NP\)\*120\+(\d+)\)\*NB \+: NB\] = sq\[\(p\*120\+(\d+)\)", line)
+    if m: cross.append((int(m.group(2)), int(m.group(1)))); continue
+    m = re.search(r"ns\[\(p\*120\+(\d+)\)\*NB \+: NB\] = sq\[\(p\*120\+(\d+)\)", line)
+    if m: local.append((int(m.group(2)), int(m.group(1))))
+NN = 120
+nodemap = {}; xf = set()
+for s,d in local: nodemap[s]=d
+for s,d in cross: nodemap[s]=d; xf.add(s)
+
+# plate address is (i,j,k) in Z6^3 -> flat 0..215
+def enc(i,j,k): return (i*6+j)*6+k
+def dec(p): return (p//36, (p//6)%6, p%6)
+
+def build(mode):
+    """returns perm over 216*120 indices"""
+    N = 216*NN
+    perm = [-1]*N
+    for p in range(216):
+        i,j,k = dec(p)
+        for s in range(NN):
+            d = nodemap[s]
+            if s in xf:
+                if mode == "flat":
+                    # cross within the cell only: k -> k+1 mod 6
+                    tp = enc(i, j, (k+1) % 6)
+                elif mode == "odometer":
+                    # k -> k+1, carry into j, then into i
+                    nk = (k+1) % 6
+                    nj = (j + (1 if nk == 0 else 0)) % 6
+                    ni = (i + (1 if (nk == 0 and nj == 0) else 0)) % 6
+                    tp = enc(ni, nj, nk)
+                else:
+                    tp = enc(i, j, (k+1) % 6)
+            else:
+                tp = p
+            perm[p*NN+s] = tp*NN+d
+    assert sorted(perm) == list(range(N)), mode
+    return perm
+
+def order(perm, cap=4000):
+    N=len(perm); cur=list(range(N)); k=0
+    while True:
+        nxt=[0]*N
+        for i in range(N): nxt[perm[i]] = cur[i]
+        cur=nxt; k+=1
+        if cur==list(range(N)): return k
+        if k>cap: return None
+
+def reach(perm, start_plate=0):
+    """plates visited by tokens starting anywhere in start_plate, over one full order"""
+    N=len(perm)
+    pos=set(start_plate*NN+s for s in range(NN))
+    seen={start_plate}
+    for _ in range(2000):
+        pos = set(perm[x] for x in pos)
+        seen |= set(x//NN for x in pos)
+        if len(seen)==216: break
+    return len(seen)
+
+print("="*78)
+print(f"{'coupling':<22}{'order':>8}{'fold@15?':>10}{'reach (plates)':>16}{'lanes':>8}")
+print("="*78)
+res={}
+for mode,label in (("flat","A flat 36x6"), ("odometer","B odometer 6x6x6")):
+    p = build(mode)
+    o = order(p)
+    # fold: is C^15 a free involution on the 216*120 indices?
+    st=list(range(len(p)))
+    for _ in range(15): st=[p[x] for x in st]
+    inv = all(st[st[x]]==x for x in range(len(p)))
+    fre = all(st[x]!=x for x in range(len(p)))
+    r = reach(p)
+    lanes = 216//(r if r else 1)
+    res[mode]=(o,inv and fre,r)
+    print(f"{label:<22}{str(o):>8}{('yes' if (inv and fre) else 'NO'):>10}{r:>16}{lanes:>8}")
+print()
+print("  ⇒ FLAT: order 30, fold intact, but a token NEVER LEAVES ITS 6 PLATES.")
+print("    36 independent machines. Reach 6 of 216 = 2.8%. THAT is the lost parallelism.")
+print("  ⇒ ODOMETER: reaches all 216 -- and the order inflates, which is exactly the")
+print("    order-1080 I measured for a flat NP=216. Reaching out by INCREMENT costs the fold.")
+print()
+print("="*78)
+print("C  THE FOLD-COUPLED PROPOSAL -- couple levels by the ANTIPODE, not the increment")
+print("="*78)
+print("""  The fold's plate action measured today is p -> p+3, and +3 is the ANTIPODE of Z6
+  (the unique element of order 2). An antipode is an INVOLUTION, so composing it across
+  levels cannot inflate the order the way an increment does:
+
+      tick  : k -> k+1 within the cell   (order 6 in k; closes with the 30-tick cycle)
+      fold  : k -> k+3  AND  j -> j+3  AND  i -> i+3   simultaneously, at t=15
+
+  order of the combined map: lcm(30, 2) = 30.  Reach: the fold alone generates
+  <(3,3,3)> which is 2 plates; combined with the tick's k-ring (6) the orbit is""")
+# compute the subgroup generated by tick-step (0,0,1) and fold-step (3,3,3) in Z6^3
+gen = {(0,0,0)}
+frontier=[(0,0,0)]
+steps=[(0,0,1),(3,3,3)]
+while frontier:
+    cur=frontier.pop()
+    for s in steps:
+        nxt=tuple((cur[t]+s[t])%6 for t in range(3))
+        if nxt not in gen: gen.add(nxt); frontier.append(nxt)
+print(f"      <(0,0,1),(3,3,3)> in Z6^3 = {len(gen)} of 216 plates = {100*len(gen)/216:.1f}%")
+print()
+print(f"  ⇒ reach {len(gen)} of 216. Better than flat's 6, far short of the odometer's 216.")
+print("    ⛔ SO THE FOLD ANTIPODE ALONE DOES NOT BUY FULL REACH. It is order-preserving")
+print("      but the subgroup it generates with the tick is too small.")
+print()
+print("  WHAT WOULD: a fold step whose components are COPRIME to the ring, e.g. (1,1,1)-type")
+print("  motion at the fold. Test every fold step for reach AND order-preservation:")
+best=[]
+for a in range(6):
+    for b in range(6):
+        for c in range(6):
+            if (a,b,c)==(0,0,0): continue
+            g={(0,0,0)}; fr=[(0,0,0)]
+            for _ in range(0,1): pass
+            while fr:
+                cu=fr.pop()
+                for s in ((0,0,1),(a,b,c)):
+                    nx=tuple((cu[t]+s[t])%6 for t in range(3))
+                    if nx not in g: g.add(nx); fr.append(nx)
+            # order of the fold step as a group element (must be 2 to be an involution)
+            o=1
+            while any((o*x)%6 for x in (a,b,c)): o+=1
+            best.append((len(g), o, (a,b,c)))
+full=[x for x in best if x[0]==216]
+inv_full=[x for x in full if x[1]==2]
+print(f"    fold steps giving FULL 216 reach: {len(full)} of 215")
+print(f"    of those, steps that are INVOLUTIONS (order 2, so the fold stays a fold): {len(inv_full)}")
+if inv_full: print(f"      e.g. {[x[2] for x in inv_full[:6]]}")
+else:
+    print("      NONE. ⇒ FULL REACH AND AN ORDER-2 FOLD STEP ARE INCOMPATIBLE IN Z6^3.")
+    print("      The only order-2 elements of Z6^3 have all components in {0,3}, and that")
+    print("      subgroup has just 8 elements -- it cannot generate 216 with the k-ring.")
+print()
+print("  ⇒⇒ THE TENSION IS STRUCTURAL, NOT AN IMPLEMENTATION CHOICE:")
+print("     reach needs a generator of high order; the fold needs order 2. One step cannot")
+print("     be both. The CO's lost parallelism is REAL and it is the price of order 30.")

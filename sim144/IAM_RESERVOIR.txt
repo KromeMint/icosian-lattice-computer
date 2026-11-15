@@ -1,0 +1,64 @@
+==============================================================================
+1. ORTHOGONALITY AND PERIOD -- the two properties the geometry hands us free
+==============================================================================
+  ||P P^T - I||_inf            0.00e+00   (orthogonal: exactly, it is a permutation)
+  order of P                   30        (want 30)
+  P^15 has no fixed point      True      (the free involution / antipode)
+  singular values              min 1.000000 max 1.000000   (all 1 => perfectly conditioned)
+
+==============================================================================
+2. NORM DRIFT over 10,000 steps -- permutation vs a float dense recurrence
+==============================================================================
+  engine permutation P         relative norm drift 5.319e-16
+  random orthogonal Q          relative norm drift 1.121e-13
+  Gaussian, rho=0.99           relative norm drift 1.000e+00  (2,000 steps)
+
+==============================================================================
+3. MEMORY CAPACITY -- how many past inputs a LINEAR readout recovers
+==============================================================================
+  task: drive the reservoir with i.i.d. u_t, then for each lag k fit a linear
+        readout of h_t to predict u_{t-k}. MC_k = R^2. Total MC = sum_k MC_k.
+        This is the standard Jaeger memory-capacity measure.
+
+   lag   engine P  rand orth   Gaussian   IDENTITY
+     1      0.026      0.400      1.000      0.000
+     2      0.026      0.400      1.000      0.000
+     5      0.026      0.400      1.000      0.000
+    10      0.026      0.401      1.000      0.000
+    15      0.026      0.402      1.000      0.000
+    20      0.026      0.401      1.000      0.000
+    25      0.026      0.402      1.000      0.000
+    29      0.026      0.402      1.000      0.000
+    30      0.025      0.403      1.000      0.000
+    31      0.025      0.404      1.000      0.000
+    35      0.026      0.405      1.000      0.000
+    40      0.026      0.406      1.000      0.000
+    45      0.026      0.407      1.000      0.000
+
+  TOTAL MC (sum over lags 1..45)
+    engine permutation P       1.17
+    random orthogonal Q       18.12
+    Gaussian rho=0.99         45.00
+    IDENTITY (dead ctrl)       0.01   <- if this matches P, the claim is vacuous
+
+==============================================================================
+4. DOES CAPACITY COLLAPSE PAST THE PERIOD? (the exact-horizon prediction)
+==============================================================================
+  mean MC, lags  1..30   0.026
+  mean MC, lags 31..45   0.026
+  ratio                  0.989
+
+  ⇒ NOT CONFIRMED at this sample size. Do not claim an exact horizon.
+
+==============================================================================
+HONEST LIMITS -- read these before quoting anything above
+==============================================================================
+  1. A = P is FIXED BY GEOMETRY and NOT LEARNABLE. Only the input map and the readout
+     can be trained. This is a reservoir / echo-state architecture, not a trained SSM.
+  2. P is a PERMUTATION, so the reservoir is a set of disjoint delay lines (its cycles).
+     That is a weak nonlinear mixer -- no nonlinearity at all, in fact. Real ESNs apply
+     tanh. The engine has NO nonlinearity and NO multiplier.
+  3. Memory horizon 30 is a HARD CEILING, not a decay. Tasks needing longer context
+     cannot be served by one cell. 36 cells give 36 parallel horizon-30 reservoirs.
+  4. This measures the ARITHMETIC-LEVEL behaviour in float on a CPU. It is NOT an RTL
+     result and NOT a silicon result. The permutation is the real one; nothing else is.

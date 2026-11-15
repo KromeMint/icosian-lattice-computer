@@ -52,6 +52,8 @@ WHAT IT CARRIES
 ⛔ NO DIVIDE, NO SERIES, NO FIT, NO TABLE IN THIS MODULE. The force MAGNITUDE needs |d|^-3
   and that is zharm3's job downstream; the INTERACTION ITSELF does not wait on it.
 """
+import os as _os
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "..", ".."))
 import sys, random
 
 WQ_DEF = 10
@@ -316,7 +318,7 @@ def selftest():
           f"{len(vecs)-bad}/{len(vecs)}")
     # and the collapsed vertex-only form must FAIL here -- that is the scope control
     import sys as _s
-    _s.path.insert(0, "/home/huckleberry/icosian-lattice-computer/plate1")
+    _s.path.insert(0, _os.path.join(_ROOT, "plate1"))
     from plate import V as _V
     vbad = 0
     for _ in range(300):

@@ -1,0 +1,56 @@
+==============================================================================
+1. IS THERE AN s_cell? -- does any route leave a cell?
+==============================================================================
+  cells instantiated            2 declaration(s) in a generate of 36
+  signals carried BETWEEN cells 0   (cq[] is READOUT only: it feeds the probe mux)
+  cell-to-cell tick routes      0
+
+  ⇒ THERE IS NO s_cell. The 36 cells share a clock and nothing else. The cell index
+    is addressable but CANNOT BE ADVANCED -- it is a label, not a dimension.
+    ⇒ This is the inter-cell seam, already on record as the open architectural gap.
+
+==============================================================================
+2. DOES THE CELL'S TICK FACTOR AS (plate-advance) x (node-permute)?
+==============================================================================
+  If it did, one cell would expose TWO independent cyclic DOF: z_plate and z_node.
+  A product action requires the plate advance to be the SAME for every node.
+  nodes whose route keeps the plate (advance 0)   108
+  nodes whose route moves to plate+1 (advance 1)  12
+  distinct plate-advances present                 [0, 1]
+
+  ⇒ THE TICK DOES NOT FACTOR. The plate advance is NODE-DEPENDENT: 108 nodes
+    advance by 0 and 12 (the service fibres) advance by 1. A product action on
+    Z6 x Z120 would need one advance for all 120.
+  ⇒ z_plate and z_node are NOT independent coordinates. They are entangled by
+    the seam -- which is exactly WHY the 6-cell has order 30 rather than lcm(6,30).
+
+  node-part well-defined (depends only on node)?  True
+  plate-advance set, per plate: p0->[0, 1], p1->[0, 1], p2->[0, 1], p3->[0, 1], p4->[0, 1], p5->[0, 1]
+  ⇒ each plate emits BOTH advances [0, 1], so the
+    action is NOT a product. CONFIRMED by construction, not by inspection.
+
+==============================================================================
+3. HOW MANY INDEPENDENT ADVANCES DOES THE HARDWARE ACTUALLY PROVIDE?
+==============================================================================
+  native advances exposed       1   (the tick, `enable`)
+  order of that advance         30
+  cycle structure               24 orbits of length 30
+  states reachable from one seed 30 of 720
+
+  ⇒ ONE native cyclic degree of freedom per cell, of order 30.
+    z_cell has no advance. z_plate and z_node do not separate.
+  ⇒ Jip's vector-valued z = (z1..zn) with ADVANCE(s1..sn) is the RIGHT abstraction,
+    and the engine currently realises n = 1. Each further coordinate needs a
+    PHYSICAL advance mechanism -- a seam. The 6x6x6 logical picture needs TWO MORE
+    seams that do not exist yet.
+
+==============================================================================
+⇒ ANSWER TO JIP: logical encoding, not hardware DOF -- for now.
+==============================================================================
+  (z_cell, z_plate, z_node) is a valid LABELLING of 216x120 state. It is not three
+  degrees of freedom, because only one of them can be advanced and the other two do not
+  separate. The vector-ADVANCE abstraction is correct and it tells us precisely what to
+  BUILD: one independent seam per coordinate we want to move along.
+
+  That makes the inter-cell seam the single highest-value open item, and it is the same
+  gap found from the hardware side this watch -- two routes to one conclusion.

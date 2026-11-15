@@ -1,0 +1,9 @@
+sweeping 25920 labels at t=0 ...
+A  all 25920 labels at t=0 vs the FF-INIT rule: 0 mismatches
+B  distinct plate seeds: 216 of 216  (identical pairs: 0)
+sweeping 25920 labels at t=30 ...
+C  t=30 recall, all 25920 labels: 0 mismatches
+D  on-chip (cell 0): nz=1 (want 1)  eq@30=1 (want 1)
+
+RESULT: 216-PLATE ARRAY ALL PASS -- 25920 labels addressable, 216/216 distinct, order 30
+- tb_216_rd.sv:93: Verilog $finish

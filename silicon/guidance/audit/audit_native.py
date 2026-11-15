@@ -4,9 +4,11 @@
 ⛔ WRITES NOTHING. Verifies the Z[phi] ring and the quaternion algebra against INDEPENDENT
    routes (not against themselves), then classifies every file by its arithmetic.
 """
+import os as _os
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", ".."))
 import sys, math, os, re, itertools
 from fractions import Fraction
-sys.path.insert(0, "/home/huckleberry/icosian-lattice-computer/plate1")
+sys.path.insert(0, _os.path.join(_ROOT, "plate1"))
 import numpy as np
 from zphi import zadd, zsub, zneg, zmul, zsigma, zhalf, ZERO, ONE, PHI, TWO, FOUR, \
                  QONE, qmul, qneg, qconj, qnorm2, qsigma, build_2I
@@ -133,7 +135,7 @@ rtl = ["silicon/guidance/rtl/zint/ztick8.sv", "silicon/guidance/rtl/zint/ztick8_
 pat = re.compile(r"\b(real|realtime|shortreal)\b|\$sqrt|\$pow|\$sin|\$cos|1\.6180|0\.6180")
 hits = []
 for f in rtl:
-    pth = os.path.join("/home/huckleberry/icosian-lattice-computer", f)
+    pth = os.path.join(_ROOT, f)
     if not os.path.exists(pth):
         print(f"  {f:>46}  NOT PRESENT"); continue
     txt = open(pth).read()
@@ -143,7 +145,7 @@ for f in rtl:
 ck("NO real/float/trig/phi-literal appears in ANY synthesised module => the datapath is "
    "integer-only", not hits, f"{len(hits)} files with hits")
 print("\n-- and the state widths: the tick's limbs must be 3 bits (the cheapness condition) --")
-tx = open("/home/huckleberry/icosian-lattice-computer/silicon/guidance/rtl/zint/zpair8.sv").read()
+tx = open(_os.path.join(_ROOT, "silicon/guidance/rtl/zint/zpair8.sv")).read()
 m = re.search(r"parameter int LW\s*=\s*(\d+)", tx)
 print(f"  zpair8 LW = {m.group(1) if m else 'NOT FOUND'}")
 ck("the carrier limb width is 3 bits", m and m.group(1) == "3")
@@ -170,7 +172,7 @@ exact = re.compile(r"zmul|zadd|zsub|zhalf|qmul|qconj|qnorm2|dtype=object|//\s*2|
 print(f"  {'file':>44} {'lines':>6} {'float ops':>10} {'exact ops':>10} {'verdict':>14}")
 tot_f = tot_e = 0
 for f, _ in files.items():
-    pth = os.path.join("/home/huckleberry/icosian-lattice-computer", f)
+    pth = os.path.join(_ROOT, f)
     if not os.path.exists(pth):
         print(f"  {f:>44}  NOT PRESENT"); continue
     t = open(pth).read()

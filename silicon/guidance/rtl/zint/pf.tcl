@@ -1,6 +1,7 @@
+set ROOT [file normalize [file join [file dirname [info script]] .. .. .. ..]]
 set_param general.maxThreads 1
-read_verilog -sv {ztick8.sv ztick8_inv.sv zpair8.sv
-                  /home/huckleberry/icosian-lattice-computer/rtl/golden_mul_cp.sv zpairform.sv}
+read_verilog -sv "ztick8.sv ztick8_inv.sv zpair8.sv
+                  $ROOT/rtl/golden_mul_cp.sv zpairform.sv"
 synth_design -top zpairform -part xck26-sfvc784-2LV-c -mode out_of_context -no_srlextract -max_dsp 0
 create_clock -name clk -period 2.000 [get_ports clk]
 puts "CHK top=[get_property TOP [current_design]] cells=[llength [get_cells -hier]]"

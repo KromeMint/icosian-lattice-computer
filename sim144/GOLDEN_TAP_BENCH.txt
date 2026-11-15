@@ -1,0 +1,8 @@
+A  reconstructed 1620 of 1620 payload words from the TAP ALONE (1615 non-zero)
+   ⇒ a single fixed tap DOES observe the whole circulating payload.
+B  second 30-tick lap reproduces the first, all 1620 words: 0 mismatches
+   ⇒ period is EXACTLY 30 and nothing was lost to the SRL mapping.
+C  control, lap2 shifted by one slot vs lap1: 1620 mismatches                 [CONTROL FIRED]
+
+RESULT: TAP ALL PASS -- one tap observes everything, period 30 exact, SRL mapping lossless
+- tb_golden_orbit_tap.sv:101: Verilog $finish

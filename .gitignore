@@ -39,3 +39,24 @@ od_mem/
 od_memb/
 obj_dir/
 silicon/clockInfo.txt
+
+# ⛑ GENERALISED 151800Z NOV 26 — the three rules above named obj_dir/, obj_dir_pm/ and
+#   obj_dir_mag/ one at a time, and every new Verilator run picked a new suffix
+#   (obj_216rd, obj_ai, obj_fnd, obj_g216top, obj_gorb, obj_sp8640, ...). 2,178 of
+#   sim144/'s 2,936 untracked entries were Verilator and xsim output sitting next to
+#   real source, which is why `git status` was unreadable and the source was never added.
+#   Match the FAMILY, not the instance -- same lesson as silicon/**/logs/ above.
+obj_*/
+od_*/
+xsim.dir/
+*.wdb
+*.vcd
+*.sdb
+*.gch
+.Xil
+xvlog.pb
+xelab.pb
+xsim.pb
+
+# compiled Verilator testbench binaries (ELF, rebuilt by the obj_* makefiles)
+sim144/tbmag

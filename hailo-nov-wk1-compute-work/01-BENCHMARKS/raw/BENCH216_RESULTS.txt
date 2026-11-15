@@ -1,0 +1,41 @@
+=== 216 PLATES: 25920 nodes, 36 cells of 6 plates (216 plates), 6 block(s) ===
+  ticks dumped: 0..30 (31 dumps)
+
+=== GATE 0 — IS THIS BENCH TRUSTWORTHY? (vs the PREVIOUSLY VERIFIED dump) ===
+    t=0   agree 25920/25920
+    t=1   agree 25920/25920
+    t=15  agree 25920/25920
+    t=30  agree 25920/25920
+  TOTAL 103680/103680  ⇒ GATE PASS
+  GATE CONTROL: verified t=1 vs new t=2 agree 4/25920  ⇒ control FIRED (good)
+
+=== B5 BIJECTION — a permutation cannot lose or duplicate a value ===
+  value multiset identical to t=0 at all 31 ticks: True
+  distinct values 128, most common [(0, 346), (1, 306), (85, 218)]
+
+=== B1 PERIOD / PERSISTENCE — where does the state return, bit-exact? ===
+  ticks where full state == t=0 : [30]
+  ⇒ PERIOD = 30
+  ticks where EVERY node differs from t=0 : []
+  ⇒ persistence costs no cell: the datum is recovered by WAITING, not by storing it.
+
+=== B4 THE LAG AS OPERAND — is every lag a DISTINCT state? ===
+  lags 0..29 : 30 distinct full states of 30
+  ⇒ every lag is its own operand
+
+=== B2 REACH — footprint of ONE injected node, coupled vs DECOUPLED ===
+  COUPLED  : injected at t=0 in 1 node(s) (node 0 = cell 0, plate 0, slot 0)
+    differing nodes per tick : [1]  (a permutation is injective ⇒ stays 1)
+    CELLS   reached :   6 of 36
+    PLATES  reached :  12 of 216   (5.6% of the engine)
+    BLOCKS  reached :   1 of 6   ⇒ CONFINED to one block
+  DECOUPLED: injected at t=0 in 1 node(s) (node 0 = cell 0, plate 0, slot 0)
+    differing nodes per tick : [1]  (a permutation is injective ⇒ stays 1)
+    CELLS   reached :   6 of 36
+    PLATES  reached :  12 of 216   (5.6% of the engine)
+    BLOCKS  reached :   1 of 6   ⇒ CONFINED to one block
+
+=== B3 VERDICT — does the negative control fire? ===
+  coupled   reaches 12 plates
+  DECOUPLED reaches 12 plates
+  ⛔ CONTROL DID NOT FIRE — the coupled number proves nothing. Same shape as an audit that passes on a clean build.

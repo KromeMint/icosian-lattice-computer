@@ -1,0 +1,89 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Nov  1 19:23:09 2026
+| Host         : huckleberry-OMEN-30L-Desktop-GT13-1xxx running 64-bit Linux Mint 22.3
+| Command      : report_utilization -hierarchical -file /home/huckleberry/icosian-lattice-computer/silicon/reports/util_g216_synth_hier.rpt
+| Design       : golden216_top
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------------------------------------------+-----------------------------------------+------------+------------+---------+-------+-------+--------+--------+------+------------+
+|                                 Instance                                |                  Module                 | Total LUTs | Logic LUTs | LUTRAMs |  SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------------------------------------------------------------+-----------------------------------------+------------+------------+---------+-------+-------+--------+--------+------+------------+
+| golden216_top                                                           |                                   (top) |      53070 |      24387 |       0 | 28683 | 53484 |      8 |      0 |    0 |          0 |
+|   (golden216_top)                                                       |                                   (top) |        240 |        240 |       0 |     0 |   563 |      0 |      0 |    0 |          0 |
+|   u_cell[0].u                                                           |                          golden216_cell |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[10].u                                                          |                        golden216_cell_0 |       1345 |        553 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[11].u                                                          |                        golden216_cell_1 |       1656 |        864 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[12].u                                                          |                        golden216_cell_2 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[13].u                                                          |                        golden216_cell_3 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[14].u                                                          |                        golden216_cell_4 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[15].u                                                          |                        golden216_cell_5 |       1656 |        864 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[16].u                                                          |                        golden216_cell_6 |       1345 |        553 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[17].u                                                          |                        golden216_cell_7 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[18].u                                                          |                        golden216_cell_8 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[19].u                                                          |                        golden216_cell_9 |       1656 |        864 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[1].u                                                           |                       golden216_cell_10 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[20].u                                                          |                       golden216_cell_11 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[21].u                                                          |                       golden216_cell_12 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[22].u                                                          |                       golden216_cell_13 |       1345 |        553 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[23].u                                                          |                       golden216_cell_14 |       1656 |        864 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[24].u                                                          |                       golden216_cell_15 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[25].u                                                          |                       golden216_cell_16 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[26].u                                                          |                       golden216_cell_17 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[27].u                                                          |                       golden216_cell_18 |       1968 |       1176 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[28].u                                                          |                       golden216_cell_19 |       1346 |        554 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[29].u                                                          |                       golden216_cell_20 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[2].u                                                           |                       golden216_cell_21 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[30].u                                                          |                       golden216_cell_22 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[31].u                                                          |                       golden216_cell_23 |       1656 |        864 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[32].u                                                          |                       golden216_cell_24 |       1343 |        551 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[33].u                                                          |                       golden216_cell_25 |       1343 |        551 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[34].u                                                          |                       golden216_cell_26 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[35].u                                                          |                       golden216_cell_27 |       1655 |        863 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[3].u                                                           |                       golden216_cell_28 |       1656 |        864 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[4].u                                                           |                       golden216_cell_29 |       1345 |        553 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[5].u                                                           |                       golden216_cell_30 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[6].u                                                           |                       golden216_cell_31 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[7].u                                                           |                       golden216_cell_32 |       1656 |        864 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[8].u                                                           |                       golden216_cell_33 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_cell[9].u                                                           |                       golden216_cell_34 |       1344 |        552 |       0 |   792 |  1417 |      0 |      0 |    0 |          0 |
+|   u_ila                                                                 |                                   ila_0 |        917 |        746 |       0 |   171 |  1566 |      8 |      0 |    0 |          0 |
+|     inst                                                                |                         ila_v6_2_20_ila |        917 |        746 |       0 |   171 |  1566 |      8 |      0 |    0 |          0 |
+|       ila_core_inst                                                     |                    ila_v6_2_20_ila_core |        916 |        745 |       0 |   171 |  1560 |      8 |      0 |    0 |          0 |
+|         (ila_core_inst)                                                 |                    ila_v6_2_20_ila_core |         71 |          0 |       0 |    71 |   114 |      0 |      0 |    0 |          0 |
+|         u_ila_cap_ctrl                                                  |         ila_v6_2_20_ila_cap_ctrl_legacy |         89 |         42 |       0 |    47 |   189 |      0 |      0 |    0 |          0 |
+|           u_cap_addrgen                                                 |             ila_v6_2_20_ila_cap_addrgen |         71 |         34 |       0 |    37 |   183 |      0 |      0 |    0 |          0 |
+|             (u_cap_addrgen)                                             |             ila_v6_2_20_ila_cap_addrgen |         29 |         28 |       0 |     1 |   120 |      0 |      0 |    0 |          0 |
+|         u_ila_regs                                                      |                ila_v6_2_20_ila_register |        596 |        595 |       0 |     1 |   966 |      0 |      0 |    0 |          0 |
+|           (u_ila_regs)                                                  |                ila_v6_2_20_ila_register |        282 |        281 |       0 |     1 |   160 |      0 |      0 |    0 |          0 |
+|           U_XSDB_SLAVE                                                  |      xsdbs_v1_0_6_xsdbs__parameterized0 |         76 |         76 |       0 |     0 |   213 |      0 |      0 |    0 |          0 |
+|         u_trig                                                          |                 ila_v6_2_20_ila_trigger |         87 |         37 |       0 |    50 |   160 |      0 |      0 |    0 |          0 |
+|           U_TM                                                          |              ila_v6_2_20_ila_trig_match |         81 |         36 |       0 |    45 |   152 |      0 |      0 |    0 |          0 |
+|             N_DDR_MODE.G_NMU[1].U_M                                     |      ltlib_v1_0_4_match__parameterized1 |         13 |          0 |       0 |    13 |    50 |      0 |      0 |    0 |          0 |
+|             N_DDR_MODE.G_NMU[0].U_M                                     |      ltlib_v1_0_4_match__parameterized0 |         17 |          0 |       0 |    17 |    58 |      0 |      0 |    0 |          0 |
+|               (allx_typeA_match_detection.ltlib_v1_0_4_allx_typeA_inst) | ltlib_v1_0_4_allx_typeA__parameterized0 |          0 |          0 |       0 |     0 |    56 |      0 |      0 |    0 |          0 |
+|         xsdb_memory_read_inst                                           |              ltlib_v1_0_4_generic_memrd |         64 |         62 |       0 |     2 |    97 |      0 |      0 |    0 |          0 |
+|   u_ps                                                                  |                              bd_wrapper |        265 |        265 |       0 |     0 |     0 |      0 |      0 |    0 |          0 |
+|     bd_i                                                                |                                      bd |        264 |        264 |       0 |     0 |     0 |      0 |      0 |    0 |          0 |
+|       ps                                                                |                                 bd_ps_0 |        264 |        264 |       0 |     0 |     0 |      0 |      0 |    0 |          0 |
+|         inst                                                            |  zynq_ultra_ps_e_v3_5_9_zynq_ultra_ps_e |        264 |        264 |       0 |     0 |     0 |      0 |      0 |    0 |          0 |
+|   u_vio                                                                 |                                   vio_0 |        141 |        141 |       0 |     0 |   343 |      0 |      0 |    0 |          0 |
+|     inst                                                                |                         vio_v3_0_28_vio |        141 |        141 |       0 |     0 |   343 |      0 |      0 |    0 |          0 |
+|       U_XSDB_SLAVE                                                      |                      xsdbs_v1_0_6_xsdbs |         77 |         77 |       0 |     0 |   161 |      0 |      0 |    0 |          0 |
+|       PROBE_OUT_ALL_INST                                                |               vio_v3_0_28_probe_out_all |         18 |         18 |       0 |     0 |    68 |      0 |      0 |    0 |          0 |
++-------------------------------------------------------------------------+-----------------------------------------+------------+------------+---------+-------+-------+--------+--------+------+------------+
+
+
