@@ -1,0 +1,7 @@
+direction weight even under edge reversal, odd under antipodal inversion
+K=Pi8 D Pi8: full-rank parity exchange; K^2=Pi8/12 for all 20 H6 axes
+Gamma=3K: exact Euclidean Clifford anticommutator, all 400 axis pairs
+B D: even W4 -> conjugate vector sector rank3; golden coefficient conjugate -> native vector sector
+B D: odd W4 -> quintet rank3 per H6 axis, global rank5
+H6 fixed pair sum/difference select bright/dark channels; K couples bright-bright and dark-dark
+PASS: Counter({'Clifford anticommutators': 400, 'rank3 readouts': 40, 'H6 fixed pair selection': 40})
