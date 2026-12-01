@@ -1,0 +1,13 @@
+J0 maps all five + H24 seeds to minus the corresponding - seeds; J0^2=-I.
+All 120 grade-one maps are J0 times half the inverse-pair difference; 30 pure unit maps exchange full carriers.
+perpendicular graph component sizes 30 Counter({6: 5})
+perpendicular graph component sizes 24 Counter({6: 4})
+native left multiplication intersections with full 600-vertex carrier [(600, 30)]
+extra left multiplication intersections with full 600-vertex carrier [(120, 24)]
+Left and right 120-point quaternion groups intersect in 24 (binary tetrahedral subgroup).
+Their pure direction sets intersect in one octahedron (6); union is all 54.
+Four left-only frames and four right-only frames; common frame global on both sides.
+Opposite-side multiplication for each exclusive direction preserves exactly its own 120-point group orbit.
+H6: 20 half-chord directions, radius^2=3/4. H10: 12, radius^2=(3-phi)/4.
+H5 / shadow H10: 12, radius^2=(2+phi)/4; exactly phi times native H10 vectors.
+PASS: dual carrier grade-one/three and perpendicular incidence.
