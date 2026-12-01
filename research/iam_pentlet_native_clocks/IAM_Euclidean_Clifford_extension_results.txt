@@ -1,0 +1,2 @@
+Exact five symmetric Clifford generators: Gamma1..3, P0, J0 P0; fifth equals product of first four.
+All 25 anticommutator identities pass in the original Gram; 5-generator volume is +I.
