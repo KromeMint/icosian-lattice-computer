@@ -1,0 +1,12 @@
+All 240 factor sets are free transitive orbits of relative subgroups in shared H24.
+216 endpoints have exact relative C2, 24 have cyclic H6.
+Distinct subgroup / endpoint counts: Counter({(6, 6): 4, (2, 216): 1})
+All relative subgroups centralize the associated endpoint.
+Each exceptional 6-endpoint cell is one H6 coset along its common centralizer axis.
+Four distinct H6 subgroups occur, six endpoints per subgroup.
+Relative factor inner products (divide by 16): [((2, (-16, 0)), 432), ((2, (16, 0)), 432), ((6, (-16, 0)), 144), ((6, (-8, 0)), 288), ((6, (8, 0)), 288), ((6, (16, 0)), 144)]
+Equal paired-sign averaging: all first moments zero.
+Twofold: each leg covariance rank 1, eigenvalues (1,0,0).
+Sixfold: each leg covariance exactly half the projector perpendicular to Im(endpoint), eigenvalues (1/2,1/2,0).
+Both cases: antisymmetric cross correlation survives, precisely the endpoint imaginary part.
+PASS: factorization holonomy and balanced response.
