@@ -1,0 +1,10 @@
+two consecutive outer shadow chords give inner edges s*p*h -> s*p*h^2 -> s*p*h^3
+17280 cross-scale signed slice-pair lag recoveries pass at all six slices
+24000 bilateral lag selections use reconstructed scale-neighbor diamonds, no previous sample
+4320 exact signed clock/scale commutator compositions; radial factor cancels
+all 720 scale direction/H6 arm combinations: Counter({(1, 5): 120, (1, 3): 120, (2, 3): 120, (2, 5): 120, (3, 3): 120, (3, 5): 120})
+second nested commutator projective order: Counter({(1, 5, 3): 120, (1, 3, 2): 120, (2, 3, 2): 120, (2, 5, 3): 120, (3, 3, 2): 120, (3, 5, 3): 120})
+commutator tower transients and terminal order-four triples: Counter({(1, (5, 5, 3)): 120, (1, (5, 3)): 120, (2, (5, 3)): 120, (2, (5, 5, 3)): 120, (3, (5, 3)): 120, (3, (5, 5, 3)): 120}) Counter({(1, (3, 9)): 20, (2, (3, 9)): 20, (3, (3, 9)): 20})
+each H6 axis normalizes two terminal Q8 carriers; each extends to H24; intersection is its H6
+reversing scale direction conjugates the inverse first commutator; projective order preserved
+PASS: cross-scale lag reconstruction and geometric commutator hierarchy, independent of epsilon.
