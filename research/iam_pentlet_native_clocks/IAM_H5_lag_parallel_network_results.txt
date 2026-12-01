@@ -1,0 +1,9 @@
+all 480 nonzero H5 phase networks: one 5-cycle plus five 3-node feeding chains
+odd/even H5 phases choose antipodal ring poles; orientation given by conjugation by ring direction
+no mutual two-cycle; incoming counts 0:5, 1:10, 2:5
+old-slice simultaneous update: invertible via chain unwind and 5-ring alternating sum
+fixed phase operator exact order 120 over F3
+native 1,2,3,4 and shadow 3,1,4,2 words: distinct affine maps, exact order 26 at every source
+phase boundaries give no unique mask; identity hold is an explicit provisional rule
+H30 covariance holds for all networks; no arbitrary serialization of isolated gates
+PASS: Counter({'inverse basis checks': 4800, 'phase networks': 480, 'phase word comparisons': 120})
