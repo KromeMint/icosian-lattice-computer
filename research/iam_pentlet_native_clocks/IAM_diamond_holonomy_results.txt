@@ -1,0 +1,63 @@
+identity 120 g5,g6: 2 88
+g5 orbits 24 stride dots [(1, Counter({(0, -2): 120})), (2, Counter({(-2, 2): 120}))]
+g6 orbits 20 stride dots [(1, Counter({(2, 0): 120})), (2, Counter({(-2, 0): 120})), (3, Counter({(-4, 0): 120}))]
+tick orbits 4 stride dots [(1, Counter({(0, -2): 30, (-2, 0): 30, (2, -2): 30, (0, 0): 30})), (2, Counter({(2, 0): 30, (0, 0): 30, (2, -2): 30, (0, -2): 30})), (3, Counter({(2, -2): 120})), (4, Counter({(0, 0): 30, (-2, 2): 30, (2, 0): 30, (0, 2): 30})), (5, Counter({(2, 0): 120})), (6, Counter({(0, -2): 120})), (7, Counter({(0, 2): 30, (-2, 2): 30, (0, 0): 30, (-2, 0): 30})), (8, Counter({(0, -2): 30, (2, -2): 30, (0, 0): 30, (2, 0): 30})), (9, Counter({(0, 2): 120})), (10, Counter({(-2, 0): 120})), (11, Counter({(0, 0): 30, (2, -2): 30, (-2, 0): 30, (0, -2): 30})), (12, Counter({(-2, 2): 120})), (13, Counter({(-2, 0): 30, (0, 0): 30, (-2, 2): 30, (0, 2): 30})), (14, Counter({(0, 2): 30, (2, 0): 30, (-2, 2): 30, (0, 0): 30})), (15, Counter({(-4, 0): 120}))]
+
+MODE native
+g5 edge offsets Counter({'cross': 1440})
+g6 edge offsets Counter({'cross': 1440})
+tick edge offsets Counter({'cross': 960, 21: 120, 9: 120, 14: 30, 7: 30, 23: 30, 16: 30, 4: 30, 13: 30, 26: 30, 17: 30})
+path counts Counter({12: 120})
+per path same clock steps Counter({1: 1200, 5: 240})
+per source same clock path cnt Counter({2: 120})
+path clock footprint Counter({3: 1200, 1: 240})
+clock relative strings Counter({('A', 'A', 'A', 'A', 'A', 'A'): 240, ('A', 'B', 'C', 'B', 'A', 'A'): 240, ('A', 'A', 'B', 'C', 'B', 'A'): 240, ('A', 'B', 'C', 'C', 'B', 'A'): 240, ('A', 'B', 'B', 'A', 'C', 'A'): 240, ('A', 'B', 'A', 'C', 'C', 'A'): 240})
+per path orbit counts Counter({(3, 6, 5): 1200, (1, 2, 5): 240})
+74->47 paths [((74, 33, 12, 6, 16, 47), 'AAAAAA'), ((74, 66, 58, 50, 46, 47), 'ACDCAA'), ((74, 70, 62, 53, 49, 47), 'ABDDBA'), ((74, 72, 68, 59, 51, 47), 'ABDDBA'), ((74, 105, 115, 109, 88, 47), 'AAAAAA'), ((74, 43, 23, 17, 34, 47), 'ACDCAA'), ((74, 75, 71, 63, 55, 47), 'AACDCA'), ((74, 45, 30, 24, 36, 47), 'AABCBA'), ((74, 107, 118, 112, 90, 47), 'AABCBA'), ((74, 85, 97, 91, 76, 47), 'ABCBAA'), ((74, 87, 104, 98, 78, 47), 'AACDCA'), ((74, 31, 9, 3, 14, 47), 'ABCBAA')]
+
+MODE shadow
+g5 edge offsets Counter({'cross': 1440})
+g6 edge offsets Counter({'cross': 1440})
+tick edge offsets Counter({'cross': 960, 3: 120, 27: 120, 11: 30, 19: 30, 8: 30, 22: 30, 2: 30, 28: 30, 1: 30, 29: 30})
+path counts Counter({12: 120})
+per path same clock steps Counter({1: 1200, 5: 240})
+per source same clock path cnt Counter({2: 120})
+path clock footprint Counter({3: 1200, 1: 240})
+clock relative strings Counter({('A', 'A', 'A', 'A', 'A', 'A'): 240, ('A', 'B', 'B', 'A', 'C', 'A'): 240, ('A', 'B', 'A', 'C', 'C', 'A'): 240, ('A', 'B', 'C', 'C', 'B', 'A'): 240, ('A', 'A', 'B', 'C', 'B', 'A'): 240, ('A', 'B', 'C', 'B', 'A', 'A'): 240})
+per path orbit counts Counter({(3, 6, 5): 1200, (1, 2, 5): 240})
+74->47 paths [((74, 98, 34, 43, 104, 47), 'ADACCA'), ((74, 3, 90, 107, 9, 47), 'ABBACA'), ((74, 6, 88, 105, 12, 47), 'AAAAAA'), ((74, 91, 36, 45, 97, 47), 'ABBACA'), ((74, 109, 16, 33, 115, 47), 'AAAAAA'), ((74, 112, 14, 31, 118, 47), 'ACABBA'), ((74, 17, 78, 87, 23, 47), 'ACCADA'), ((74, 50, 55, 75, 58, 47), 'ACCADA'), ((74, 53, 51, 72, 62, 47), 'ADBBDA'), ((74, 24, 76, 85, 30, 47), 'ACABBA'), ((74, 59, 49, 70, 68, 47), 'ADBBDA'), ((74, 63, 46, 66, 71, 47), 'ADACCA')]
+
+DECAGON GEOMETRY
+distinct decagons 72
+decagons per node Counter({6: 120})
+decagon orbit footprint H30,H5,H6 Counter({(3, 10, 5): 60, (1, 2, 5): 12})
+H30 split [(1, 3), (2, 3), (3, 3), (4, 3)]
+H5 entire pentagon incidence Counter({1: 24})
+H6 decagon intersects 0,1... nodes Counter({0: 1080, 2: 360})
+g5 action decagon invariant 72 fixed 12
+decagon action orbits Counter({1: 12, 5: 12})
+g6 action decagon invariant 72 fixed 0
+decagon action orbits Counter({3: 24})
+tick action decagon invariant 72 fixed 0
+decagon action orbits Counter({3: 4, 15: 4})
+pair footprint counts per source
+Counter({(2, 2, 4, 4): 120})
+74 clock footprints Counter({'ACD': 4, 'ABC': 4, 'A': 2, 'ABD': 2})
+ROM left-right [('g5', True, False), ('g6', True, False)]
+H30 exact factorization C(q)=g5*q*g6; C^3 decagon; C^9 native C^3 shadow
+native each directed edge exactly once at each tick boundary across all 120 directed antipodal diamonds
+shadow each directed edge exactly once at each tick boundary across all 120 directed antipodal diamonds
+
+PHASE MASK TO DIAMOND CHANNELS
+phase axis count Counter({4: 30})
+channel membership frequency Counter({10: 12})
+3600 source/mask combinations: 4 separate axis channels; 20 masks include one same-clock lane, 10 include none per source
+H5/H6 left loops preserve right direction; H30 cycles it by g6 inverse conjugation
+right direction H30 conjugation orbits [[108, 109, 110], [111, 112, 114], [113, 115, 116], [117, 118, 119]]
+phase masks by H30 direction-orbit coverage Counter({(0, 1, 1, 2): 18, (0, 0, 1, 3): 6, (1, 1, 1, 1): 6})
+fixed global g6: transversal masks 6 disjoint triples 2
+H5 conjugation right-direction ring sizes [1, 1, 5, 5]
+
+C4 reflection and inactive lanes
+reflection-fixed axes = both inactive phase axes Counter({(2, 2, 2): 30})
+PASS: all exact antipodal diamond, holonomy, phase-mask and C4 incidence assertions
