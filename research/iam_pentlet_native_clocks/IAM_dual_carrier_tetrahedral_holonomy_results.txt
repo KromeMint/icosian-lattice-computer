@@ -1,0 +1,10 @@
+Coherently oriented H6 axes form a regular tetrahedron: squared norms 3/4, off-diagonal dot -1/4, sum zero.
+Four balanced H6 plane projectors sum to (4/3)I.
+Distinct pairs: trace(Qi Qj)=5/18; squared Frobenius commutator norm=1/81.
+Distinct triples: trace(Qi Qj Qk)=5/108; nonzero reversal-skew numerator norm census (denominator 24^6): Counter({(1245184, 0): 24})
+Each distinct triple of oriented H6 axes has grade-three volume +/-J0/2.
+Eight H6 face triples: shadow/native grade-three volume ratio phi^3; signed native coefficient census: Counter({(1, -1, 4): 6, (-1, 1, 4): 2})
+Actual H30 tick acts on four H6 coset partitions by permutation: [3, 0, 2, 1] fixed: [2]
+One aligned family has 20 within-clock fibers; three cycling families each have 20 fibers with 2+2+2 footprint, omitting each clock five times.
+Tick^5 advances a six-cycle on each aligned H6 fiber; partition label return for nonaligned families is tick^3.
+PASS: tetrahedral H6 coupling, cubic response, and H30 incidence.
