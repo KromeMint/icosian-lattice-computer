@@ -1,0 +1,15 @@
+LR, RL cardinalities, intersection: 600 600 216
+576 mixed exclusive products: forward LR all in carrier, bare reversed RL and same-side commutators all outside.
+Mixed endpoint multiplicity: [(2, 216), (6, 24)] unique: 240
+Mixed dot limbs (divide by 16): [((-12, 0), 24), ((-12, 4), 24), ((-8, -4), 24), ((-8, 4), 48), ((-8, 12), 24), ((-4, -4), 48), ((-4, 0), 72), ((-4, 12), 24), ((4, -12), 24), ((4, 0), 72), ((4, 4), 48), ((8, -12), 24), ((8, -4), 48), ((8, 4), 24), ((12, -4), 24), ((12, 0), 24)]
+14400 mixed spin pairs commute; their two grade-one parity flips compose to -UV in either order.
+5 x 5 left/right orbit grid: each of 25 intersections contains 24 vertices.
+Mixed endpoint counts per 24-vertex cell: Counter({18: 12, 0: 9, 6: 4})
+Cell endpoint multiplicity profiles: Counter({((2, 18),): 12, (): 9, ((6, 6),): 4})
+Inverse-overlap counts per cell: Counter({0: 16, 24: 9})
+Orbit row/column profiles: Counter({(0, 6, 18, 18, 18): 4, (0, 0, 0, 0, 0): 1})
+Orbit row/column profiles: Counter({(0, 6, 18, 18, 18): 4, (0, 0, 0, 0, 0): 1})
+The four six-endpoint cells form a matching across exclusive rows and columns.
+900 mixed pure pairs: two sign inversions cancel; single inversion gives antipode.
+Common axis left/right coincidence counts: Counter({4: 6})
+PASS: dual-carrier mixed-frame incidence and commuting transport.
