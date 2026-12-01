@@ -1,0 +1,8 @@
+20 H6 oriented generators biject onto 20 triangular faces of the native direction icosahedron
+all 60 cyclic factorizations ab=bc=ca=g; conjugation by g cycles the factors
+each of 30 phase masks contains two H6 faces; each of 20 faces belongs to three masks
+all 2400 source/generator pairs: Counter({'flat_identity': 7200, 'curved_nonidentity': 7200, 'noncommuting_triplet': 2400})
+minimal-plane loop spin scalar (8+11phi)/(10phi^2); tangent rotation degrees: 19.598452742593295
+F22.1 generator 90 oriented bridge triple [108, 110, 112]
+F22.1 generator 105 oriented bridge triple [115, 117, 119]
+PASS: native cyclic bridge factorization, phase-mask incidence, flat vs curved loop transport.
