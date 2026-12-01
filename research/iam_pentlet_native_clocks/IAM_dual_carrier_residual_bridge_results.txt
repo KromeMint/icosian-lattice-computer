@@ -1,0 +1,25 @@
+40 planar components -> 30 hinge coordinates; residual rank 8, flux rank 11, joint rank 19; readouts orthogonal.
+Normalized residual readout Gram: eigenvalue 1/2 on + parity rank 4, 1/6 on - parity rank 4.
+Natural polar antipodal inversion exchanges parity convention: D J=-A0 D.
+A : residual readout not closed; flux coupling and compressed residual ranks 8.
+B : residual readout not closed; flux coupling and compressed residual ranks 8.
+native : residual readout not closed; flux coupling and compressed residual ranks 8.
+shadow : residual readout not closed; flux coupling and compressed residual ranks 8.
+shadow reversal difference : residual readout not closed; flux coupling and compressed residual ranks 8.
+native-shadow difference : residual readout not closed; flux coupling and compressed residual ranks 8.
+compressed native-shadow trace coefficients total [(3, (Fraction(-19, 162), Fraction(-23, 324))), (4, (Fraction(7, 36), Fraction(0, 1))), (5, (Fraction(-271, 11664), Fraction(-187, 11664)))]
+compressed native-shadow trace coefficients + [(3, (Fraction(-11, 72), Fraction(0, 1))), (4, (Fraction(5, 48), Fraction(1, 432))), (5, (Fraction(-125, 3888), Fraction(-7, 7776)))]
+compressed native-shadow trace coefficients - [(3, (Fraction(23, 648), Fraction(-23, 324))), (4, (Fraction(13, 144), Fraction(-1, 432))), (5, (Fraction(13, 1458), Fraction(-353, 23328)))]
+A parity-mixing ranks +<- -, -<- +: 4 4
+B parity-mixing ranks +<- -, -<- +: 4 4
+native parity-mixing ranks +<- -, -<- +: 4 4
+shadow parity-mixing ranks +<- -, -<- +: 4 4
+shadow reversal difference parity-mixing ranks +<- -, -<- +: 4 4
+native-shadow difference parity-mixing ranks +<- -, -<- +: 4 4
+native successive full-block planar observation rank lower bounds: [8, 16, 24, 32, 32, 32, 32, 32]
+shadow successive full-block planar observation rank lower bounds: [8, 16, 24, 32, 32, 32, 32, 32]
+native within-pentlet observation start 0 planar rank lower bounds: [8, 16, 24, 32, 32]
+native within-pentlet observation start 1 planar rank lower bounds: [8, 16, 24, 32, 32]
+shadow within-pentlet observation start 0 planar rank lower bounds: [8, 16, 24, 32, 32]
+shadow within-pentlet observation start 1 planar rank lower bounds: [8, 16, 24, 32, 32]
+PASS: exact hinge bridge, parity Gram, residual leakage and compressed response.
