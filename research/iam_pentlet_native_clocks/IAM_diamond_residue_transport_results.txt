@@ -1,0 +1,10 @@
+6-lane native/shadow common-input transport: Counter({('native', 'interior'): 480, ('shadow', 'interior'): 480, ('native', 'endpoint'): 120, ('shadow', 'endpoint'): 120})
+all 240 mode/mask/residue-polarity schedules pass, each 5 ticks
+all 120 canonical source addresses per mask share same right-lane law (verified by prior 3600 incidence checks)
+native projective conjugations: 60 all det +1; completed phase maps: 30 all det +1
+native frame transfer determinant signature Counter({(1, -1, 1, -1, 1): 30})
+shadow frame transfer determinant signature Counter({(-1, -1, 1, -1, -1): 30})
+positive primitive count 120 positive products <=2 7200
+native bounded synthesis lengths (None = not found) [Counter({1: 30}), Counter({None: 30}), Counter({None: 30}), Counter({None: 30}), Counter({1: 30})]
+shadow bounded synthesis lengths (None = not found) [Counter({None: 30}), Counter({None: 30}), Counter({2: 30}), Counter({None: 30}), Counter({None: 30})]
+PASS: scalar-local transport, native/shadow residue closure, endpoint branch read and determinant obstruction
