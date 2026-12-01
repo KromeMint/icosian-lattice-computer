@@ -1,0 +1,9 @@
+golden-conjugate native lift F=sigma(h)^7: F^2=antipodal, F^4=identity
+F exchanges adjacency and nonantipodal nonadjacency; preserves even sector, swaps odd eigenvalues
+phi^-2*(5+sqrt5)=5-sqrt5; area scaling compensation is conditional, not a flux law
+F intertwines all 120 native conjugations with their golden-conjugate action
+30 native edges map bijectively to 30 opposite-vertex two-hop pentlet masks
+symmetric path transport M: B*M=P*B; det(2M)=2^22; rank 30 real and ternary
+real M^4 has eigenvalues 1 (22 modes), 1/16 (8 circulation modes); exact polynomial verified
+ternary M exact order 12; flux exact order 4; N=M^4-I rank 8, N^2=0 and B*N=0
+PASS: geometric sector exchange, reversible edge translation and flux-invisible residual.
