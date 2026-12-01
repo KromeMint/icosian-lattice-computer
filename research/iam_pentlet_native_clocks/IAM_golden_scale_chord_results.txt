@@ -1,0 +1,16 @@
+g5 commutes with all 1440 directed chord-to-edge correspondences
+g6 commutes with all 1440 directed chord-to-edge correspondences
+tick commutes with all 1440 directed chord-to-edge correspondences
+1440 directed shadow chords -> 1440 directed native inner edges, bijectively
+entry/exit/native-inner angles (doubled-limb dot pairs): Counter({((0, 2), (-2, 2), (0, 2)): 1440})
+each outer source meets 12 inner nodes at 36 degrees and 12 at 72 degrees
+g5 scaled carrier native routes per clock step Counter({(4, 1): 120})
+g6 scaled carrier native routes per clock step Counter({(2, 3): 120})
+tick scaled carrier native routes per clock step Counter({(4, 1): 30, (4, 27): 30, (3, 1): 30, (3, 8): 30})
+H6 golden-helix scale step: 20 generators x 120 sources, three paths each: Counter({3: 2400})
+F22.1 g6 address 90 inward inverse 105
+direct 36-degree scale spiral: five steps -> -phi^-5 q; ten -> phi^-10 q
+direct 72-degree scale spiral: five steps -> phi^-5 q
+F22.1 inward 60-degree: three steps -> -phi^-3 q; six -> phi^-6 q
+F22.1 adjacent-copy packing condition: phi^-1, phi^-2 fail; phi^-3 passes: [False, False, True]
+PASS: shadow subdivision supplies the complete native inner carrier and exact golden cross-scale links.
