@@ -1,0 +1,10 @@
+bilateral unique selector: Counter({(1, 2): 1200, (2, 1): 1200}) all 2400 consistent under endpoint reversal, H30 and former tie rule
+scores are equally spaced; center -phi^2/2; gaps phi^-2/2 and phi^-1/2: Counter({(4, -2): 1200, (-2, 2): 1200})
+gap class from relative H5/H6 dot limbs: Counter({((4, -2), (0, 0)): 600, ((-2, 2), (2, -2)): 600, ((-2, 2), (-2, 0)): 600, ((4, -2), (0, -2)): 600})
+H5 strides 0 and 5: all three scores equal phi
+H5 stride 1,3 preserve all ranks; 2,4 reverse all ranks: Counter({1: 2400, 2: 2400, 3: 2400, 4: 2400})
+forward + backward score constant -phi^2 on all three junctions in every case
+normalized golden conjugation preserves/reverses ranks: Counter({'preserved': 1200, 'reversed': 1200})
+conjugate gap class phi^-2/2 preserves; phi^-1/2 reverses
+H5 witness recoverable at either endpoint from observed C and right H6 step
+PASS: bilateral geometry selects uniquely given directed references; static time-symmetrized score cannot select.
