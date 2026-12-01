@@ -1,0 +1,71 @@
+{
+  "canonicalSigmaMatches": 24,
+  "correctedSigmaProductChecks": 14400,
+  "shadowAxisPermutation": [
+    2,
+    1,
+    5,
+    6,
+    3,
+    4
+  ],
+  "shadowDet": -1,
+  "involution": true,
+  "oldPrimitiveCount": 180,
+  "oldWordsNative": [
+    1,
+    null,
+    null,
+    null,
+    1
+  ],
+  "oldWordsShadow": [
+    null,
+    null,
+    2,
+    null,
+    null
+  ],
+  "nativeMaskPairDots": {
+    "0,2": 5,
+    "2,0": 1
+  },
+  "dualMaskPairDots": {
+    "2,0": 5,
+    "0,2": 1
+  },
+  "dualMaskCount": 30,
+  "dualSliceRankDetCompletedDetRootCount": {
+    "1": {
+      "4,0,-1,10": 30
+    },
+    "2": {
+      "5,4,1,6": 30
+    },
+    "3": {
+      "5,4,1,6": 30
+    },
+    "4": {
+      "4,0,-1,10": 30
+    }
+  },
+  "dualCovariantSliceTests": 120,
+  "expandedPrimitives": 240,
+  "expandedWordsNative": [
+    1,
+    4,
+    4,
+    4,
+    1
+  ],
+  "expandedWordsShadow": [
+    3,
+    4,
+    2,
+    4,
+    3
+  ],
+  "expandedPairProductCount": 35880,
+  "reconstructedTransfers": 300
+}
+PASS: corrected shadow automorphism, dual far-chord phase covariance, unimodular completion and exact bounded synthesis of 300 transfers.
