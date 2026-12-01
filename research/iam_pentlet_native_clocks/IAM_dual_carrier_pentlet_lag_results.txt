@@ -1,0 +1,9 @@
+20 oriented H6 faces project to ten unordered H24 pairs; each adjacent face moves to a disjoint pair (Petersen quotient).
+Actual adjacent H6 tensors: trace(Qg QG)=7/18; squared commutator norm=5/162.
+Five-step selected-edge endpoint census across 120 sources x 5 H24 families: [(('native', 0, 7), 600), (('shadow', 2, 6), 600)]
+Visit histories relative to starting H24: [(('native', (False, False, False, False, False)), 600), (('native', (False, True, False, True, False)), 4200), (('shadow', (False, False, False, True, False)), 1200), (('shadow', (False, False, True, False, True)), 1200), (('shadow', (False, True, False, False, False)), 600), (('shadow', (False, True, False, True, False)), 1800)]
+Five destination balanced projectors: noncommuting reversal diagnostic: [(('native', False), 4800), (('shadow', True), 4800)]
+Axis word palindrome census: [(('native', True), 4800), (('shadow', False), 4800)]
+Order-sensitive coefficients of product (I+epsilon*Q): [(('native', ()), 4800), (('shadow', (2, 3, 4, 5)), 4800)]
+Equal epsilon=1/10 diagnostic: reversal asymmetry census: [(('native', False), 4800), (('shadow', True), 4800)]
+PASS: boundary-completed pentlet selector connected to H24 incidence and balanced face tensors.
