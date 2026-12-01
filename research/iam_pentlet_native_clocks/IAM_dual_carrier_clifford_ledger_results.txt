@@ -1,0 +1,8 @@
+Hidden: P and JP/sqrt(3) are symmetric Euclidean Clifford generators, square +I and anticommute on the plane; preserve hidden 8.
+Their product P JP/sqrt(3)=-J/sqrt(3) squares -I. Verified Cl(2,0), not an asserted third generator.
+Residual K vs prior J0 parity weighting (sign,+,-): [(-1, 1, 3)]
+Observed residual: previous Cl(3,0) Gamma basis and pseudoscalar J0 reverified.
+Hidden stabilizer exactly order 20, the native H5 normalizer (Dic5); six conjugate charts.
+Six hidden charts pairwise direct-sum rank census modulo 101: Counter({16: 15})
+Joint span of six hidden charts modulo 101: 32
+PASS: Euclidean Clifford ledger, residual comparison, and hidden chart stabilizer.
