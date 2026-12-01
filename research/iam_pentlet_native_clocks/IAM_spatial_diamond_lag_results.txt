@@ -1,0 +1,8 @@
+17280 simultaneous-neighbor predecessor checks (120 sources x 12 directions x 2 strides x 6 slices)
+all 17280 pairs also recover current H5 witness from two unlabelled signed slices and a directed source edge
+5760 start/arrival checks; current witness equals source but directed spatial neighbor recovers predecessor
+opposite directed neighbor recovers successor instead; sign/direction cannot be discarded
+projective slice k and 5-k supports coincide; phase cannot be read from unlabelled support alone
+all checks covariant under actual H30 frame transport
+24000 bilateral lag selections reconstructed from simultaneous spatial neighbors; all reproduce completed phase word
+PASS: no stored previous witness given simultaneous signed slices and an oriented one-step neighbor.
