@@ -1,0 +1,10 @@
+all 120 ordered distinct-axis direction pairs: five distinct projective relative signatures
+all 8 consecutive-slice distance-profile classes ambiguous for residue selection
+oriented two-lane readout checks (both pair orders): 432000 Counter({('native', 1): 43200, ('native', 2): 43200, ('native', 3): 43200, ('native', 4): 43200, ('native', 5): 43200, ('shadow', 1): 43200, ('shadow', 2): 43200, ('shadow', 3): 43200, ('shadow', 4): 43200, ('shadow', 5): 43200})
+phase family from local orientation: Counter({('native', 1, 'near'): 3600, ('native', 2, 'dual'): 3600, ('native', 3, 'dual'): 3600, ('native', 4, 'near'): 3600, ('native', 5, 'arrival'): 3600, ('shadow', 1, 'dual'): 3600, ('shadow', 2, 'near'): 3600, ('shadow', 3, 'near'): 3600, ('shadow', 4, 'dual'): 3600, ('shadow', 5, 'arrival'): 3600})
+residue polarity choices: 115200 Counter({('native', 1): 14400, ('native', 2): 14400, ('native', 3): 14400, ('native', 4): 14400, ('shadow', 1): 14400, ('shadow', 2): 14400, ('shadow', 3): 14400, ('shadow', 4): 14400})
+PASS: source-free local recognition of phase, residue and arrival on all 240 directed antipodal carrier diamonds and 30 masks.
+source-free two-sided relative holonomies Counter({(1, 5): 120, (3, 5): 120})
+relative clock scalar fingerprints by direction-pair dot: Counter({((0, 2), ((4, 0), (0, 2), (2, 0), (2, 0), (0, 2))): 60, ((2, 0), ((4, 0), (2, 0), (2, -2), (2, -2), (2, 0))): 60})
+single-lane no-go: an incoming edge (u,u*g) translates to (p,p*g) at any tick, so one edge alone cannot distinguish position.
+PASS: two-sided relation advances by its native direction pair and closes at five; no absolute address register needed.
