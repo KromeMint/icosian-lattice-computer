@@ -1,0 +1,361 @@
+{
+  "totals": {
+    "pairs": 14400,
+    "has2": 14400,
+    "has4": 14400,
+    "common": 14280,
+    "hasOuter2": 5400,
+    "hasOuter4": 0,
+    "antipodeQcommon": 12840,
+    "antipodeQsameSix": 6840,
+    "commonSix": 6840,
+    "zeroBoth": 0,
+    "nonempty": 14400
+  },
+  "classes": [
+    {
+      "d": "4,0",
+      "example": [
+        1,
+        1
+      ],
+      "variants": [
+        {
+          "i2": 75,
+          "i4": 63,
+          "shared": 63,
+          "o2": 0,
+          "o4": 0,
+          "max2": 12,
+          "max4": 12,
+          "antipodeQ2": 12,
+          "antipodeQ4": 12,
+          "antipodeP2": 12,
+          "antipodeP4": 12,
+          "q2": 0,
+          "q4": 0,
+          "p2": 0,
+          "p4": 0,
+          "commonSameSix": 13,
+          "pairs": 120
+        }
+      ]
+    },
+    {
+      "d": "0,2",
+      "example": [
+        1,
+        2
+      ],
+      "variants": [
+        {
+          "i2": 75,
+          "i4": 48,
+          "shared": 42,
+          "o2": 0,
+          "o4": 0,
+          "max2": 12,
+          "max4": 6,
+          "antipodeQ2": 6,
+          "antipodeQ4": 6,
+          "antipodeP2": 6,
+          "antipodeP4": 1,
+          "q2": 1,
+          "q4": 0,
+          "p2": 0,
+          "p4": 1,
+          "commonSameSix": 2,
+          "pairs": 1440
+        }
+      ]
+    },
+    {
+      "d": "2,0",
+      "example": [
+        1,
+        14
+      ],
+      "variants": [
+        {
+          "i2": 91,
+          "i4": 60,
+          "shared": 60,
+          "o2": 0,
+          "o4": 0,
+          "max2": 10,
+          "max4": 9,
+          "antipodeQ2": 9,
+          "antipodeQ4": 9,
+          "antipodeP2": 9,
+          "antipodeP4": 3,
+          "q2": 0,
+          "q4": 0,
+          "p2": 0,
+          "p4": 0,
+          "commonSameSix": 7,
+          "pairs": 2400
+        }
+      ]
+    },
+    {
+      "d": "-2,2",
+      "example": [
+        1,
+        34
+      ],
+      "variants": [
+        {
+          "i2": 49,
+          "i4": 22,
+          "shared": 10,
+          "o2": 0,
+          "o4": 0,
+          "max2": 6,
+          "max4": 6,
+          "antipodeQ2": 1,
+          "antipodeQ4": 6,
+          "antipodeP2": 6,
+          "antipodeP4": 0,
+          "q2": 5,
+          "q4": 0,
+          "p2": 0,
+          "p4": 6,
+          "commonSameSix": 0,
+          "pairs": 1440
+        }
+      ]
+    },
+    {
+      "d": "0,0",
+      "example": [
+        1,
+        46
+      ],
+      "variants": [
+        {
+          "i2": 86,
+          "i4": 50,
+          "shared": 48,
+          "o2": 0,
+          "o4": 0,
+          "max2": 9,
+          "max4": 8,
+          "antipodeQ2": 4,
+          "antipodeQ4": 8,
+          "antipodeP2": 8,
+          "antipodeP4": 2,
+          "q2": 0,
+          "q4": 0,
+          "p2": 0,
+          "p4": 0,
+          "commonSameSix": 0,
+          "pairs": 3600
+        }
+      ]
+    },
+    {
+      "d": "2,-2",
+      "example": [
+        1,
+        76
+      ],
+      "variants": [
+        {
+          "i2": 86,
+          "i4": 63,
+          "shared": 63,
+          "o2": 1,
+          "o4": 0,
+          "max2": 12,
+          "max4": 12,
+          "antipodeQ2": 12,
+          "antipodeQ4": 12,
+          "antipodeP2": 12,
+          "antipodeP4": 6,
+          "q2": 0,
+          "q4": 0,
+          "p2": 0,
+          "p4": 0,
+          "commonSameSix": 13,
+          "pairs": 1440
+        }
+      ]
+    },
+    {
+      "d": "-2,0",
+      "example": [
+        1,
+        88
+      ],
+      "variants": [
+        {
+          "i2": 70,
+          "i4": 42,
+          "shared": 35,
+          "o2": 3,
+          "o4": 0,
+          "max2": 9,
+          "max4": 9,
+          "antipodeQ2": 3,
+          "antipodeQ4": 9,
+          "antipodeP2": 9,
+          "antipodeP4": 0,
+          "q2": 3,
+          "q4": 0,
+          "p2": 0,
+          "p4": 3,
+          "commonSameSix": 0,
+          "pairs": 2400
+        }
+      ]
+    },
+    {
+      "d": "0,-2",
+      "example": [
+        1,
+        108
+      ],
+      "variants": [
+        {
+          "i2": 75,
+          "i4": 53,
+          "shared": 53,
+          "o2": 5,
+          "o4": 0,
+          "max2": 12,
+          "max4": 11,
+          "antipodeQ2": 6,
+          "antipodeQ4": 11,
+          "antipodeP2": 11,
+          "antipodeP4": 1,
+          "q2": 0,
+          "q4": 0,
+          "p2": 0,
+          "p4": 0,
+          "commonSameSix": 3,
+          "pairs": 1440
+        }
+      ]
+    },
+    {
+      "d": "-4,0",
+      "example": [
+        1,
+        120
+      ],
+      "variants": [
+        {
+          "i2": 1,
+          "i4": 1,
+          "shared": 0,
+          "o2": 12,
+          "o4": 0,
+          "max2": 12,
+          "max4": 12,
+          "antipodeQ2": 0,
+          "antipodeQ4": 12,
+          "antipodeP2": 12,
+          "antipodeP4": 0,
+          "q2": 12,
+          "q4": 0,
+          "p2": 0,
+          "p4": 12,
+          "commonSameSix": 0,
+          "pairs": 120
+        }
+      ]
+    }
+  ]
+}
+{
+  "linearTemporal": {
+    "hasBoth": 14400,
+    "sharedBoth": 14280,
+    "aqBoth": 12840,
+    "sixBoth": 6840
+  },
+  "classes": [
+    {
+      "d": "4,0",
+      "values": [
+        [
+          "75,63,63,12,12,1",
+          120
+        ]
+      ]
+    },
+    {
+      "d": "0,2",
+      "values": [
+        [
+          "70,48,42,6,6,1",
+          1440
+        ]
+      ]
+    },
+    {
+      "d": "2,0",
+      "values": [
+        [
+          "88,60,60,9,9,1",
+          2400
+        ]
+      ]
+    },
+    {
+      "d": "-2,2",
+      "values": [
+        [
+          "39,22,5,1,6,0",
+          1440
+        ]
+      ]
+    },
+    {
+      "d": "0,0",
+      "values": [
+        [
+          "80,50,48,4,8,0",
+          3600
+        ]
+      ]
+    },
+    {
+      "d": "2,-2",
+      "values": [
+        [
+          "86,63,63,12,12,1",
+          1440
+        ]
+      ]
+    },
+    {
+      "d": "-2,0",
+      "values": [
+        [
+          "64,42,35,3,9,0",
+          2400
+        ]
+      ]
+    },
+    {
+      "d": "0,-2",
+      "values": [
+        [
+          "75,53,53,6,11,1",
+          1440
+        ]
+      ]
+    },
+    {
+      "d": "-4,0",
+      "values": [
+        [
+          "1,1,0,0,12,0",
+          120
+        ]
+      ]
+    }
+  ]
+}
+PASS: exact global 14,400-pair spatial and linear-interpolated temporal junction census.
