@@ -36,3 +36,11 @@ References: IAM_dual_carrier_perpendicular_readout_verify.py, IAM_dual_carrier_c
 - Hidden kernel is invariant under both phase increments and J; it is not exposed by either residual readout. Paired hinge readouts expose all eight; paired flux readouts expose all eight after one A or B interval.
 - The collective response is a chosen equal-weight diagnostic, not a derivation of the complete scale-dependent frustration law.
 - Native group action, phase ordering, orientation reversal, and Clifford grade/parity are distinct operations. Do not identify them without a verified intertwiner.
+
+## C5. Hidden chart symmetry
+Reference: IAM_dual_carrier_clifford_ledger_verify.py.
+- The exact stabilizer of the hidden eight under native quaternion conjugation has order 20: the normalizer of the selected H5 subgroup (Dic5).
+- Six conjugate hidden charts therefore occur, indexed by the six unoriented native H5 axes. These charts are not assumed to be six independent stores.
+- All 15 pairs have rank 16 when concatenated (certified by a nonzero modular minor; rank cap 16). Every pair intersects only at zero.
+- Their joint span has rank at least 32 by the modular test. Each chart lies in the 32-dimensional planar kernel of the instantaneous C readout, since C is conjugation-covariant. Hence the full span is exactly that kernel.
+- The local Cl(2,0) pair is preserved under conjugation and applies to every chart; the full Cl(3,0) basis of the original H24 residual has not been shown to restrict to a hidden chart.
