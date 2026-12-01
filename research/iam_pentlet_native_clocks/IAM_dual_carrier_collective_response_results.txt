@@ -1,0 +1,14 @@
+All 120 source phase pairs conjugate simultaneously; spectrum and ranks chart-independent.
+20 axial linear invariants, 40-dimensional response planes; each phase update rank 30; common phase fixed space zero.
+native minus I : exact rank 40, also rank 40 on the response plane
+shadow minus I : exact rank 40, also rank 40 on the response plane
+shadow reversal difference : exact rank 40, also rank 40 on the response plane
+native-shadow difference : exact rank 40, also rank 40 on the response plane
+Native and shadow each have a 20-dimensional fixed space complementary to response plane; their fixed spaces intersect only at zero.
+Shadow reversed word is similar by conjugation with phase A; exact isospectrality.
+Trace difference native minus shadow: (Fraction(13, 129600), Fraction(0, 1)) golden limbs
+Trace difference coefficients in epsilon: [(4, (Fraction(325, 324), Fraction(0, 1)))]
+Reversal difference polynomial nonzero degrees: [2, 3, 4, 5]
+native approximate active spectrum: count 40 complex 40 abs min/max 0.8137889218375176 1.2293115702989976
+shadow approximate active spectrum: count 40 complex 40 abs min/max 0.8137975941570087 1.2292965948445413
+PASS: simultaneous collective response and exact invariant-plane / spectral separation checks.
