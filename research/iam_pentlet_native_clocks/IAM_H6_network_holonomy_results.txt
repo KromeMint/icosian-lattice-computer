@@ -1,0 +1,8 @@
+elementary H6 pentagonal loop: + direction g^2, - direction g (same hinge representatives) Counter({(1, 2): 60, (-1, 1): 60})
+all 120 oriented/start-indexed 5-gate sweeps: orbit counts {1:1,2:1,6:1,13:2,26:2,78:2}
+243 states; fixed point unique; exact maximal sweep period 78; inverse sweeps pass
+simple cycle count 1168 by length {5: 12, 8: 30, 9: 20, 10: 36, 11: 120, 12: 100, 13: 60, 14: 180, 15: 180, 16: 90, 17: 180, 18: 130, 20: 30}
+projective loop holonomy census {0: 436, 1: 368, 2: 364}
+all simple cycles obey exponent = 2 * oriented enclosed pentagon count mod 3
+projective global flux 12*2=0 mod 3; elementary flux nonzero
+PASS: H6 network hinge holonomy and conditional-coupling sweeps.
