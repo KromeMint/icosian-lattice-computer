@@ -1,0 +1,13 @@
+H30 relative directions Counter({3: 4})
+H30 relative H6 faces Counter({3: 6, 1: 2})
+H30 relative masks Counter({3: 10})
+H30 relative face-mask flags Counter({3: 20})
+fixed H6 generators 88 107
+F22.1 relative orbit [90, 92, 89]
+F22.1 relative orbit [105, 103, 106]
+H5 witness unique maxima / oriented ties resolved Counter({1: 1200, 2: 1200})
+all 60 flags selected 40 times each; all 6 aligned phases selected 40 times each
+2400 source/generator selections commute with one H30 tick
+all 2400 paired schedules: 15 relative bridge/pentlet states, 30 signed master-clock states
+native stride 1 and shadow stride 3 both pass; radii are not periodic under actual scale changes
+PASS: conditional geometric bridge selection, no route address or tick counter in selector.
