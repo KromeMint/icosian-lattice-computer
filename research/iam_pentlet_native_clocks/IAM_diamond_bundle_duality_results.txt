@@ -1,0 +1,10 @@
+64 transversals: Counter({0: 32, 3: 20, 5: 12})
+stabilizer and direction orbit census Counter({(3, 3, (3, 3), 0): 20, (5, 5, (1, 5), 1): 12})
+residue duty counts per lane Counter({(3, (0, 0, 0, 2, 2, 2)): 20, (5, (0, 2, 2, 2, 2, 2)): 12})
+centroid-aligned generator signs Counter({(3, ((-6, 0), (6, 0))): 20, (5, ((-2, 4), (2, -4))): 12})
+unlabelled unique six-lane matching for all sources Counter({'native': 11520, 'shadow': 11520})
+C4-reflected paired bundle cases Counter({3: 60, 5: 60}) unique edges 60
+H6 bundle graph: 20 vertices 30 edges Counter({(1, 3, 6, 6, 3, 1): 20})
+H10 bundle graph: 12 vertices 30 edges Counter({(1, 5, 5, 1): 12})
+Both graphs carry the same 30 masks: H5 graph edge is central icosahedral edge; H6 graph edge connects its two incident faces.
+PASS: unlabelled matching, single-bundle symmetry obstruction, C4-paired relational phase selection and exact dual polyhedral incidence.
