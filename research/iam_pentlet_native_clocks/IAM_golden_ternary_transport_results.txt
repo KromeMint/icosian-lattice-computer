@@ -1,0 +1,6 @@
+all 60 oriented faces/centers: native left-right gate pair realizes D3=S3; relations hold on 120 nodes
+H6 successor cycles in geometric rank order: Counter({(1, 2, 0): 1200, (2, 0, 1): 1200})
+7200 forward/reverse selected routes; 2400 three-lane injective stage configurations
+14400 exact scale-level rank checks; rank preserved and scale inverse exact
+six inward levels close normalized H6 direction but not radius
+PASS: conditional reversible ternary permutations and cross-scale routing.
