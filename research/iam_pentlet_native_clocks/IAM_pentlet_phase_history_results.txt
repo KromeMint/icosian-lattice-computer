@@ -1,0 +1,49 @@
+individual phase lattice divisors (1,1,1,1,4) for all 30
+disjoint phase partitions 20
+partition pair joint Smith Counter({(1, 1, 1, 1, 2): 60})
+all ordered disjoint pairs Counter({(1, 1, 1, 1, 2): 210, (1, 1, 1, 1, 4): 60})
+all pair joint Smith by overlap Counter({(1, (1, 1, 1, 1, 2)): 120, (0, (1, 1, 1, 1, 2)): 105, (2, (1, 1, 1, 1, 2)): 90, (3, (1, 1, 1, 1, 2)): 60, (2, (1, 1, 1, 1, 4)): 30, (0, (1, 1, 1, 1, 4)): 30})
+mod2 kernel support vs central edge Counter({((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (0, 1)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (0, 2)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (0, 3)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (0, 4)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (0, 5)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (1, 2)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (1, 3)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (1, 5)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (1, 4)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (2, 4)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (2, 5)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (2, 3)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (3, 5)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (3, 4)): 2, ((np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)), (4, 5)): 2})
+kernel support weights Counter({np.int64(6): 30})
+kernel support and edge incidence Counter({(np.int64(6), 2): 30})
+mod4 kernel generator signatures Counter({(np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(3)): 25, (np.int64(1), np.int64(3), np.int64(3), np.int64(3), np.int64(3), np.int64(3)): 5})
+partition complementary action on order-four kernel Counter({(np.int64(0), np.int64(0), np.int64(2), np.int64(2), np.int64(2), np.int64(2)): 60, (np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(2), np.int64(2)): 60})
+native H5 rings 12 Smith Counter({(1, 1, 1, 1, 1): 12})
+outlier incidence (source, central edge, fixed reflection) Counter({(False, False, True): 30})
+outlier orientation frequency Counter({4: 5, 5: 5, 2: 5, 3: 5, 1: 5, 0: 5})
+phase + outlier-axis H5 scalar read Smith Counter({(1, 1, 1, 1, 1): 60})
+ring own-axis row relation Counter({(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)): 6})
+ring row vs outlier coordinate mod4 Counter({(np.int64(2), np.int64(0), np.int64(0), np.int64(0), np.int64(0)): 2, (np.int64(0), np.int64(2), np.int64(0), np.int64(0), np.int64(0)): 2, (np.int64(0), np.int64(0), np.int64(2), np.int64(0), np.int64(0)): 2, (np.int64(0), np.int64(0), np.int64(0), np.int64(2), np.int64(0)): 2, (np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(2)): 2, (np.int64(2), np.int64(2), np.int64(2), np.int64(2), np.int64(2)): 2})
+all 30: outlier = unique destination orientation fixed by C4
+ring axis exact row scalar Counter({-1: 12})
+outlier column signatures Counter({(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(2), np.int64(2)): 30})
+outlier column support incidence Counter({(False, 0): 30})
+unit determinant 4-phase-rows plus native H5 residue read choices Counter({5: 30}) row incidence Counter({(True, 2, 1): 60, (True, 1, 1): 60, (False, 2, 0): 30})
+source/destination fixed row signatures Counter({((np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(2), np.int64(2)), (np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(2))): 30})
+relation among 5 retained coordinates and ring read Counter({(-1/4, -1/4, 1/4, 1/4, 1/4, 1): 30})
+max abs integer reconstruction coefficient across 150 local choices Counter({3: 85, 5: 50, 1: 15})
+local native order [5, 0, 1, 4, 2, 3] matrix [[0, 0, 0, 0, 2, 2], [1, 1, 1, 0, 0, 1], [1, 1, 1, 0, 1, 0], [2, 1, 1, 0, 0, 0], [0, 1, 0, 2, 1, 0], [0, 0, 1, 2, 0, 1]]
+local native order [3, 0, 2, 5, 4, 1] matrix [[0, 0, 0, 0, 2, 2], [1, 1, 1, 0, 0, 1], [1, 1, 1, 0, 1, 0], [2, 1, 1, 0, 0, 0], [0, 1, 0, 2, 1, 0], [0, 0, 1, 2, 0, 1]]
+local native order [4, 0, 3, 2, 1, 5] matrix [[0, 0, 0, 0, 2, 2], [1, 1, 1, 0, 0, 1], [1, 1, 1, 0, 1, 0], [2, 1, 1, 0, 0, 0], [0, 1, 0, 2, 1, 0], [0, 0, 1, 2, 0, 1]]
+PASS all 60 local orientations: exact addition-only inverse, five scalar dimensions, no division
+PASS bilateral 25-dimensional integer inverse of native factor maps
+PASS all 30 completed phase maps unimodular on original contrast lattice, all 180 signed-root routes unchanged
+completed map determinant census Counter({1: 30})
+PASS all 1800 phase/frame covariance checks
+polarity 0 monodromy Counter({(10, '(lambda - 1)*(lambda**4 - 67*lambda**3 - 759*lambda**2 - 2740*lambda + 1)', 1): 120, (5, '(lambda - 1)**3*(lambda**2 + 1)', 1): 60}) co-moving Counter({(2, '(lambda - 1)*(lambda**4 - 2*lambda**3 + lambda**2 - 5*lambda + 1)'): 120, (1, '(lambda - 1)**3*(lambda**2 + 1)'): 60})
+all 180 states: modulo 2 order and exact two-adic lift valuations Counter({(10, 7, (1, 2)): 120, (5, 8, (1, 2)): 60})
+bilateral 20-tick nilpotent ranks [14, 8, 2, 1, 0]
+polarity 1 monodromy Counter({(10, '(lambda - 1)*(lambda**4 - 67*lambda**3 - 759*lambda**2 - 2740*lambda + 1)', 1): 120, (5, '(lambda - 1)**3*(lambda**2 + 1)', 1): 60}) co-moving Counter({(2, '(lambda - 1)*(lambda**4 - 2*lambda**3 + lambda**2 - 5*lambda + 1)'): 120, (1, '(lambda - 1)**3*(lambda**2 + 1)'): 60})
+all 180 states: modulo 2 order and exact two-adic lift valuations Counter({(10, 7, (1, 2)): 120, (5, 8, (1, 2)): 60})
+bilateral 20-tick nilpotent ranks [14, 8, 2, 1, 0]
+PASS all completed clock, quadratic and quartic String certificates
+PASS two-phase history identifies 180 signed-root states per polarity; phase-only recurrence independent of polarity
+PASS direct geometric successor rule A->A, B->C, C->B; lagged overlap 2,2,3
+C relation components Counter({5: 6})
+phase-only clock inventory Counter({(10, (('B', 5), ('C', 5)), 0): 12, (5, (('A', 5),), 1): 12})
+exact pairwise difference ranks over Q Counter({5: 240, 4: 195})
+pairwise difference ranks over F2 Counter({4: 210, 5: 120, 3: 90, 2: 15})
+165 exceptional rational lines; largest nonzero ambiguous candidate count = 2
+PASS all 180 signed-root observations identify unique phase
+CONSEQUENCE: rank >=2 rational payload, or mod-2 rank >=4 modular payload, uniquely identifies one-sided phase from lagged observation.
+PASS phase-history and lag-payload certificate
