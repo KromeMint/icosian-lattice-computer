@@ -1,0 +1,3 @@
+600 normalized original tetrahedral centers = rotated residual orbit set in both parities, exact Q(phi)
+7200 combined actions; each parity comprises 5 disjoint regular 600-cell orbits (600 total)
+PASS: exact dual 120-cell carrier reconstruction in both 4D parity residuals.
