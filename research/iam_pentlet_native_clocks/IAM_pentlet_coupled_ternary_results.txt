@@ -1,0 +1,9 @@
+exact hinge r=a+b-phi and commutator axis h=phi*(G*m-m*G)
+all 30 masks in both orientations; 60 relative conditional interactions
+control-dependent rotation w lies in +/-G^i; rank used only in verification
+coupled operation (i,j)->(i,i+j mod 3), inverse (i,j)->(i,j-i mod 3)
+all 64800 source/mask/ordered-state tests and their inverses pass
+all 540 relative states commute with master-clock frame transport and golden conjugation
+bare unlabelled occupancy: 8 patterns for 9 ordered pairs; 2 coincident pairs per mask
+distinct face incidences or different-scale events preserve all 9 ordered states
+PASS: exact native conditional ternary permutation, not a physical coupling proof.
