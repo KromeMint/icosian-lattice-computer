@@ -1,0 +1,9 @@
+five Q8 subgroups, five H24 normalizers, H24 intersections order 6
+rank-eight real residual splits 4+4 by antipodal parity
+each parity: Q8 and H24 share one invariant line; signed center acts trivially
+five primitive lines in each parity have Gram 30I-6J; simplex rank 4
+2M permutes the five lines by golden conjugation: 3 fixed, 2 exchanged
+same primitive lines span both rank-four ternary residual images; fixed lines agree
+even modular residual factors through flux (rank4, uniform kernel); odd residual reachable within pure circulation (rank4)
+ker B = im D0; residual is gauge-invisible if edges are connection variables
+PASS: exact H24/Q8 residual correspondence in real and ternary carriers.
