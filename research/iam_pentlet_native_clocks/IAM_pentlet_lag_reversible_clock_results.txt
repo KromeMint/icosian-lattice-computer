@@ -1,0 +1,107 @@
+identity 120 g5 2 g6 88
+g5 left True right False
+g6 left True right False
+C equals g5 q g6? True
+g5 direction orbits [[108], [109, 111, 113, 112, 110], [114, 115, 117, 118, 116], [119]]
+g6 inverse direction orbits [[108, 110, 109], [111, 112, 114], [113, 116, 115], [117, 118, 119]]
+5-axis schedule [[108, 119], [109, 111, 113, 112, 110], [114, 115, 117, 118, 116]] ((5, 5, 5), 5, True)
+5-axis schedule [[109, 111, 113, 112, 110], [108, 119], [114, 115, 117, 118, 116]] ((5, 5, 5), 5, True)
+5-axis schedule [[109, 111, 113, 112, 110], [114, 115, 117, 118, 116], [108, 119]] ((5, 5, 5), 5, True)
+actual H30 relative direction phase schedule via g5 anchor None None
+actual g6 all 81 equivariant phase assignments Counter({((5, 5, 5), 5, True): 48, ((4, 4, 4), 5, True): 18, ((4, 4, 4), 5, False): 9, ((4, 4, 4), 4, False): 6})
+all H5/H6 anchor choices 240 Counter({'tied': 240})
+by arm dot Counter({((0, 0), 'tied'): 60, ((2, -2), 'tied'): 60, ((-2, 0), 'tied'): 60, ((0, -2), 'tied'): 60}) examples {}
+
+lex oriented g5/g6 schedule [[108, 111, 113, 117], [110, 112, 116, 118], [109, 114, 115, 119]] ((5, 5, 5), 5, True)
+dot orbits [[(2, -2), (-2, 0), (-2, 0)], [(-2, 0), (-2, 0), (0, -2)], [(-2, 0), (0, -2), (0, -2)], [(0, -2), (0, -2), (-4, 0)]]
+all 240 oriented anchor schedules Counter({((5, 5, 5), 5, True): 240}) by dot Counter({((0, 0), ((5, 5, 5), 5, True)): 60, ((2, -2), ((5, 5, 5), 5, True)): 60, ((-2, 0), ((5, 5, 5), 5, True)): 60, ((0, -2), ((5, 5, 5), 5, True)): 60})
+actual clock direction covariance checked all 1440 directed edges
+
+ANCHORED OPERATOR EXACT CERTIFICATES
+phase matrices determinants [4, 4, 4]
+phase matrix characteristic polynomials [(lambda**2 - lambda + 1)*(lambda**3 + lambda**2 + 5*lambda - 4), (lambda**2 - lambda + 1)*(lambda**3 + lambda**2 + 5*lambda - 4), (lambda**2 - lambda + 1)*(lambda**3 + lambda**2 + 5*lambda - 4)]
+phase pencil determinant -2*(z - 1)*(z + 2)*(2*z + 1)*(z**2 + z + 1)
+full 120 inverse numerator coeffs [1, 0, 5, -8, 9] denominator 4
+full 120 inverse numerator coeffs [1, 0, 5, -8, 9] denominator 4
+full 120 inverse numerator coeffs [1, 0, 5, -8, 9] denominator 4
+all 240 det sets Counter({(4, 4, 4): 240})
+5-arm pole/ring charpoly [(lambda - 2)*(lambda**2 + lambda - 1)**2, (lambda + 1)*(lambda**4 - lambda**3 + 6*lambda**2 + 4*lambda + 1), (lambda + 1)*(lambda**4 - lambda**3 + 6*lambda**2 + 4*lambda + 1)]
+inversion-symmetric transversal schedules Counter({((4, 4, 4), 5, True): 6, ((4, 4, 4), 5, False): 3})
+E0-E2 rank (5D) 4
+phase commutator rank 0 1 4
+phase commutator rank 0 2 4
+phase commutator rank 1 2 4
+phase 3-step word charpoly lambda**5 - 24*lambda**4 + 182*lambda**3 - 488*lambda**2 + 213*lambda - 64
+phase inverse-order word charpoly lambda**5 - 24*lambda**4 + 182*lambda**3 - 488*lambda**2 + 213*lambda - 64
+all 240 actual 3-phase rule commutator profile
+matrix pencil Smith normal form Matrix([[2, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 2*z**5 + 5*z**4 + 2*z**3 - 2*z**2 - 5*z - 2]])
+PASS same inverse polynomial across all 720 phase operators
+forward/reverse three-phase word difference rank 4
+source triple count 10 masks per source Counter({3: 10})
+source vs dest triple overlap 0
+H6 arm axes 10 counts Counter({2: 10})
+source triple chooses one orbit per H6 axis? True
+matching types 10 masks per matching Counter({3: 10})
+all matchings {frozenset({frozenset({0, 1}), frozenset({3, 5}), frozenset({2, 4})}), frozenset({frozenset({1, 4}), frozenset({2, 3}), frozenset({0, 5})}), frozenset({frozenset({3, 4}), frozenset({0, 2}), frozenset({1, 5})}), frozenset({frozenset({3, 4}), frozenset({0, 1}), frozenset({2, 5})}), frozenset({frozenset({1, 4}), frozenset({2, 5}), frozenset({0, 3})}), frozenset({frozenset({2, 4}), frozenset({1, 3}), frozenset({0, 5})}), frozenset({frozenset({4, 5}), frozenset({0, 2}), frozenset({1, 3})}), frozenset({frozenset({1, 2}), frozenset({3, 5}), frozenset({0, 4})}), frozenset({frozenset({4, 5}), frozenset({1, 2}), frozenset({0, 3})}), frozenset({frozenset({1, 5}), frozenset({2, 3}), frozenset({0, 4})})}
+Q8 matchings 5 overlap with bridge matchings 0
+source [1, 2, 5] maps [(53, [(1, 6), (2, 4), (5, 3)]), (202, [(1, 3), (2, 6), (5, 4)]), (3840, [(1, 4), (2, 3), (5, 6)])]
+source [1, 2, 6] maps [(15, [(1, 3), (2, 4), (6, 5)]), (1584, [(1, 4), (2, 5), (6, 3)]), (2496, [(1, 5), (2, 3), (6, 4)])]
+source [1, 3, 4] maps [(23, [(1, 5), (3, 2), (4, 6)]), (680, [(1, 2), (3, 6), (4, 5)]), (3392, [(1, 6), (3, 5), (4, 2)])]
+source [1, 3, 6] maps [(57, [(1, 4), (3, 2), (6, 5)]), (326, [(1, 5), (3, 4), (6, 2)]), (3712, [(1, 2), (3, 5), (6, 4)])]
+source [1, 4, 5] maps [(43, [(1, 2), (4, 6), (5, 3)]), (1300, [(1, 6), (4, 3), (5, 2)]), (2752, [(1, 3), (4, 2), (5, 6)])]
+source [2, 3, 4] maps [(139, [(2, 5), (3, 6), (4, 1)]), (340, [(2, 1), (3, 5), (4, 6)]), (3616, [(2, 6), (3, 1), (4, 5)])]
+source [2, 3, 5] maps [(71, [(2, 1), (3, 6), (5, 4)]), (1328, [(2, 4), (3, 1), (5, 6)]), (2696, [(2, 6), (3, 4), (5, 1)])]
+source [2, 4, 6] maps [(198, [(2, 3), (4, 1), (6, 5)]), (553, [(2, 5), (4, 3), (6, 1)]), (3344, [(2, 1), (4, 5), (6, 3)])]
+source [3, 5, 6] maps [(277, [(3, 1), (5, 4), (6, 2)]), (1576, [(3, 2), (5, 1), (6, 4)]), (2242, [(3, 4), (5, 2), (6, 1)])]
+source [4, 5, 6] maps [(650, [(4, 2), (5, 3), (6, 1)]), (1073, [(4, 3), (5, 1), (6, 2)]), (2372, [(4, 1), (5, 2), (6, 3)])]
+mask stabilizer involution picks one matched pair crossing source and destination
+native vertex-figure edges 30 distinct 4-masks 30 equal anchored? True
+all masks are two triangular faces sewn along an edge
+example
+unique C4 involution exchanges each central edge endpoints
+every source H6 split + one of three C4 reflections uniquely selects a bridge
+source triangle chirality signs Counter({-1: 30})
+complement triangle signs Counter({1: 30})
+edge 108 109 axis endpoints 1 2 source [1, 2, 6] reflection fixed pair [np.int64(5), np.int64(6)]
+edge 108 110 axis endpoints 1 3 source [1, 3, 4] reflection fixed pair [np.int64(4), np.int64(6)]
+edge 108 111 axis endpoints 1 4 source [1, 4, 5] reflection fixed pair [np.int64(3), np.int64(5)]
+edge 108 112 axis endpoints 1 5 source [1, 2, 5] reflection fixed pair [np.int64(2), np.int64(4)]
+edge 108 113 axis endpoints 1 6 source [1, 3, 6] reflection fixed pair [np.int64(2), np.int64(3)]
+edge orientation membership Counter({2: 30})
+selected C4 gives exactly two opposite candidate edges, one has required H6 source triangle
+exact oriented triple selector sign counts Counter({(True, -1): 30, (False, 1): 30})
+all 30 bridges predicted exactly by fixed reflection pair and counterrotating H6 cycles
+root stabilizers Counter({2: 30})
+fixed available options by nonidentity stabilizer Counter({0: 30})
+incoming arc stabilizers Counter({1: 180})
+mask overlap Counter({((0, 1), (1, 3), (2, 1), (3, 1)): 120, ((0, 2), (1, 2), (3, 2)): 60})
+edge intersection Counter({((0, 5), (1, 1)): 120, ((0, 4), (1, 2)): 60})
+same C4 Counter({((False, 6),): 180})
+same fixed anchor participation Counter({((0, 2), (1, 4)): 180})
+reflection pair overlap Counter({((0, 2), (1, 4)): 180})
+source triple overlap Counter({((1, 6),): 180})
+root continuation overlap with previous Counter({((0, 1), (1, 4), (2, 1)): 120, ((0, 2), (1, 4)): 60})
+mask and edge overlap Counter({(((0, 0), 1), ((1, 0), 3), ((2, 0), 1), ((3, 1), 1)): 120, (((0, 0), 2), ((1, 0), 2), ((3, 1), 2)): 60})
+C4 and phase overlap Counter({(((False, 0), 1), ((False, 1), 3), ((False, 2), 1), ((False, 3), 1)): 120, (((False, 0), 2), ((False, 1), 2), ((False, 3), 2)): 60})
+prev (0, 1) current (3, 2) prev mask 3840 C4 45 candidates [(139, (0, 5), 0, 0, False), (23, (5, 1), 0, 0, False), (3616, (4, 0), 3, 1, False), (680, (4, 5), 1, 0, False), (3392, (1, 4), 3, 1, False), (340, (5, 4), 1, 0, False)]
+prev (0, 1) current (2, 3) prev mask 15 C4 45 candidates [(139, (5, 0), 3, 1, False), (23, (1, 5), 3, 1, False), (3616, (0, 4), 0, 0, False), (680, (5, 4), 1, 0, False), (3392, (4, 1), 0, 0, False), (340, (4, 5), 1, 0, False)]
+prev (0, 1) current (3, 4) prev mask 1584 C4 52 candidates [(650, (1, 2), 1, 0, False), (1300, (2, 1), 2, 0, False), (43, (5, 2), 1, 0, False), (1073, (2, 0), 3, 1, False), (2752, (1, 5), 1, 0, False), (2372, (0, 1), 0, 0, False)]
+prev (0, 1) current (5, 3) prev mask 53 C4 50 candidates [(650, (0, 1), 0, 0, False), (3344, (2, 4), 1, 0, False), (553, (0, 2), 2, 0, False), (1073, (1, 2), 3, 1, False), (2372, (2, 0), 1, 0, False), (198, (4, 0), 1, 0, False)]
+prev (0, 1) current (4, 2) prev mask 2496 C4 51 candidates [(2696, (0, 3), 2, 0, False), (277, (3, 0), 1, 0, False), (1576, (0, 1), 0, 0, False), (1328, (5, 0), 1, 0, False), (2242, (1, 3), 3, 1, False), (71, (3, 5), 1, 0, False)]
+prev (0, 1) current (2, 5) prev mask 202 C4 53 candidates [(3712, (4, 3), 1, 0, False), (277, (0, 1), 0, 0, False), (1576, (1, 3), 1, 0, False), (57, (1, 4), 1, 0, False), (2242, (3, 0), 3, 1, False), (326, (3, 1), 2, 0, False)]
+maximum overlap tie axis membership Counter({(2, (True, True)): 60})
+polarity 0 indegree Counter({0: 60, 1: 60, 2: 60}) cycles length/root/mask support Counter({(5, 5, 5): 24}) depth Counter({0: 120, 1: 60})
+polarity 1 indegree Counter({0: 60, 2: 60, 1: 60}) cycles length/root/mask support Counter({(5, 5, 5): 24}) depth Counter({0: 120, 1: 60})
+native arc types Counter({(True, True): 60, (False, True): 60, (True, False): 60})
+arc type (False, True) continuations [((True, True), 1, 0, (False, False), 1), ((True, True), 2, 0, (False, False), 1), ((True, False), 1, 0, (False, False), 0), ((False, True), 3, 1, (False, False), 1), ((False, True), 1, 0, (False, False), 1), ((True, False), 0, 0, (False, False), 0)]
+arc type (True, False) continuations [((False, True), 0, 0, (False, False), 0), ((False, True), 1, 0, (False, False), 0), ((True, True), 2, 0, (False, False), 1), ((True, False), 3, 1, (False, False), 1), ((True, True), 1, 0, (False, False), 1), ((True, False), 1, 0, (False, False), 1)]
+arc type (True, True) continuations [((True, False), 0, 0, (False, False), 1), ((False, True), 0, 0, (False, False), 1), ((False, True), 3, 1, (False, True), 1), ((True, True), 1, 0, (False, False), 0), ((True, False), 3, 1, (True, False), 1), ((True, True), 1, 0, (False, False), 0)]
+equivariant selectors 216 lossless selectors 48
+lossless cycle inventories Counter({((9, 20),): 10, ((5, 12), (10, 12)): 8, ((3, 20), (5, 24)): 8, ((15, 12),): 4, ((5, 12), (6, 20)): 4, ((4, 30), (5, 12)): 4, ((3, 20), (4, 30)): 4, ((6, 30),): 2, ((3, 20), (6, 20)): 2, ((2, 60), (3, 20)): 2})
+lossless overlap scores Counter({5: 12, 2: 10, 3: 8, 1: 4, 4: 4, 7: 4, 6: 4, 8: 2})
+best lossless 8 number 2
+optimal rule (2, 3, 3) ((5, 12), (10, 12)) [((False, True), (True, True), 0, (False, False)), ((True, False), (True, False), 1, (False, False)), ((True, True), (False, True), 1, (False, True))]
+optimal rule (3, 2, 3) ((5, 12), (10, 12)) [((False, True), (False, True), 1, (False, False)), ((True, False), (True, True), 0, (False, False)), ((True, True), (True, False), 1, (True, False))]
+optimal rules exchanged exactly by root sign reversal
+within-family native rotation (steps, projective order, positive scalar limbs) Counter({(2, 5, (0, 1)): 120, (1, 5, (0, 1)): 60})
+within-family native rotation (steps, projective order, positive scalar limbs) Counter({(2, 5, (0, 1)): 120, (1, 5, (0, 1)): 60})
