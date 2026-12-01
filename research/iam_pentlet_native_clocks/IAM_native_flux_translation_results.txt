@@ -1,0 +1,12 @@
+60 native hinge modifications: exactly one +1 and one -1 cell flux change
+Z3 edge rank 11, gauge rank 19, B*D0=0; 3^11=177147 allowed flux configurations
+all 60 directed symmetric hinge lifts: signed orders 4,5,10 for shifts 0,+1,-1
+equal directed phase shifts out/back give g^(2d), not identity
+antipodal quotient K6: 15 axis links, each has two native lifts
+paired flux translations: even rank 5, odd rank 6 over F3
+real even Laplacian: 6I-J (constant + five contrast modes)
+real odd adjacency square = 5I; odd Laplacian eigenvalues 5 +/- sqrt(5), each multiplicity 3
+native imaginary coordinates give +sqrt(5) adjacency eigenspace; golden conjugate coordinates give -sqrt(5)
+mod 3 Laplacian rank 7; all conserved even translations annihilated, odd translations invertible
+full 2I conjugation covariance of cell boundaries and hinge representatives
+PASS: native flux translation, gauge/charge structure and antipodal spectral decomposition.
