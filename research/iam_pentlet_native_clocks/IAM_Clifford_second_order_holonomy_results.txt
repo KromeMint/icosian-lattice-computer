@@ -1,0 +1,7 @@
+grade-2 commutators form a quaternion triple on each parity; grade-3 volume squares -I and exchanges parity
+all 400 commutator pairs equal 2*J0*Gamma(Im(g) cross Im(h))
+left and commuting right quaternion triples give two exact signed 2I representations
+all 120 native frame actions factor E(g)=U(g)*V(g), with V using golden-conjugate coefficients
+both factors send central -1 to -I; combined frame action sends it to +I
+28800 group multiplication checks; all exact
+PASS: higher-order Clifford holonomy and native/conjugate spinor factorization.
