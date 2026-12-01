@@ -1,0 +1,21 @@
+Perpendicular readout C J is exactly a residual-space transformation K C; joint rank remains 8, K^2=-3I on residual.
+K exchanges the two rank-four residual parity sectors; K/sqrt(3) is a complex structure.
+Exact golden-field kernel of length<=2 observations has dimension 8 in the 40-plane.
+Hidden kernel invariant under both phase increments, hence under arbitrary native/shadow phase words and all scalar weights.
+Local perpendicular rotation preserves hidden kernel: True
+same residual exact hidden-sector readout rank: 0
+perpendicular residual exact hidden-sector readout rank: 0
+hinge readout exact hidden-sector readout rank: 6
+perpendicular hinge exact hidden-sector readout rank: 6
+flux exact hidden-sector readout rank: 3
+perpendicular flux exact hidden-sector readout rank: 3
+hinge joint ordinary/perpendicular hidden-sector rank: 8
+hinge A two observations ordinary rank: 8 combined rank: 8
+hinge B two observations ordinary rank: 8 combined rank: 8
+flux joint ordinary/perpendicular hidden-sector rank: 6
+flux A two observations ordinary rank: 5 combined rank: 8
+flux B two observations ordinary rank: 5 combined rank: 8
+Hidden polar antipodal parity dimensions: 4 4
+native exact within-pentlet residual observation ranks: [8, 16, 24, 32, 32, 32]
+shadow exact within-pentlet residual observation ranks: [8, 16, 24, 32, 32, 32]
+PASS: exact invariant hidden sector and perpendicular readout.
