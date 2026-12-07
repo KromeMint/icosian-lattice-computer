@@ -1,0 +1,1 @@
+PASS 2442 cached vs original exact window traces, status, counters and factors
