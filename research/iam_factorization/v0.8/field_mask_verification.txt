@@ -1,0 +1,2 @@
+PASS 200928 prime-mask comparisons, including nonunit N fallback
+PASS 100576 wide-input masks equal; old 1.9052436310000758 new 0.22467982800003483 speedup 8.47981613640803

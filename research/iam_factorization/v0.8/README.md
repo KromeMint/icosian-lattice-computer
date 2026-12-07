@@ -1,0 +1,15 @@
+# IAM v0.8: random non-smooth wider trial and period reuse
+
+Parent v0.7 (75efb60fd26dccdeaadb79628f7375849effb91a). Preregistration: 6658c0641082215fccdd4ad64e8451511cc06319. Random 56-bit distinct prime factors drawn by rejection from uniform odd integers, with the only additional filter that p-1,p+1,q-1,q+1,q-p all have a prime divisor >100000. The first random pair passed. This is random conditional on the explicit nonsmoothness criterion, not random over all semiprimes; no ratio, product-bit length, or solver-success screening. The seed, facts and certified witnesses are committed by SHA256 before search. Public N=2237843315884842978004331564962987 (111 bits), k=56. The solver receives only public N and k. The promise switch is False.
+
+## Period reuse
+
+In the CRT refinement r+h*j, intersecting x=s mod prime p requires j=(s-r)h^{-1} mod p. For a fixed period h and p, the inverse is independent of r, so cache it by (h,p). A folded lane's remaining prime list depends only on the fold depth j, and its inverse list on h, so cache the tuple by (h,j). The shifts (h^{-1}r mod p) are still computed separately per residue. The periodic bit pattern and exact bitset intersection are unchanged. This changes neither any lane nor its ordering, budget, phase label or candidate enumeration. Differential verification compares status, factor set, exact trace, counts, coverage, and fold nodes across 2442 windows. Three preselected maximum-index complete prior v0.7 windows were replayed three times per kernel, alternating old/new order. Median elapsed improvements 1.65x, 1.73x, 1.41x, all exact outputs matched. These are individual-window replays (while the wider trial was running), not controlled end-to-end speedups.
+
+## Wider run protocol
+
+Q=127, e=64, 28 primes (P24 plus 107,109,113,127), fold max 7, fold_min=16384, base_index=1024, index cap 2^38, span cap 2^48, check cap 2M, window cap 300000. The old 104-bit runs used cap 2^35; the wider run explicitly increases this by 8. Unchanged progressive scheduler and paired masks; only inverse/period parameter caching is added, plus progress prints. No hidden witness, no construction promise. Independent Brent at 160M step cap and p±1 stage-one at B=100000. See protocol.md for preregistered details.
+
+## Separate prime-field reuse improvement (not used by the wider run)
+
+For prime l with N a unit, if m,n units, the projection onto x is exactly the quadratic-residue discriminant test x²-C mod l; if just one of m,n vanishes, it is the nonzero residue set. This equivalence was proved in v0.6; we now cache by C mod l, l, and the weight-vanishes flag. Other cases use the original exact paired enumerator. No change to the projection or admissible classes. Verified 200928 random small input field-mask comparisons and 100576 masks from the public 111-bit input; full pass old 1.905s, new 0.225s (8.48x). This is mask preparation speed only. This second optimization was independently tested while the preregistered wider run was active; not used in that run.
