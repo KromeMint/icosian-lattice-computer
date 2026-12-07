@@ -1,0 +1,1 @@
+PASS 80 complete rational atlas controls; 512 weighted coverage certificates; 38760 mixed-parity residues; 618 complete factor sets; 100 matched weighted scans; budget controls
