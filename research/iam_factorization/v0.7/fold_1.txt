@@ -1,0 +1,18 @@
+WAVE 1 windows 0 indexed 0 checks 0 elapsed 0.428
+WAVE 2 windows 697 indexed 713778 checks 0 elapsed 0.983
+WAVE 3 windows 1394 indexed 2141298 checks 1 elapsed 1.645
+WAVE 4 windows 2091 indexed 4996383 checks 2 elapsed 2.188
+WAVE 5 windows 2788 indexed 10706532 checks 4 elapsed 2.705
+WAVE 6 windows 3485 indexed 22126983 checks 5 elapsed 3.319
+WAVE 7 windows 4182 indexed 44967741 checks 9 elapsed 3.922
+WAVE 8 windows 4879 indexed 90340287 checks 16 elapsed 4.696
+WAVE 9 windows 5576 indexed 174831137 checks 34 elapsed 5.392
+WAVE 10 windows 6273 indexed 310678298 checks 64 elapsed 6.505
+WAVE 11 windows 6970 indexed 529713691 checks 125 elapsed 8.264
+WAVE 12 windows 7667 indexed 932335323 checks 260 elapsed 10.305
+WAVE 13 windows 8364 indexed 1566472905 checks 509 elapsed 14.249
+WAVE 14 windows 9059 indexed 2561387424 checks 1048 elapsed 20.68
+WAVE 15 windows 9747 indexed 4449732484 checks 2050 elapsed 28.347
+WAVE 16 windows 10409 indexed 7619165044 checks 3936 elapsed 41.734
+WAVE 17 windows 11044 indexed 12035856783 checks 7558 elapsed 73.421
+RESULT {"status": "FOUND", "factors": [[3041572966939937, 4255788303512821]], "Q": 63, "cells_planned": 697, "windows": 11578, "waves": 17, "possible": 2277558322535, "unweighted_span": 91087280943584, "checks": 13010, "indexed_span": 17920203574, "covered_span": 726327325547, "identity_windows": 0, "promise": false, "prep_s": 0.42803863200001047, "elapsed_s": 110.756763877}

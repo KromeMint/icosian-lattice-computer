@@ -1,0 +1,4 @@
+PASS overlap-plan complete enumeration {'inputs': 420, 'old_cells': 931, 'new_cells': 774, 'old_span': 1134, 'new_span': 977}
+random_A old 459 new 459 same True
+random_B old 697 new 697 same True
+rough_unresolved old 580 new 580 same True

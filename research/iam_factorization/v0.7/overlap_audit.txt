@@ -1,0 +1,10 @@
+{'trial': 'random_A', 'N': 14784751702857197468767714000613, 'k': 52, 'modulus': 120, 'half_cells': 916, 'empty': 0, 'raw': 29312, 'interval': 29312, 'kept': 29312, 'elapsed_s': 0.036704216999964956}
+{'trial': 'random_A', 'N': 14784751702857197468767714000613, 'k': 52, 'modulus': 840, 'half_cells': 916, 'empty': 0, 'raw': 175872, 'interval': 175872, 'kept': 175872, 'elapsed_s': 0.26240327899995464}
+{'trial': 'random_A', 'N': 14784751702857197468767714000613, 'k': 52, 'modulus': 9240, 'half_cells': 916, 'empty': 0, 'raw': 1758720, 'interval': 1758720, 'kept': 1758720, 'elapsed_s': 2.4577293419999933}
+{'trial': 'random_B', 'N': 12944290656983772078636016432277, 'k': 52, 'modulus': 120, 'half_cells': 1393, 'empty': 0, 'raw': 44576, 'interval': 44576, 'kept': 44576, 'elapsed_s': 0.057593385000018316}
+{'trial': 'random_B', 'N': 12944290656983772078636016432277, 'k': 52, 'modulus': 840, 'half_cells': 1393, 'empty': 0, 'raw': 267456, 'interval': 267456, 'kept': 267456, 'elapsed_s': 0.37937416899995924}
+{'trial': 'random_B', 'N': 12944290656983772078636016432277, 'k': 52, 'modulus': 9240, 'half_cells': 1393, 'empty': 0, 'raw': 2674560, 'interval': 2674560, 'kept': 2674560, 'elapsed_s': 4.047665180999957}
+{'trial': 'rough_unresolved', 'N': 13800305700235776994878964548601, 'k': 52, 'modulus': 120, 'half_cells': 1158, 'empty': 0, 'raw': 37056, 'interval': 37056, 'kept': 37056, 'elapsed_s': 0.045687498999996023}
+{'trial': 'rough_unresolved', 'N': 13800305700235776994878964548601, 'k': 52, 'modulus': 840, 'half_cells': 1158, 'empty': 0, 'raw': 222336, 'interval': 222336, 'kept': 222336, 'elapsed_s': 0.2894825050000236}
+{'trial': 'rough_unresolved', 'N': 13800305700235776994878964548601, 'k': 52, 'modulus': 9240, 'half_cells': 1158, 'empty': 0, 'raw': 2223360, 'interval': 2223360, 'kept': 2223360, 'elapsed_s': 3.0943047609999894}
+PASS 3 true signed residuals retained at all three moduli

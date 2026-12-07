@@ -1,0 +1,1 @@
+PASS 280 exhaustive factor-set comparisons; 6929 half-cells; 5430 empty phase-support certificates; 198 child inversions; 14400 H24 overlap checks

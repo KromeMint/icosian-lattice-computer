@@ -1,0 +1,20 @@
+{
+  "fold_0.json": {
+    "archive": "logs/fold_0.json.xz",
+    "raw_sha256": "b3d0919e1e0889fbfe0a71cc737deccc9ab045879751aab084ac8551c7cdce66",
+    "compressed_sha256": "7939713942c64fbb4e6db78fbdfa909d3ec12f79de3ef51e934a9ac6635fc48b",
+    "size": 252108
+  },
+  "fold_1.json": {
+    "archive": "logs/fold_1.json.xz",
+    "raw_sha256": "62646e674cd9d9adc99c10daf07c2712752d06e1a80f4a77cc24c4e3fa756506",
+    "compressed_sha256": "d97d38c68294ed830dc07ecf3dedfa61cd4ccb9a96f2cec8288f69df3be00fde",
+    "size": 359476
+  },
+  "fold_2.json": {
+    "archive": "logs/fold_2.json.xz",
+    "raw_sha256": "776b39b1d15f6f82e3b53a3e49dfd78cf80ab8427d466e2e3929a818662294f1",
+    "compressed_sha256": "6013ccbabb5b8ad4f690a6a27a42a6aec78e32c2031fb220b1056089c8c3a6e9",
+    "size": 310432
+  }
+}
