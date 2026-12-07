@@ -1,0 +1,19 @@
+79 n=80 budget=3000000 SAT states=1933 nodes=1337 work=836916 s=0.606
+80 n=80 budget=3000000 UNSAT states=1435 nodes=1342 work=703092 s=0.486
+81 n=80 budget=3000000 UNSAT states=1800 nodes=1342 work=897858 s=0.617
+82 n=96 budget=3000000 UNKNOWN_BUDGET states=9592 nodes=1615 work=3000001 s=2.606
+83 n=96 budget=3000000 SAT states=2354 nodes=1625 work=1414549 s=1.091
+84 n=96 budget=3000000 SAT states=3857 nodes=1631 work=2029439 s=1.714
+85 n=112 budget=3000000 SAT states=3878 nodes=1912 work=2759600 s=2.219
+86 n=112 budget=3000000 UNKNOWN_BUDGET states=7194 nodes=1898 work=3000001 s=2.708
+87 n=112 budget=3000000 UNKNOWN_BUDGET states=4427 nodes=1939 work=3000001 s=2.721
+88 n=128 budget=3000000 UNKNOWN_BUDGET states=3973 nodes=2100 work=3000001 s=2.797
+89 n=128 budget=3000000 UNKNOWN_BUDGET states=4514 nodes=2134 work=3000001 s=2.619
+90 n=128 budget=3000000 UNKNOWN_BUDGET states=4030 nodes=2142 work=3000001 s=2.689
+82 n=96 budget=30000000 SAT states=18650 nodes=1619 work=4874604 s=4.012
+86 n=112 budget=30000000 SAT states=21418 nodes=1915 work=7472773 s=6.529
+87 n=112 budget=30000000 UNSAT states=4913 nodes=1944 work=3369398 s=3.558
+88 n=128 budget=30000000 UNSAT states=13728 nodes=2192 work=10453620 s=9.361
+89 n=128 budget=30000000 SAT states=33940 nodes=2202 work=15938816 s=14.153
+90 n=128 budget=30000000 UNSAT states=15457 nodes=2219 work=11804736 s=10.265
+remaining []

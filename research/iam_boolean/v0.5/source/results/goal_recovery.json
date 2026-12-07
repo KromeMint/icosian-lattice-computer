@@ -1,0 +1,52 @@
+{
+  "reference": 0,
+  "original_n": 128,
+  "result": {
+    "status": "UNSAT",
+    "count": 0,
+    "witness": null,
+    "n": 1759,
+    "clauses": 6525,
+    "stats": {
+      "groups": 1632,
+      "native_patterns": 9,
+      "candidates": 1632,
+      "selected": 1631,
+      "nonlinear": 1631,
+      "skipped_cycles": 0,
+      "free_seeds": 128,
+      "depth": 545,
+      "residual_clauses": 1,
+      "components": 1,
+      "max_component_width": 128,
+      "max_support": 128,
+      "bdd_created": 2192,
+      "bdd_peak": 2192,
+      "bdd_reachable": 1177,
+      "cache_peak": 19700,
+      "work": 10481059,
+      "seconds": 11.075719962999983,
+      "sign_transports": 2228,
+      "sign_normalizations": 439,
+      "signed_apply_hits": 7,
+      "factor_states": 13728,
+      "factor_hits": 0,
+      "complement_conflicts": 933,
+      "peak_factors": 544,
+      "unit_folds": 43756,
+      "component_splits": 0,
+      "equal_branch_counts": 1550,
+      "goal_rewrites": 1631,
+      "goal_clauses": 544,
+      "single_factor_folds": 0,
+      "band_folds": 0
+    },
+    "reason": null
+  },
+  "limits": {
+    "max_work": 30000000,
+    "max_nodes": 100000,
+    "max_cache": 500000,
+    "max_bits": 4096
+  }
+}

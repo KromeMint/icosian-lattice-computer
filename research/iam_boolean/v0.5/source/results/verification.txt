@@ -1,0 +1,26 @@
+PASS 14,400 native products and signed golden overlap identities
+PASS 24-cell spectral involution, affine/nonlinear cosets, all 64 gate words
+PASS four H30 clocks, 16 phase masks, 256 full-carrier compositions
+PASS all 256 combinations of operator and ternary input pairs
+PASS 4,096 full ternary operator compositions
+PASS 256 three-input relative folds and signed-overlap conjunctions
+PASS native H24 clause compiler matches independent algebra for 15 signed 0-3-literal clauses + tautology
+PASS dense recursive signed-transform convolution versus independent sparse XOR convolution, 4 noncontiguous support widths
+PASS shared-variable contradiction and higher-order XOR/XNOR controls
+PASS 594 solver/oracle comparisons over 297 formulas, both orders; {'SAT': 466, 'UNSAT': 128}
+PASS DIMACS parsing and fail-closed budget status
+ALL IAM BOOLEAN v0.1 VERIFICATIONS PASSED
+PASS canonical shared suffix, gcd scales, exact branch products and signed contradiction
+PASS 1920 explicit integer-factor fused signed contraction checks
+PASS 1980 solver/brute counts, {'UNSAT': 1532, 'SAT': 448}, 11 actual collections
+PASS wide OR k=5 has 2^5 nonzero Walsh terms, 5 active DAG nodes at initial compile
+PASS wide OR k=20 has 2^20 nonzero Walsh terms, 20 active DAG nodes at initial compile
+PASS wide OR k=64 has 2^64 nonzero Walsh terms, 64 active DAG nodes at initial compile
+PASS wide OR k=256 has 2^256 nonzero Walsh terms, 256 active DAG nodes at initial compile
+PASS 512-variable structured chain without witness history
+PASS node/work/cache limits fail closed
+PASS 80 bounded-cache exact counts, 433 cache flushes
+ALL COMPRESSED FOLD DAG VERIFICATIONS PASSED
+PASS 825 independent scalar residual count comparisons {'UNSAT': 658, 'SAT': 167}
+PASS component split, duplicate clauses, free variables, contradiction, wide clause, budget
+ALL SCALAR RESIDUAL CONTRACTION VERIFICATIONS PASSED

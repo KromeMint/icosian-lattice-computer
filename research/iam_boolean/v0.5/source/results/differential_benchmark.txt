@@ -1,0 +1,205 @@
+  0 nonlinear_chain         n=  64 signed SAT            work=    903 nodes=     3 states=    0 hits=    0 time=0.008
+  0 nonlinear_chain         n=  64 fused  SAT            work=    905 nodes=     3 states=    0 hits=    0 time=0.002
+  1 nonlinear_chain         n= 256 signed UNSAT          work=   3336 nodes=     3 states=    0 hits=    0 time=0.008
+  1 nonlinear_chain         n= 256 fused  UNSAT          work=   3336 nodes=     3 states=    0 hits=    0 time=0.007
+  2 nonlinear_chain         n=1024 signed SAT            work=  14343 nodes=     3 states=    0 hits=    0 time=0.033
+  2 nonlinear_chain         n=1024 fused  SAT            work=  14345 nodes=     3 states=    0 hits=    0 time=0.032
+  3 wide_and                n= 127 signed SAT            work=   1399 nodes=   127 states=    0 hits=    0 time=0.002
+  3 wide_and                n= 127 fused  SAT            work=   1530 nodes=   127 states=    1 hits=    0 time=0.002
+  4 wide_or                 n= 127 signed SAT            work=   1399 nodes=   127 states=    0 hits=    0 time=0.003
+  4 wide_or                 n= 127 fused  SAT            work=   1530 nodes=   127 states=    1 hits=    0 time=0.002
+  5 wide_alternating        n= 127 signed SAT            work=   1399 nodes=   127 states=    0 hits=    0 time=0.002
+  5 wide_alternating        n= 127 fused  SAT            work=   1530 nodes=   127 states=    1 hits=    0 time=0.003
+  6 wide_and                n= 511 signed SAT            work=   5623 nodes=   511 states=    0 hits=    0 time=0.011
+  6 wide_and                n= 511 fused  SAT            work=   6138 nodes=   511 states=    1 hits=    0 time=0.010
+  7 wide_or                 n= 511 signed SAT            work=   5623 nodes=   511 states=    0 hits=    0 time=0.009
+  7 wide_or                 n= 511 fused  SAT            work=   6138 nodes=   511 states=    1 hits=    0 time=0.010
+  8 wide_alternating        n= 511 signed SAT            work=   5623 nodes=   511 states=    0 hits=    0 time=0.010
+  8 wide_alternating        n= 511 fused  SAT            work=   6138 nodes=   511 states=    1 hits=    0 time=0.010
+  9 wide_and                n=1023 signed SAT            work=  11255 nodes=  1023 states=    0 hits=    0 time=0.018
+  9 wide_and                n=1023 fused  SAT            work=  12282 nodes=  1023 states=    1 hits=    0 time=0.020
+ 10 wide_or                 n=1023 signed SAT            work=  11255 nodes=  1023 states=    0 hits=    0 time=0.023
+ 10 wide_or                 n=1023 fused  SAT            work=  12282 nodes=  1023 states=    1 hits=    0 time=0.022
+ 11 wide_alternating        n=1023 signed SAT            work=  11255 nodes=  1023 states=    0 hits=    0 time=0.019
+ 11 wide_alternating        n=1023 fused  SAT            work=  12282 nodes=  1023 states=    1 hits=    0 time=0.021
+ 12 tseitin_and             n=1023 signed SAT            work=  40511 nodes=  1023 states=    0 hits=    0 time=0.130
+ 12 tseitin_and             n=1023 fused  SAT            work=  41538 nodes=  1023 states=    1 hits=    0 time=0.120
+ 13 tseitin_or              n=1023 signed SAT            work=  40412 nodes=  1023 states=    0 hits=    0 time=0.127
+ 13 tseitin_or              n=1023 fused  SAT            work=  41439 nodes=  1023 states=    1 hits=    0 time=0.124
+ 14 tseitin_alternating     n=1023 signed SAT            work=  40412 nodes=  1023 states=    0 hits=    0 time=0.122
+ 14 tseitin_alternating     n=1023 fused  SAT            work=  41439 nodes=  1023 states=    1 hits=    0 time=0.130
+ 15 planted_circuit         n=  64 signed SAT            work=    980 nodes=    40 states=    0 hits=    0 time=0.003
+ 15 planted_circuit         n=  64 fused  SAT            work=   1068 nodes=    45 states=    6 hits=    0 time=0.003
+ 16 planted_circuit         n= 256 signed SAT            work=   3274 nodes=    82 states=    0 hits=    0 time=0.013
+ 16 planted_circuit         n= 256 fused  SAT            work=   3409 nodes=    75 states=   13 hits=    0 time=0.010
+ 17 planted_circuit         n=1024 signed SAT            work=  10917 nodes=   102 states=    0 hits=    0 time=0.036
+ 17 planted_circuit         n=1024 fused  SAT            work=  10965 nodes=   102 states=    4 hits=    0 time=0.034
+ 18 nonlinear_replicas      n=1024 signed SAT            work=  16384 nodes=   512 states=    0 hits=    0 time=0.033
+ 18 nonlinear_replicas      n=1024 fused  SAT            work=  17408 nodes=   512 states=  128 hits=    0 time=0.049
+ 19 nae_chain               n=  16 signed SAT            work=   1007 nodes=   149 states=    0 hits=    0 time=0.001
+ 19 nae_chain               n=  16 fused  SAT            work=   5077 nodes=    94 states=   87 hits=   32 time=0.005
+ 20 nae_chain               n=  32 signed SAT            work=   2175 nodes=   325 states=    0 hits=    0 time=0.003
+ 20 nae_chain               n=  32 fused  SAT            work=  24229 nodes=   206 states=  215 hits=   96 time=0.015
+ 21 nae_chain               n=  64 signed SAT            work=   4511 nodes=   677 states=    0 hits=    0 time=0.006
+ 21 nae_chain               n=  64 fused  SAT            work= 105541 nodes=   430 states=  471 hits=  224 time=0.080
+ 22 nae_chain               n= 128 signed SAT            work=   9183 nodes=  1381 states=    0 hits=    0 time=0.011
+ 22 nae_chain               n= 128 fused  SAT            work=   9435 nodes=  1381 states=    0 hits=    0 time=0.011
+ 23 nae_chain               n= 256 signed SAT            work=  18527 nodes=  2789 states=    0 hits=    0 time=0.019
+ 23 nae_chain               n= 256 fused  SAT            work=  19035 nodes=  2789 states=    0 hits=    0 time=0.020
+ 24 nae_chain               n= 512 signed SAT            work=  37215 nodes=  5605 states=    0 hits=    0 time=0.045
+ 24 nae_chain               n= 512 fused  SAT            work=  38235 nodes=  5605 states=    0 hits=    0 time=0.042
+ 25 random_3cnf_0           n=   8 signed SAT            work=   1826 nodes=   248 states=    0 hits=    0 time=0.003
+ 25 random_3cnf_0           n=   8 fused  SAT            work=   1977 nodes=    86 states=   18 hits=    0 time=0.002
+ 26 random_3cnf_1           n=   8 signed SAT            work=   1429 nodes=   199 states=    0 hits=    0 time=0.002
+ 26 random_3cnf_1           n=   8 fused  SAT            work=   1770 nodes=    72 states=   14 hits=    1 time=0.002
+ 27 random_3cnf_2           n=   8 signed SAT            work=   1591 nodes=   212 states=    0 hits=    0 time=0.002
+ 27 random_3cnf_2           n=   8 fused  SAT            work=   1788 nodes=    76 states=   13 hits=    0 time=0.001
+ 28 random_3cnf_0           n=  10 signed SAT            work=   2921 nodes=   364 states=    0 hits=    0 time=0.003
+ 28 random_3cnf_0           n=  10 fused  SAT            work=   2973 nodes=   121 states=   24 hits=    0 time=0.002
+ 29 random_3cnf_1           n=  10 signed SAT            work=   2454 nodes=   339 states=    0 hits=    0 time=0.003
+ 29 random_3cnf_1           n=  10 fused  SAT            work=   2598 nodes=   111 states=   20 hits=    1 time=0.002
+ 30 random_3cnf_2           n=  10 signed UNSAT          work=   2382 nodes=   360 states=    0 hits=    0 time=0.003
+ 30 random_3cnf_2           n=  10 fused  UNSAT          work=   2683 nodes=   117 states=   15 hits=    0 time=0.002
+ 31 random_3cnf_0           n=  12 signed SAT            work=   3360 nodes=   436 states=    0 hits=    0 time=0.004
+ 31 random_3cnf_0           n=  12 fused  SAT            work=   3397 nodes=   136 states=   23 hits=    0 time=0.003
+ 32 random_3cnf_1           n=  12 signed SAT            work=   4504 nodes=   559 states=    0 hits=    0 time=0.005
+ 32 random_3cnf_1           n=  12 fused  SAT            work=   4139 nodes=   161 states=   30 hits=    0 time=0.003
+ 33 random_3cnf_2           n=  12 signed UNSAT          work=   4038 nodes=   593 states=    0 hits=    0 time=0.004
+ 33 random_3cnf_2           n=  12 fused  UNSAT          work=   3451 nodes=   130 states=   16 hits=    0 time=0.002
+ 34 random_3cnf_0           n=  14 signed SAT            work=   9247 nodes=  1390 states=    0 hits=    0 time=0.011
+ 34 random_3cnf_0           n=  14 fused  SAT            work=   4220 nodes=   165 states=   34 hits=    0 time=0.004
+ 35 random_3cnf_1           n=  14 signed SAT            work=   8694 nodes=  1324 states=    0 hits=    0 time=0.011
+ 35 random_3cnf_1           n=  14 fused  SAT            work=   5152 nodes=   169 states=   35 hits=    0 time=0.004
+ 36 random_3cnf_2           n=  14 signed SAT            work=   7201 nodes=   890 states=    0 hits=    0 time=0.008
+ 36 random_3cnf_2           n=  14 fused  SAT            work=   4853 nodes=   183 states=   33 hits=    0 time=0.004
+ 37 random_3cnf_0           n=  16 signed SAT            work=  12584 nodes=  1961 states=    0 hits=    0 time=0.015
+ 37 random_3cnf_0           n=  16 fused  SAT            work=   6421 nodes=   204 states=   35 hits=    0 time=0.004
+ 38 random_3cnf_1           n=  16 signed SAT            work=  12137 nodes=  1444 states=    0 hits=    0 time=0.014
+ 38 random_3cnf_1           n=  16 fused  SAT            work=   6380 nodes=   206 states=   33 hits=    0 time=0.005
+ 39 random_3cnf_2           n=  16 signed UNSAT          work=  12702 nodes=  1916 states=    0 hits=    0 time=0.014
+ 39 random_3cnf_2           n=  16 fused  UNSAT          work=   5303 nodes=   190 states=   28 hits=    0 time=0.004
+ 40 random_3cnf_0           n=  18 signed SAT            work=  38359 nodes=  6431 states=    0 hits=    0 time=0.052
+ 40 random_3cnf_0           n=  18 fused  SAT            work=   8194 nodes=   237 states=   58 hits=    0 time=0.006
+ 41 random_3cnf_1           n=  18 signed SAT            work=  23807 nodes=  3821 states=    0 hits=    0 time=0.028
+ 41 random_3cnf_1           n=  18 fused  SAT            work=   9535 nodes=   244 states=   53 hits=    0 time=0.007
+ 42 random_3cnf_2           n=  18 signed SAT            work=  38128 nodes=  6738 states=    0 hits=    0 time=0.047
+ 42 random_3cnf_2           n=  18 fused  SAT            work=   7597 nodes=   243 states=   39 hits=    0 time=0.005
+ 43 random_3cnf_0           n=  20 signed SAT            work=  51516 nodes=  8112 states=    0 hits=    0 time=0.067
+ 43 random_3cnf_0           n=  20 fused  SAT            work=  10465 nodes=   275 states=   68 hits=    1 time=0.008
+ 44 random_3cnf_1           n=  20 signed SAT            work=  40042 nodes=  5939 states=    0 hits=    0 time=0.045
+ 44 random_3cnf_1           n=  20 fused  SAT            work=  10079 nodes=   269 states=   56 hits=    0 time=0.006
+ 45 random_3cnf_2           n=  20 signed UNSAT          work=  45109 nodes=  7301 states=    0 hits=    0 time=0.053
+ 45 random_3cnf_2           n=  20 fused  UNSAT          work=   8599 nodes=   258 states=   33 hits=    0 time=0.006
+ 46 random_3cnf_0           n=  22 signed SAT            work=  93657 nodes= 15781 states=    0 hits=    0 time=0.133
+ 46 random_3cnf_0           n=  22 fused  SAT            work=  10901 nodes=   301 states=  106 hits=    2 time=0.008
+ 47 random_3cnf_1           n=  22 signed SAT            work=  69059 nodes= 10062 states=    0 hits=    0 time=0.081
+ 47 random_3cnf_1           n=  22 fused  SAT            work=  12132 nodes=   294 states=   71 hits=    2 time=0.009
+ 48 random_3cnf_2           n=  22 signed SAT            work=  81264 nodes= 11994 states=    0 hits=    0 time=0.096
+ 48 random_3cnf_2           n=  22 fused  SAT            work=  12014 nodes=   305 states=   57 hits=    0 time=0.008
+ 49 random_3cnf_0           n=  24 signed SAT            work= 146796 nodes= 23973 states=    0 hits=    0 time=0.216
+ 49 random_3cnf_0           n=  24 fused  SAT            work=  12860 nodes=   338 states=   53 hits=    0 time=0.009
+ 50 random_3cnf_1           n=  24 signed SAT            work=  83839 nodes= 14281 states=    0 hits=    0 time=0.105
+ 50 random_3cnf_1           n=  24 fused  SAT            work=  10600 nodes=   325 states=   42 hits=    0 time=0.009
+ 51 random_3cnf_2           n=  24 signed SAT            work= 274740 nodes= 46562 states=    0 hits=    0 time=0.410
+ 51 random_3cnf_2           n=  24 fused  SAT            work=  14011 nodes=   315 states=   68 hits=    0 time=0.013
+ 52 extended_random_0       n=  26 signed UNKNOWN_BUDGET work= 301579 nodes= 53671 states=    0 hits=    0 time=0.388
+ 52 extended_random_0       n=  26 fused  SAT            work=  19276 nodes=   343 states=  140 hits=    3 time=0.014
+ 53 extended_random_1       n=  26 signed UNKNOWN_BUDGET work= 301384 nodes= 64826 states=    0 hits=    0 time=0.421
+ 53 extended_random_1       n=  26 fused  SAT            work=  14161 nodes=   366 states=   68 hits=    1 time=0.009
+ 54 extended_random_2       n=  26 signed UNSAT          work= 247507 nodes= 37946 states=    0 hits=    0 time=0.297
+ 54 extended_random_2       n=  26 fused  UNSAT          work=  21015 nodes=   389 states=   94 hits=    0 time=0.016
+ 55 extended_random_0       n=  28 signed UNKNOWN_BUDGET work= 301519 nodes= 59388 states=    0 hits=    0 time=0.398
+ 55 extended_random_0       n=  28 fused  UNSAT          work=  18941 nodes=   385 states=   73 hits=    0 time=0.012
+ 56 extended_random_1       n=  28 signed UNKNOWN_BUDGET work= 301492 nodes= 53544 states=    0 hits=    0 time=0.438
+ 56 extended_random_1       n=  28 fused  SAT            work=  20803 nodes=   405 states=  114 hits=    1 time=0.013
+ 57 extended_random_2       n=  28 signed UNKNOWN_BUDGET work= 301575 nodes= 56143 states=    0 hits=    0 time=0.388
+ 57 extended_random_2       n=  28 fused  SAT            work=  17685 nodes=   371 states=   79 hits=    0 time=0.011
+ 58 extended_random_0       n=  30 signed UNKNOWN_BUDGET work= 301599 nodes= 57914 states=    0 hits=    0 time=0.406
+ 58 extended_random_0       n=  30 fused  UNSAT          work=  20577 nodes=   425 states=   64 hits=    0 time=0.013
+ 59 extended_random_1       n=  30 signed UNKNOWN_BUDGET work= 301763 nodes= 48738 states=    0 hits=    0 time=0.400
+ 59 extended_random_1       n=  30 fused  UNSAT          work=  23955 nodes=   436 states=   93 hits=    0 time=0.015
+ 60 extended_random_2       n=  30 signed UNKNOWN_BUDGET work= 301593 nodes= 60683 states=    0 hits=    0 time=0.392
+ 60 extended_random_2       n=  30 fused  SAT            work=  37547 nodes=   428 states=  295 hits=    9 time=0.023
+ 61 extended_random_0       n=  32 signed UNKNOWN_BUDGET work= 301647 nodes= 52586 states=    0 hits=    0 time=0.393
+ 61 extended_random_0       n=  32 fused  UNSAT          work=  27246 nodes=   458 states=  112 hits=    0 time=0.016
+ 62 extended_random_1       n=  32 signed UNKNOWN_BUDGET work= 301616 nodes= 60746 states=    0 hits=    0 time=0.388
+ 62 extended_random_1       n=  32 fused  SAT            work=  24115 nodes=   438 states=  153 hits=    7 time=0.018
+ 63 extended_random_2       n=  32 signed UNKNOWN_BUDGET work= 301601 nodes= 69384 states=    0 hits=    0 time=0.408
+ 63 extended_random_2       n=  32 fused  SAT            work=  25215 nodes=   460 states=  109 hits=    1 time=0.019
+ 64 extended_random_0       n=  36 signed UNKNOWN_BUDGET work= 301777 nodes= 67944 states=    0 hits=    0 time=0.449
+ 64 extended_random_0       n=  36 fused  SAT            work=  36720 nodes=   546 states=  165 hits=    2 time=0.024
+ 65 extended_random_1       n=  36 signed UNKNOWN_BUDGET work= 301764 nodes= 73038 states=    0 hits=    0 time=0.407
+ 65 extended_random_1       n=  36 fused  SAT            work=  41790 nodes=   535 states=  183 hits=    0 time=0.027
+ 66 extended_random_2       n=  36 signed UNKNOWN_BUDGET work= 301857 nodes= 60096 states=    0 hits=    0 time=0.777
+ 66 extended_random_2       n=  36 fused  UNSAT          work=  42693 nodes=   554 states=  155 hits=    0 time=0.039
+ 67 extended_random_0       n=  40 signed UNKNOWN_BUDGET work= 301957 nodes= 68256 states=    0 hits=    0 time=0.429
+ 67 extended_random_0       n=  40 fused  UNSAT          work=  39380 nodes=   590 states=  121 hits=    0 time=0.026
+ 68 extended_random_1       n=  40 signed UNKNOWN_BUDGET work= 301914 nodes= 53343 states=    0 hits=    0 time=0.407
+ 68 extended_random_1       n=  40 fused  SAT            work=  35309 nodes=   561 states=  121 hits=    0 time=0.023
+ 69 extended_random_2       n=  40 signed UNKNOWN_BUDGET work= 301911 nodes= 86934 states=    0 hits=    0 time=0.433
+ 69 extended_random_2       n=  40 fused  UNSAT          work=  46731 nodes=   603 states=  151 hits=    0 time=0.031
+ 70 extended_random_0       n=  48 signed UNKNOWN_BUDGET work= 302306 nodes= 63674 states=    0 hits=    0 time=0.436
+ 70 extended_random_0       n=  48 fused  SAT            work=  95286 nodes=   778 states=  295 hits=    0 time=0.061
+ 71 extended_random_1       n=  48 signed UNKNOWN_BUDGET work= 302278 nodes= 66269 states=    0 hits=    0 time=0.402
+ 71 extended_random_1       n=  48 fused  SAT            work=  91482 nodes=   754 states=  350 hits=    1 time=0.059
+ 72 extended_random_2       n=  48 signed UNKNOWN_BUDGET work= 302336 nodes= 78571 states=    0 hits=    0 time=0.469
+ 72 extended_random_2       n=  48 fused  SAT            work=  54252 nodes=   706 states=  140 hits=    0 time=0.034
+ 73 extended_random_0       n=  56 signed UNKNOWN_BUDGET work= 302626 nodes= 74426 states=    0 hits=    0 time=0.428
+ 73 extended_random_0       n=  56 fused  UNSAT          work= 119985 nodes=   907 states=  316 hits=    0 time=0.074
+ 74 extended_random_1       n=  56 signed UNKNOWN_BUDGET work= 302586 nodes= 79491 states=    0 hits=    0 time=0.407
+ 74 extended_random_1       n=  56 fused  UNSAT          work= 199212 nodes=   872 states=  600 hits=    0 time=0.122
+ 75 extended_random_2       n=  56 signed UNKNOWN_BUDGET work= 302607 nodes= 67880 states=    0 hits=    0 time=0.404
+ 75 extended_random_2       n=  56 fused  UNSAT          work= 123599 nodes=   878 states=  313 hits=    0 time=0.077
+ 76 extended_random_0       n=  64 signed UNKNOWN_BUDGET work= 302984 nodes= 75497 states=    0 hits=    0 time=0.442
+ 76 extended_random_0       n=  64 fused  SAT            work= 232503 nodes=  1044 states=  698 hits=    4 time=0.169
+ 77 extended_random_1       n=  64 signed UNKNOWN_BUDGET work= 302945 nodes= 88546 states=    0 hits=    0 time=0.464
+ 77 extended_random_1       n=  64 fused  UNSAT          work= 222374 nodes=  1023 states=  525 hits=    0 time=0.152
+ 78 extended_random_2       n=  64 signed UNKNOWN_BUDGET work= 302974 nodes= 83072 states=    0 hits=    0 time=0.463
+ 78 extended_random_2       n=  64 fused  SAT            work= 198645 nodes=  1056 states=  690 hits=   10 time=0.149
+ 79 stream80_random_0       n=  80 signed UNKNOWN_BUDGET work= 303688 nodes= 59453 states=    0 hits=    0 time=0.439
+ 79 stream80_random_0       n=  80 fused  UNKNOWN_BUDGET work= 500001 nodes=  1307 states= 1114 hits=    2 time=0.426
+ 80 stream80_random_1       n=  80 signed UNKNOWN_BUDGET work= 303677 nodes= 63842 states=    0 hits=    0 time=0.418
+ 80 stream80_random_1       n=  80 fused  UNKNOWN_BUDGET work= 500001 nodes=  1314 states= 1009 hits=    0 time=0.407
+ 81 stream80_random_2       n=  80 signed UNKNOWN_BUDGET work= 303675 nodes= 58498 states=    0 hits=    0 time=0.402
+ 81 stream80_random_2       n=  80 fused  UNKNOWN_BUDGET work= 500001 nodes=  1315 states=  983 hits=    0 time=0.416
+ 82 random_extended_0       n=  96 signed UNKNOWN_BUDGET work= 304344 nodes= 88397 states=    0 hits=    0 time=0.452
+ 82 random_extended_0       n=  96 fused  UNKNOWN_BUDGET work= 500001 nodes=  1518 states= 1338 hits=   32 time=0.513
+ 83 random_extended_1       n=  96 signed UNKNOWN_BUDGET work= 304335 nodes= 63752 states=    0 hits=    0 time=0.424
+ 83 random_extended_1       n=  96 fused  UNKNOWN_BUDGET work= 500001 nodes=  1564 states=  816 hits=    0 time=0.478
+ 84 random_extended_2       n=  96 signed UNKNOWN_BUDGET work= 304325 nodes= 79599 states=    0 hits=    0 time=0.440
+ 84 random_extended_2       n=  96 fused  UNKNOWN_BUDGET work= 500001 nodes=  1558 states=  810 hits=    0 time=0.502
+ 85 random_extended_0       n= 112 signed UNKNOWN_BUDGET work= 305011 nodes= 92783 states=    0 hits=    0 time=0.465
+ 85 random_extended_0       n= 112 fused  UNKNOWN_BUDGET work= 500001 nodes=  1821 states=  616 hits=    0 time=0.400
+ 86 random_extended_1       n= 112 signed UNKNOWN_BUDGET work= 304997 nodes= 65967 states=    0 hits=    0 time=0.420
+ 86 random_extended_1       n= 112 fused  UNKNOWN_BUDGET work= 500001 nodes=  1762 states=  742 hits=    0 time=0.532
+ 87 random_extended_2       n= 112 signed UNKNOWN_BUDGET work= 305042 nodes= 61454 states=    0 hits=    0 time=0.410
+ 87 random_extended_2       n= 112 fused  UNKNOWN_BUDGET work= 500001 nodes=  1766 states=  737 hits=    0 time=0.489
+ 88 random_extended_0       n= 128 signed UNKNOWN_BUDGET work= 305723 nodes= 89284 states=    0 hits=    0 time=0.439
+ 88 random_extended_0       n= 128 fused  UNKNOWN_BUDGET work= 500001 nodes=  1958 states=  542 hits=    0 time=0.615
+ 89 random_extended_1       n= 128 signed UNKNOWN_BUDGET work= 305740 nodes= 84576 states=    0 hits=    0 time=0.429
+ 89 random_extended_1       n= 128 fused  UNKNOWN_BUDGET work= 500001 nodes=  1947 states=  663 hits=    0 time=0.511
+ 90 random_extended_2       n= 128 signed UNKNOWN_BUDGET work= 305743 nodes= 70576 states=    0 hits=    0 time=0.431
+ 90 random_extended_2       n= 128 fused  UNKNOWN_BUDGET work= 500001 nodes=  1914 states=  644 hits=    0 time=0.551
+ 91 affine_parity_chain     n=  64 signed SAT            work=    744 nodes=     0 states=    0 hits=    0 time=0.002
+ 91 affine_parity_chain     n=  64 fused  SAT            work=    744 nodes=     0 states=    0 hits=    0 time=0.002
+ 92 mixed_equality_chain    n=  64 signed SAT            work=    700 nodes=     1 states=    0 hits=    0 time=0.002
+ 92 mixed_equality_chain    n=  64 fused  SAT            work=    705 nodes=     1 states=    1 hits=    0 time=0.002
+ 93 affine_parity_chain     n= 256 signed SAT            work=   3048 nodes=     0 states=    0 hits=    0 time=0.010
+ 93 affine_parity_chain     n= 256 fused  SAT            work=   3048 nodes=     0 states=    0 hits=    0 time=0.010
+ 94 mixed_equality_chain    n= 256 signed SAT            work=   2236 nodes=     1 states=    0 hits=    0 time=0.007
+ 94 mixed_equality_chain    n= 256 fused  SAT            work=   2241 nodes=     1 states=    1 hits=    0 time=0.006
+ 95 affine_parity_chain     n= 512 signed SAT            work=   6120 nodes=     0 states=    0 hits=    0 time=0.022
+ 95 affine_parity_chain     n= 512 fused  SAT            work=   6120 nodes=     0 states=    0 hits=    0 time=0.021
+ 96 mixed_equality_chain    n= 512 signed SAT            work=   4284 nodes=     1 states=    0 hits=    0 time=0.012
+ 96 mixed_equality_chain    n= 512 fused  SAT            work=   4289 nodes=     1 states=    1 hits=    0 time=0.012
+ 97 affine_parity_chain     n=1024 signed SAT            work=  12264 nodes=     0 states=    0 hits=    0 time=0.052
+ 97 affine_parity_chain     n=1024 fused  SAT            work=  12264 nodes=     0 states=    0 hits=    0 time=0.042
+ 98 mixed_equality_chain    n=1024 signed SAT            work=   8380 nodes=     1 states=    0 hits=    0 time=0.027
+ 98 mixed_equality_chain    n=1024 fused  SAT            work=   8385 nodes=     1 states=    1 hits=    0 time=0.026
+ 99 signed_replicas         n=  64 signed SAT            work=  10116 nodes=  1514 states=    0 hits=    0 time=0.011
+ 99 signed_replicas         n=  64 fused  SAT            work=  11565 nodes=   529 states=  157 hits=    2 time=0.009
+100 signed_replicas         n= 256 signed SAT            work=  39910 nodes=  6002 states=    0 hits=    0 time=0.044
+100 signed_replicas         n= 256 fused  SAT            work=  46313 nodes=  2076 states=  633 hits=    9 time=0.037
+101 signed_replicas         n=1024 signed SAT            work= 157437 nodes= 23632 states=    0 hits=    0 time=0.178
+101 signed_replicas         n=1024 fused  SAT            work= 184506 nodes=  8237 states= 2524 hits=   23 time=0.149
+Counter({('fused', 'SAT'): 73, ('signed', 'SAT'): 58, ('signed', 'UNKNOWN_BUDGET'): 38, ('fused', 'UNSAT'): 17, ('fused', 'UNKNOWN_BUDGET'): 12, ('signed', 'UNSAT'): 6})

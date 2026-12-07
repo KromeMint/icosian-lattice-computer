@@ -1,0 +1,50 @@
+nonlinear_chain        n=  64 fused SAT            work=    905 nodes=     3 rewrites=    0 residual=   0
+nonlinear_chain        n=  64 goals SAT            work=    932 nodes=     3 rewrites=    3 residual=   2
+nonlinear_chain        n= 256 fused UNSAT          work=   3336 nodes=     3 rewrites=    0 residual=   0
+nonlinear_chain        n= 256 goals UNSAT          work=   3366 nodes=     3 rewrites=    4 residual=   2
+nonlinear_chain        n=1024 fused SAT            work=  14345 nodes=     3 rewrites=    0 residual=   0
+nonlinear_chain        n=1024 goals SAT            work=  14344 nodes=     3 rewrites=    2 residual=   1
+wide_and               n= 127 fused SAT            work=   1530 nodes=   127 rewrites=    0 residual=   0
+wide_and               n= 127 goals SAT            work=   1847 nodes=    64 rewrites=   63 residual=  64
+wide_or                n= 127 fused SAT            work=   1530 nodes=   127 rewrites=    0 residual=   0
+wide_or                n= 127 goals SAT            work=   3548 nodes=   127 rewrites=   63 residual=   1
+wide_alternating       n= 127 fused SAT            work=   1530 nodes=   127 rewrites=    0 residual=   0
+wide_alternating       n= 127 goals SAT            work=   1533 nodes=   127 rewrites=    1 residual=   1
+wide_and               n= 511 fused SAT            work=   6138 nodes=   511 rewrites=    0 residual=   0
+wide_and               n= 511 goals SAT            work=   7415 nodes=   256 rewrites=  255 residual= 256
+wide_or                n= 511 fused SAT            work=   6138 nodes=   511 rewrites=    0 residual=   0
+wide_or                n= 511 goals SAT            work=  38780 nodes=   511 rewrites=  255 residual=   1
+wide_alternating       n= 511 fused SAT            work=   6138 nodes=   511 rewrites=    0 residual=   0
+wide_alternating       n= 511 goals SAT            work=   6141 nodes=   511 rewrites=    1 residual=   1
+wide_and               n=1023 fused SAT            work=  12282 nodes=  1023 rewrites=    0 residual=   0
+wide_and               n=1023 goals SAT            work=  14839 nodes=   512 rewrites=  511 residual= 512
+wide_or                n=1023 fused SAT            work=  12282 nodes=  1023 rewrites=    0 residual=   0
+wide_or                n=1023 goals SAT            work= 143100 nodes=  1023 rewrites=  511 residual=   1
+wide_alternating       n=1023 fused SAT            work=  12282 nodes=  1023 rewrites=    0 residual=   0
+wide_alternating       n=1023 goals SAT            work=  12285 nodes=  1023 rewrites=    1 residual=   1
+tseitin_and            n=1023 fused SAT            work=  41538 nodes=  1023 rewrites=    0 residual=   0
+tseitin_and            n=1023 goals SAT            work=  44095 nodes=   512 rewrites=  511 residual= 512
+tseitin_or             n=1023 fused SAT            work=  41439 nodes=  1023 rewrites=    0 residual=   0
+tseitin_or             n=1023 goals SAT            work= 172257 nodes=  1023 rewrites=  511 residual=   1
+tseitin_alternating    n=1023 fused SAT            work=  41439 nodes=  1023 rewrites=    0 residual=   0
+tseitin_alternating    n=1023 goals SAT            work=  41442 nodes=  1023 rewrites=    1 residual=   1
+planted_circuit        n=  64 fused SAT            work=   1068 nodes=    45 rewrites=    0 residual=   0
+planted_circuit        n=  64 goals SAT            work=   1134 nodes=    38 rewrites=   30 residual=   4
+planted_circuit        n= 256 fused SAT            work=   3409 nodes=    75 rewrites=    0 residual=   0
+planted_circuit        n= 256 goals SAT            work=   3362 nodes=    69 rewrites=   20 residual=   3
+planted_circuit        n=1024 fused SAT            work=  10965 nodes=   102 rewrites=    0 residual=   0
+planted_circuit        n=1024 goals SAT            work=  10855 nodes=    90 rewrites=   23 residual=   5
+nonlinear_replicas     n=1024 fused SAT            work=  17408 nodes=   512 rewrites=    0 residual=   0
+nonlinear_replicas     n=1024 goals SAT            work=  21632 nodes=   512 rewrites=  512 residual= 256
+circuitized_8          n= 109 fused SAT            work=   2705 nodes=   203 rewrites=    0 residual=   0
+circuitized_8          n= 109 goals SAT            work=   3273 nodes=    86 rewrites=  101 residual=  33
+circuitized_16         n= 219 fused SAT            work=  19429 nodes=  2895 rewrites=    0 residual=   0
+circuitized_16         n= 219 goals SAT            work=   9017 nodes=   204 rewrites=  203 residual=  68
+circuitized_24         n= 329 fused SAT            work= 234282 nodes= 42965 rewrites=    0 residual=   0
+circuitized_24         n= 329 goals SAT            work=  16730 nodes=   338 rewrites=  305 residual= 102
+circuitized_40         n= 549 fused UNKNOWN_BUDGET work= 306443 nodes= 58715 rewrites=    0 residual=   0
+circuitized_40         n= 549 goals UNSAT          work=  45344 nodes=   590 rewrites=  509 residual= 170
+circuitized_64         n= 879 fused UNKNOWN_BUDGET work= 310245 nodes= 88331 rewrites=    0 residual=   0
+circuitized_64         n= 879 goals SAT            work= 242951 nodes=  1044 rewrites=  815 residual= 272
+circuitized_128        n=1759 fused UNKNOWN_BUDGET work= 320445 nodes= 95663 rewrites=    0 residual=   0
+circuitized_128        n=1759 goals UNKNOWN_BUDGET work= 500001 nodes=  1953 rewrites= 1631 residual= 544

@@ -1,0 +1,61 @@
+nae_chain             n= 16 SAT            frontier= 2 nodes=    152 reachable=     84 calls=     239 ms=      5.7 reference=3194 
+nae_chain             n= 32 SAT            frontier= 2 nodes=    328 reachable=    180 calls=     511 ms=      9.1 reference=7049156 
+nae_chain             n= 64 SAT            frontier= 2 nodes=    680 reachable=    372 calls=    1055 ms=     21.3 reference=34335360355130 
+nae_chain             n=128 SAT            frontier= 2 nodes=   1384 reachable=    756 calls=    2143 ms=     58.5 reference=814611591808161107 
+nae_chain             n=256 SAT            frontier= 2 nodes=   2792 reachable=   1524 calls=    4319 ms=    168.6 reference=458530826114150735 
+nae_chain             n=512 SAT            frontier= 2 nodes=   5608 reachable=   3060 calls=    8671 ms=    728.8 reference=145279535205231319 
+random_3cnf_0         n=  8 SAT            frontier= 7 nodes=    191 reachable=     85 calls=     509 ms=     13.1 reference=4 
+random_3cnf_1         n=  8 SAT            frontier= 6 nodes=    149 reachable=     63 calls=     383 ms=      8.8 reference=2 
+random_3cnf_2         n=  8 SAT            frontier= 6 nodes=    165 reachable=     67 calls=     399 ms=      6.1 reference=1 
+random_3cnf_0         n= 10 SAT            frontier= 8 nodes=    319 reachable=    126 calls=     801 ms=     11.8 reference=10 
+random_3cnf_1         n= 10 SAT            frontier= 8 nodes=    259 reachable=     89 calls=     665 ms=      6.2 reference=7 
+random_3cnf_2         n= 10 UNSAT          frontier= 8 nodes=    260 reachable=     92 calls=     592 ms=      6.1 reference=0 
+random_3cnf_0         n= 12 SAT            frontier= 9 nodes=    329 reachable=    118 calls=     927 ms=      7.7 reference=3 
+random_3cnf_1         n= 12 SAT            frontier= 9 nodes=    438 reachable=    123 calls=    1113 ms=     14.2 reference=4 
+random_3cnf_2         n= 12 UNSAT          frontier= 9 nodes=    358 reachable=    124 calls=     959 ms=     10.0 reference=0 
+random_3cnf_0         n= 14 SAT            frontier=10 nodes=    780 reachable=    211 calls=    2099 ms=     21.0 reference=9 
+random_3cnf_1         n= 14 SAT            frontier=10 nodes=    642 reachable=    172 calls=    1791 ms=     12.2 reference=3 
+random_3cnf_2         n= 14 SAT            frontier=10 nodes=    541 reachable=    174 calls=    1355 ms=     23.6 reference=5 
+random_3cnf_0         n= 16 SAT            frontier=12 nodes=    750 reachable=    215 calls=    2023 ms=     13.4 reference=1 
+random_3cnf_1         n= 16 SAT            frontier=12 nodes=    868 reachable=    228 calls=    2419 ms=     13.5 reference=4 
+random_3cnf_2         n= 16 UNSAT          frontier=11 nodes=   1004 reachable=    264 calls=    2593 ms=     14.8 reference=0 
+random_3cnf_0         n= 18 SAT            frontier=14 nodes=   1703 reachable=    441 calls=    4935 ms=     23.7 reference=31 
+random_3cnf_1         n= 18 SAT            frontier=14 nodes=   1700 reachable=    535 calls=    5597 ms=     25.2 reference=2 
+random_3cnf_2         n= 18 SAT            frontier=13 nodes=   1310 reachable=    341 calls=    3901 ms=     17.3 reference=1 
+random_3cnf_0         n= 20 SAT            frontier=15 nodes=   2098 reachable=    654 calls=    6839 ms=     26.5 reference=32 
+random_3cnf_1         n= 20 SAT            frontier=14 nodes=   2246 reachable=    538 calls=    6449 ms=     24.7 reference=1 
+random_3cnf_2         n= 20 UNSAT          frontier=15 nodes=   1631 reachable=    416 calls=    4819 ms=     20.3 reference=0 
+random_3cnf_0         n= 22 SAT            frontier=15 nodes=   4477 reachable=    967 calls=   14033 ms=     50.6 reference=113 
+random_3cnf_1         n= 22 SAT            frontier=16 nodes=   3240 reachable=   1039 calls=   10417 ms=     38.0 reference=17 
+random_3cnf_2         n= 22 SAT            frontier=16 nodes=   2374 reachable=    672 calls=    6419 ms=     28.1 reference=3 
+random_3cnf_0         n= 24 SAT            frontier=17 nodes=   5177 reachable=   1164 calls=   18041 ms=     55.6 reference=1 
+random_3cnf_1         n= 24 SAT            frontier=16 nodes=   3179 reachable=    808 calls=    8989 ms=     34.9 reference=4 
+random_3cnf_2         n= 24 SAT            frontier=17 nodes=   6406 reachable=   1361 calls=   21727 ms=     76.2 reference=6 
+extended_random_0     n= 26 SAT            frontier=18 nodes=   9326 reachable=   2304 calls=   31309 ms=    105.3 reference=356 
+extended_random_1     n= 26 SAT            frontier=19 nodes=  13067 reachable=   3022 calls=   42193 ms=    127.2 reference=8 
+extended_random_2     n= 26 UNSAT          frontier=19 nodes=   7414 reachable=   1854 calls=   26034 ms=     79.0 reference=0 
+extended_random_0     n= 28 UNSAT          frontier=19 nodes=   9227 reachable=   3621 calls=   30718 ms=     88.0 reference=0 
+extended_random_1     n= 28 SAT            frontier=20 nodes=  10868 reachable=   3020 calls=   38239 ms=    112.6 reference=39 
+extended_random_2     n= 28 SAT            frontier=20 nodes=  16340 reachable=   6117 calls=   63471 ms=    179.0 reference=12 
+extended_random_0     n= 30 UNSAT          frontier=21 nodes=  14450 reachable=   4133 calls=   48635 ms=    136.2 reference=0 
+extended_random_1     n= 30 UNSAT          frontier=21 nodes=  14742 reachable=   4357 calls=   56660 ms=    152.5 reference=0 
+extended_random_2     n= 30 SAT            frontier=20 nodes=  18627 reachable=   5431 calls=   59733 ms=    180.8 reference=395 
+extended_random_0     n= 32 UNSAT          frontier=21 nodes=  16162 reachable=   4750 calls=   52273 ms=    153.3 reference=0 
+extended_random_1     n= 32 SAT            frontier=22 nodes=  28405 reachable=   8005 calls=   97069 ms=    310.5 reference=482 
+extended_random_2     n= 32 SAT            frontier=24 nodes=  97294 reachable=  29032 calls=  331395 ms=   1182.5 reference=54 
+extended_random_0     n= 36 SAT            frontier=25 nodes=  81070 reachable=  14813 calls=  284009 ms=    803.7 reference=70 
+extended_random_1     n= 36 SAT            frontier=26 nodes= 111689 reachable=  32286 calls=  510167 ms=   1521.7 reference=38 
+extended_random_2     n= 36 UNSAT          frontier=26 nodes=  55455 reachable=  23940 calls=  188001 ms=    536.5 reference=0 
+extended_random_0     n= 40 UNSAT          frontier=29 nodes= 149876 reachable=  46971 calls=  585773 ms=   1754.9 reference=0 
+extended_random_1     n= 40 SAT            frontier=28 nodes= 173314 reachable=  49561 calls=  803463 ms=   2477.7 reference=8 
+extended_random_2     n= 40 UNSAT          frontier=27 nodes= 181515 reachable=  68845 calls=  793824 ms=   2430.6 reference=0 
+extended_random_0     n= 48 UNKNOWN_BUDGET frontier=34 nodes= 215502 reachable=  37211 calls= 1000290 ms=   3092.4 reference=4 DAG apply cache budget exceeded
+extended_random_1     n= 48 UNKNOWN_BUDGET frontier=31 nodes= 273483 reachable=  66884 calls= 1000287 ms=   3344.2 reference=132 DAG apply cache budget exceeded
+extended_random_2     n= 48 UNKNOWN_BUDGET frontier=34 nodes= 258433 reachable=  40455 calls= 1000295 ms=   3219.6 reference=10 DAG apply cache budget exceeded
+extended_random_0     n= 56 UNKNOWN_BUDGET frontier=38 nodes= 300000 reachable= 154784 calls=  733371 ms=   2769.0 reference=0 DAG unique node budget exceeded
+extended_random_1     n= 56 UNKNOWN_BUDGET frontier=33 nodes= 300000 reachable=  16698 calls=  635527 ms=   2299.9 reference=0 DAG unique node budget exceeded
+extended_random_2     n= 56 UNKNOWN_BUDGET frontier=37 nodes= 300000 reachable= 177805 calls=  880255 ms=   3040.5 reference=0 DAG unique node budget exceeded
+extended_random_0     n= 64 UNKNOWN_BUDGET frontier=34 nodes= 300000 reachable= 210017 calls=  661121 ms=   2701.0 reference=912 DAG unique node budget exceeded
+extended_random_1     n= 64 UNKNOWN_BUDGET frontier=37 nodes= 300000 reachable= 119399 calls=  945395 ms=   3463.8 reference=0 DAG unique node budget exceeded
+extended_random_2     n= 64 UNKNOWN_BUDGET frontier=33 nodes= 300000 reachable=  23345 calls=  660152 ms=   2365.1 reference=2772 DAG unique node budget exceeded
+COMPLETE Counter({'SAT': 39, 'UNSAT': 12, 'UNKNOWN_BUDGET': 9})

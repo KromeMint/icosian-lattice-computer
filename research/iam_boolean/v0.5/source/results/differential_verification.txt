@@ -1,0 +1,7 @@
+SIGNED QUOTIENT VERIFIED: 256 functions -> 128 classes; 1536 cofactors; 4096 apply cases; 1000 fused/overlap cases
+NONLINEAR VERIFIED: 1144 formulas x 2 orders; all 16 native gates, finite-difference and signed-lift identities; budget checks
+DIFFERENTIAL MODE VERIFIED: signed
+NONLINEAR VERIFIED: 1144 formulas x 2 orders; all 16 native gates, finite-difference and signed-lift identities; budget checks
+DIFFERENTIAL MODE VERIFIED: fused
+NONLINEAR VERIFIED: 1144 formulas x 2 orders; all 16 native gates, finite-difference and signed-lift identities; budget checks
+DIFFERENTIAL MODE VERIFIED: goals

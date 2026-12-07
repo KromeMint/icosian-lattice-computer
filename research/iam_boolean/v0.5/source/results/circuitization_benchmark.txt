@@ -1,0 +1,6 @@
+8 -> 109 selected 101 seeds 8 SAT verified True
+16 -> 219 selected 203 seeds 16 SAT verified True
+24 -> 329 selected 305 seeds 24 SAT verified True
+40 -> 549 selected 509 seeds 40 UNKNOWN_BUDGET verified False
+64 -> 879 selected 815 seeds 64 UNKNOWN_BUDGET verified False
+128 -> 1759 selected 1631 seeds 128 UNKNOWN_BUDGET verified False

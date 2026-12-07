@@ -1,0 +1,6 @@
+{'n': 64, 'clauses': 250, 'free': 2, 'rank': 62, 'patterns': 4, 'word_bits': 256, 'status': 'SAT', 'count': 2, 'reference': 2, 'work': 3361, 'elapsed_ms': 30.856}
+{'n': 256, 'clauses': 1018, 'free': 2, 'rank': 254, 'patterns': 4, 'word_bits': 1024, 'status': 'SAT', 'count': 3, 'reference': 3, 'work': 13729, 'elapsed_ms': 156.918}
+{'n': 1024, 'clauses': 4090, 'free': 2, 'rank': 1022, 'patterns': 4, 'word_bits': 4096, 'status': 'SAT', 'count': 4, 'reference': 4, 'work': 55201, 'elapsed_ms': 614.297}
+{'n': 1024, 'clauses': 4066, 'free': 8, 'rank': 1016, 'patterns': 256, 'word_bits': 262144, 'status': 'SAT', 'count': 192, 'reference': 192, 'work': 128170, 'elapsed_ms': 578.63}
+{'n': 1024, 'clauses': 4050, 'free': 12, 'rank': 1012, 'patterns': 4096, 'word_bits': 4194304, 'status': 'SAT', 'count': 3072, 'reference': 3072, 'work': 1589658, 'elapsed_ms': 593.266}
+ALL MIXED CORE PROJECTIONS VERIFIED

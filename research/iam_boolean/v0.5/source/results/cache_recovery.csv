@@ -1,0 +1,10 @@
+case,n,status,count,reference,reason,arena,cache_flushes,cache_entries_evicted,calls,elapsed_ms
+extended_random_0,48,UNKNOWN_BUDGET,,4,DAG unique node budget exceeded,300000,1,500000,1472968,13401.417
+extended_random_1,48,UNKNOWN_BUDGET,,132,DAG unique node budget exceeded,300000,1,500000,1073920,4721.642
+extended_random_2,48,UNKNOWN_BUDGET,,10,DAG unique node budget exceeded,300000,1,500000,1300991,6447.678
+extended_random_0,56,UNKNOWN_BUDGET,,0,DAG unique node budget exceeded,300000,0,0,733371,3510.189
+extended_random_1,56,UNKNOWN_BUDGET,,0,DAG unique node budget exceeded,300000,0,0,635527,2606.335
+extended_random_2,56,UNKNOWN_BUDGET,,0,DAG unique node budget exceeded,300000,0,0,880255,4955.9
+extended_random_0,64,UNKNOWN_BUDGET,,912,DAG unique node budget exceeded,300000,0,0,705844,5673.157
+extended_random_1,64,UNKNOWN_BUDGET,,0,DAG unique node budget exceeded,300000,0,0,1107893,5223.781
+extended_random_2,64,UNKNOWN_BUDGET,,2772,DAG unique node budget exceeded,300000,0,0,660152,2571.636
