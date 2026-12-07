@@ -1,0 +1,16 @@
+{
+  "paired_0.json": {
+    "archive": "paired_0.json.xz",
+    "raw_sha256": "fed2626001d22e5ac463cb3892ce2f8d1dcb4f537eb2373bf73a9e30f2900a00",
+    "compressed_sha256": "da5fbcdab7f6750abc870ecf28cc5235a883f5d60a37aa1b8049e5bfac01645d",
+    "size": 255052,
+    "blob_sha": "8347df93aa56be486f2e691519468e8db01ac2c5"
+  },
+  "paired_1.json": {
+    "archive": "paired_1.json.xz",
+    "raw_sha256": "d5dd0f0c9b255ddbf5e014269cfa509dc79209213f71480a06418795b26b1280",
+    "compressed_sha256": "940a214259ed73136e830b19677ba077fe5ebcf7aed75088c96a2fee1b98ebc0",
+    "size": 363636,
+    "blob_sha": "df92fa00da5ec5dddd2b27348be892a2a48ce420"
+  }
+}

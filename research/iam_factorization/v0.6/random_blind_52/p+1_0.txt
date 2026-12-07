@@ -1,0 +1,2 @@
+START 0 p+1 14784751702857197468767714000613 52
+RESULT {"trial": 0, "k": 52, "N": 14784751702857197468767714000613, "mode": "p+1", "status": "NO_FACTOR_STAGE1", "factors": [], "logs": [{"base": 3, "gcd": 1}, {"base": 5, "gcd": 1}, {"base": 7, "gcd": 1}, {"base": 11, "gcd": 1}], "elapsed_s": 0.216480928999772}

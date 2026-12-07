@@ -1,0 +1,2 @@
+START 1 brent 12944290656983772078636016432277 52
+RESULT {"trial": 1, "k": 52, "N": 12944290656983772078636016432277, "mode": "brent", "status": "UNKNOWN_BUDGET", "factors": [], "steps": 80000000, "gcds": 262150, "elapsed_s": 29.3115964790004}
