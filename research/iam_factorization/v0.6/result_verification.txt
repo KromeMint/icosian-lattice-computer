@@ -1,0 +1,2 @@
+PASS: 6 semiprimes; 36 recursive primality certificates
+PASS: 25 factorization results verified; 4 unknown outcomes retained; 14 recorded stage-one no-factor outcomes

@@ -1,0 +1,2 @@
+PLAN [{'Q': 63, 'active': 580, 'estimated_indices': '721610371068735/46189', 'score': '724289333068735/46189'}, {'Q': 95, 'active': 1305, 'estimated_indices': '3505614452489056/323323', 'score': '3547808103989056/323323'}, {'Q': 127, 'active': 2331, 'estimated_indices': '238595850556424/29393', 'score': '245447358856424/29393'}] selected 127
+RECOVERY UNKNOWN_INDEX_BUDGET 14530 34359734772 93.73958072300047

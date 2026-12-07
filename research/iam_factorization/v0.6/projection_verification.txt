@@ -1,0 +1,1 @@
+PASS 504 explicit modular pair comparisons; 340 prime field equivalences; 420 exhaustive factor-set controls; 963 cell scans; 30 rough true-cell preservation tests
