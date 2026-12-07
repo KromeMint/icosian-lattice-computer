@@ -1,0 +1,5 @@
+{'Q': 127, 'cells': 3592, 'span': 17466072176520, 'index_lower': 260102063896, 'index_upper': 260197097113, 'leaf_lower': 95063565, 'leaf_upper': 95063565, 'peak_leaf_upper': 725760, 'elapsed_s': 0.866723267999987}
+{'Q': 191, 'cells': 8088, 'span': 11600203715677, 'index_lower': 248570728073, 'index_upper': 248636224772, 'leaf_lower': 65570709, 'leaf_upper': 65570709, 'peak_leaf_upper': 419904, 'elapsed_s': 1.8215192540001226}
+{'Q': 255, 'cells': 14352, 'span': 8703098636109, 'index_lower': 220095082530, 'index_upper': 220152851276, 'leaf_lower': 57911560, 'leaf_upper': 57911560, 'peak_leaf_upper': 276480, 'elapsed_s': 3.419628214000113}
+{'Q': 383, 'cells': 32445, 'span': 5775039893422, 'index_lower': 194010115208, 'index_upper': 194068038519, 'leaf_lower': 52066462, 'leaf_upper': 52071102, 'peak_leaf_upper': 86016, 'elapsed_s': 7.3287284540001565}
+{'Q': 511, 'cells': 57627, 'span': 4331010184456, 'index_lower': 182118507029, 'index_upper': 182163651614, 'leaf_lower': 40395748, 'leaf_upper': 40400232, 'peak_leaf_upper': 72576, 'elapsed_s': 12.782646415000045}

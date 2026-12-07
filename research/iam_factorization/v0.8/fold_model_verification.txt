@@ -1,0 +1,5 @@
+PASS 300 exact fold-tree bound checks
+{'Q': 63, 'cells': 890, 'span': 35422386127894, 'index_lower': 342147274812, 'index_upper': 342266923998, 'leaf_lower': 119655875, 'leaf_upper': 119655875, 'elapsed_s': 0.23773921500014694}
+{'Q': 95, 'cells': 2008, 'span': 23438075798478, 'index_lower': 308333489398, 'index_upper': 308417465740, 'leaf_lower': 83995643, 'leaf_upper': 83995643, 'elapsed_s': 0.4620933789999526}
+{'Q': 127, 'cells': 3592, 'span': 17466072176520, 'index_lower': 260102063896, 'index_upper': 260197097113, 'leaf_lower': 95063565, 'leaf_upper': 95063565, 'elapsed_s': 0.7940528479998648}
+{'Q': 191, 'cells': 8088, 'span': 11600203715677, 'index_lower': 248570728073, 'index_upper': 248636224772, 'leaf_lower': 65570709, 'leaf_upper': 65570709, 'elapsed_s': 1.7357028860001265}
