@@ -1,0 +1,1 @@
+PASS 310 verified result rows; 39 native factorizations

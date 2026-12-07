@@ -1,0 +1,1 @@
+PASS 514 exact factor-set controls; 20,000 signed-gap lifts; 120 clock ticks and antipodes; 8 native mask entries

@@ -1,0 +1,1 @@
+PASS 8190 square criteria; 1920 exact projected/nonprojected wheel sets; 26400 high-scale membership tests; 350 segmented masks; 788 factor-set controls; 558 prime density cases; 400 aligned/unaligned optimized search controls; budget tests.

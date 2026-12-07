@@ -1,0 +1,1 @@
+PASS 1200 factor-set controls x four phase moduli plus paired projection; all 60 odd residues modulo 120; within-clock phase steps
