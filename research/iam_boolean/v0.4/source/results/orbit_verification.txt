@@ -1,0 +1,10 @@
+PASS native signed face transports: {'face_permutations': 8, 'transported_tick_checks': 960, 'preserves_original_clock_partition': 1, 'commutes_with_tick': 1}
+PASS six input-relabeling orbits of the sixteen Boolean operators
+PASS exhaustive 256 ternary truth-set affine classification (universal relation implicit)
+PASS 508 signed relation cycles against exact H30 phase balance
+PASS 48 signed-orbit transports, heuristic matched 48/48
+PASS 3300 independent count checks on four ablations {'UNSAT': 2660, 'SAT': 640}
+PASS affine rank and mixed equality chain at 128,512,1024 variables
+PASS signed replicas: states 320 -> 48, orbit hits 66
+PASS work/memo/count-bits fail closed
+ALL NATIVE ORBIT/LINEAR VERIFICATIONS PASSED

@@ -1,0 +1,4 @@
+PASS 240 independent literal reference checks
+{'case': 'random_extended_0', 'n': 128, 'reference': 0, 'states': 30608, 'elapsed_ms': 14932.054, 'verified': True}
+{'case': 'random_extended_1', 'n': 128, 'reference': 29302733, 'states': 66093, 'elapsed_ms': 20365.678, 'verified': True}
+{'case': 'random_extended_2', 'n': 128, 'reference': 0, 'states': 39586, 'elapsed_ms': 19934.602, 'verified': True}

@@ -1,0 +1,61 @@
+nae_chain             n= 16 SAT            frontier= 2 arena=    152 total=    152 reachable=     84 calls=     239 ms=      4.8 reference=3194 
+nae_chain             n= 32 SAT            frontier= 2 arena=    328 total=    328 reachable=    180 calls=     511 ms=     10.7 reference=7049156 
+nae_chain             n= 64 SAT            frontier= 2 arena=    680 total=    680 reachable=    372 calls=    1055 ms=     22.3 reference=34335360355130 
+nae_chain             n=128 SAT            frontier= 2 arena=   1384 total=   1384 reachable=    756 calls=    2143 ms=     75.3 reference=814611591808161107 
+nae_chain             n=256 SAT            frontier= 2 arena=   2792 total=   2792 reachable=   1524 calls=    4319 ms=    166.5 reference=458530826114150735 
+nae_chain             n=512 SAT            frontier= 2 arena=   5608 total=   5608 reachable=   3060 calls=    8671 ms=    574.7 reference=145279535205231319 
+random_3cnf_0         n=  8 SAT            frontier= 7 arena=    191 total=    191 reachable=     85 calls=     509 ms=      5.3 reference=4 
+random_3cnf_1         n=  8 SAT            frontier= 6 arena=    149 total=    149 reachable=     63 calls=     383 ms=      4.4 reference=2 
+random_3cnf_2         n=  8 SAT            frontier= 6 arena=    165 total=    165 reachable=     67 calls=     399 ms=      4.2 reference=1 
+random_3cnf_0         n= 10 SAT            frontier= 8 arena=    319 total=    319 reachable=    126 calls=     801 ms=      6.9 reference=10 
+random_3cnf_1         n= 10 SAT            frontier= 8 arena=    259 total=    259 reachable=     89 calls=     665 ms=      6.7 reference=7 
+random_3cnf_2         n= 10 UNSAT          frontier= 8 arena=    260 total=    260 reachable=     92 calls=     592 ms=      5.4 reference=0 
+random_3cnf_0         n= 12 SAT            frontier= 9 arena=    329 total=    329 reachable=    118 calls=     927 ms=      8.2 reference=3 
+random_3cnf_1         n= 12 SAT            frontier= 9 arena=    438 total=    438 reachable=    123 calls=    1113 ms=      9.1 reference=4 
+random_3cnf_2         n= 12 UNSAT          frontier= 9 arena=    358 total=    358 reachable=    124 calls=     959 ms=      8.1 reference=0 
+random_3cnf_0         n= 14 SAT            frontier=10 arena=    780 total=    780 reachable=    211 calls=    2099 ms=     11.7 reference=9 
+random_3cnf_1         n= 14 SAT            frontier=10 arena=    642 total=    642 reachable=    172 calls=    1791 ms=     12.1 reference=3 
+random_3cnf_2         n= 14 SAT            frontier=10 arena=    541 total=    541 reachable=    174 calls=    1355 ms=     15.5 reference=5 
+random_3cnf_0         n= 16 SAT            frontier=12 arena=    750 total=    750 reachable=    215 calls=    2023 ms=     11.8 reference=1 
+random_3cnf_1         n= 16 SAT            frontier=12 arena=    868 total=    868 reachable=    228 calls=    2419 ms=     14.4 reference=4 
+random_3cnf_2         n= 16 UNSAT          frontier=11 arena=   1004 total=   1004 reachable=    264 calls=    2593 ms=     14.0 reference=0 
+random_3cnf_0         n= 18 SAT            frontier=14 arena=   1703 total=   1703 reachable=    441 calls=    4935 ms=     21.7 reference=31 
+random_3cnf_1         n= 18 SAT            frontier=14 arena=   1700 total=   1700 reachable=    535 calls=    5597 ms=     22.2 reference=2 
+random_3cnf_2         n= 18 SAT            frontier=13 arena=   1310 total=   1310 reachable=    341 calls=    3901 ms=     18.3 reference=1 
+random_3cnf_0         n= 20 SAT            frontier=15 arena=   2098 total=   2098 reachable=    654 calls=    6839 ms=     26.3 reference=32 
+random_3cnf_1         n= 20 SAT            frontier=14 arena=   2246 total=   2246 reachable=    538 calls=    6449 ms=     25.4 reference=1 
+random_3cnf_2         n= 20 UNSAT          frontier=15 arena=   1631 total=   1631 reachable=    416 calls=    4819 ms=     20.9 reference=0 
+random_3cnf_0         n= 22 SAT            frontier=15 arena=   4477 total=   4477 reachable=    967 calls=   14033 ms=     46.6 reference=113 
+random_3cnf_1         n= 22 SAT            frontier=16 arena=   3240 total=   3240 reachable=   1039 calls=   10417 ms=     35.2 reference=17 
+random_3cnf_2         n= 22 SAT            frontier=16 arena=   2374 total=   2374 reachable=    672 calls=    6419 ms=     26.5 reference=3 
+random_3cnf_0         n= 24 SAT            frontier=17 arena=   5177 total=   5177 reachable=   1164 calls=   18041 ms=     60.8 reference=1 
+random_3cnf_1         n= 24 SAT            frontier=16 arena=   3179 total=   3179 reachable=    808 calls=    8989 ms=     35.1 reference=4 
+random_3cnf_2         n= 24 SAT            frontier=17 arena=   6406 total=   6406 reachable=   1361 calls=   21727 ms=     72.0 reference=6 
+extended_random_0     n= 26 SAT            frontier=18 arena=   9326 total=   9326 reachable=   2304 calls=   31309 ms=     91.1 reference=356 
+extended_random_1     n= 26 SAT            frontier=19 arena=  13067 total=  13067 reachable=   3022 calls=   42193 ms=    121.1 reference=8 
+extended_random_2     n= 26 UNSAT          frontier=19 arena=   7414 total=   7414 reachable=   1854 calls=   26034 ms=     80.3 reference=0 
+extended_random_0     n= 28 UNSAT          frontier=19 arena=   9227 total=   9227 reachable=   3621 calls=   30718 ms=     95.4 reference=0 
+extended_random_1     n= 28 SAT            frontier=20 arena=  10868 total=  10868 reachable=   3020 calls=   38239 ms=    125.2 reference=39 
+extended_random_2     n= 28 SAT            frontier=20 arena=  16340 total=  16340 reachable=   6117 calls=   63471 ms=    172.7 reference=12 
+extended_random_0     n= 30 UNSAT          frontier=21 arena=  14450 total=  14450 reachable=   4133 calls=   48635 ms=    141.3 reference=0 
+extended_random_1     n= 30 UNSAT          frontier=21 arena=  14742 total=  14742 reachable=   4357 calls=   56660 ms=    153.8 reference=0 
+extended_random_2     n= 30 SAT            frontier=20 arena=  18627 total=  18627 reachable=   5431 calls=   59733 ms=    175.7 reference=395 
+extended_random_0     n= 32 UNSAT          frontier=21 arena=  16162 total=  16162 reachable=   4750 calls=   52273 ms=    149.6 reference=0 
+extended_random_1     n= 32 SAT            frontier=22 arena=  28405 total=  28405 reachable=   8005 calls=   97069 ms=    273.5 reference=482 
+extended_random_2     n= 32 SAT            frontier=24 arena=  86624 total=  97476 reachable=  29032 calls=  332655 ms=   1321.8 reference=54 
+extended_random_0     n= 36 SAT            frontier=25 arena=  77259 total=  81102 reachable=  14813 calls=  284437 ms=   1010.8 reference=70 
+extended_random_1     n= 36 SAT            frontier=26 arena=  95519 total= 111832 reachable=  32286 calls=  510779 ms=   2117.8 reference=38 
+extended_random_2     n= 36 UNSAT          frontier=26 arena=  55455 total=  55455 reachable=  23940 calls=  188001 ms=    545.8 reference=0 
+extended_random_0     n= 40 UNSAT          frontier=29 arena= 129492 total= 149890 reachable=  46971 calls=  586667 ms=   2539.3 reference=0 
+extended_random_1     n= 40 SAT            frontier=28 arena= 143672 total= 173377 reachable=  49561 calls=  804945 ms=   3425.1 reference=8 
+extended_random_2     n= 40 UNSAT          frontier=27 arena= 136683 total= 181681 reachable=  68845 calls=  794758 ms=   2929.2 reference=0 
+extended_random_0     n= 48 UNKNOWN_BUDGET frontier=34 arena= 215502 total= 215502 reachable=  37211 calls= 1000290 ms=   3179.5 reference=4 DAG apply cache budget exceeded
+extended_random_1     n= 48 UNKNOWN_BUDGET frontier=31 arena= 273483 total= 273483 reachable=  66884 calls= 1000287 ms=   3318.3 reference=132 DAG apply cache budget exceeded
+extended_random_2     n= 48 UNKNOWN_BUDGET frontier=34 arena= 258433 total= 258433 reachable=  40455 calls= 1000295 ms=   3242.8 reference=10 DAG apply cache budget exceeded
+extended_random_0     n= 56 UNKNOWN_BUDGET frontier=38 arena= 300000 total= 300000 reachable= 154784 calls=  733371 ms=   2842.0 reference=0 DAG unique node budget exceeded
+extended_random_1     n= 56 UNKNOWN_BUDGET frontier=33 arena= 300000 total= 300000 reachable=  16698 calls=  635527 ms=   2415.4 reference=0 DAG unique node budget exceeded
+extended_random_2     n= 56 UNKNOWN_BUDGET frontier=37 arena= 300000 total= 300000 reachable= 177805 calls=  880255 ms=   3316.7 reference=0 DAG unique node budget exceeded
+extended_random_0     n= 64 UNKNOWN_BUDGET frontier=34 arena= 300000 total= 322216 reachable= 210017 calls=  705844 ms=   2855.2 reference=912 DAG unique node budget exceeded
+extended_random_1     n= 64 UNKNOWN_BUDGET frontier=37 arena= 300000 total= 337957 reachable= 119399 calls= 1107893 ms=   3875.3 reference=0 DAG unique node budget exceeded
+extended_random_2     n= 64 UNKNOWN_BUDGET frontier=33 arena= 300000 total= 300000 reachable=  23345 calls=  660152 ms=   2419.4 reference=2772 DAG unique node budget exceeded
+COMPLETE Counter({'SAT': 39, 'UNSAT': 12, 'UNKNOWN_BUDGET': 9})

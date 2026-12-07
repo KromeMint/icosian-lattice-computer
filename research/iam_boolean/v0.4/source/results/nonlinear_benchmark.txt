@@ -1,0 +1,103 @@
+nonlinear_chain          n=  64 SAT            selected=  62 nonlinear=  62 seeds=   2 width=   2 nodes=     5 live=   0 work=    921 verified=True
+nonlinear_chain          n= 256 UNSAT          selected= 254 nonlinear= 254 seeds=   2 width=   2 nodes=     5 live=   0 work=   3354 verified=True
+nonlinear_chain          n=1024 SAT            selected=1022 nonlinear=1022 seeds=   2 width=   2 nodes=     5 live=   0 work=  14361 verified=True
+wide_and                 n= 127 SAT            selected=  63 nonlinear=  63 seeds=  64 width=  64 nodes=   127 live=  64 work=   1399 verified=True
+wide_or                  n= 127 SAT            selected=  63 nonlinear=  63 seeds=  64 width=  64 nodes=   127 live=  64 work=   1399 verified=True
+wide_alternating         n= 127 SAT            selected=  63 nonlinear=  63 seeds=  64 width=  64 nodes=   127 live=  64 work=   1399 verified=True
+wide_and                 n= 511 SAT            selected= 255 nonlinear= 255 seeds= 256 width= 256 nodes=   511 live= 256 work=   5623 verified=True
+wide_or                  n= 511 SAT            selected= 255 nonlinear= 255 seeds= 256 width= 256 nodes=   511 live= 256 work=   5623 verified=True
+wide_alternating         n= 511 SAT            selected= 255 nonlinear= 255 seeds= 256 width= 256 nodes=   511 live= 256 work=   5623 verified=True
+wide_and                 n=1023 SAT            selected= 511 nonlinear= 511 seeds= 512 width= 512 nodes=  1023 live= 512 work=  11255 verified=True
+wide_or                  n=1023 SAT            selected= 511 nonlinear= 511 seeds= 512 width= 512 nodes=  1023 live= 512 work=  11255 verified=True
+wide_alternating         n=1023 SAT            selected= 511 nonlinear= 511 seeds= 512 width= 512 nodes=  1023 live= 512 work=  11255 verified=True
+tseitin_and              n=1023 SAT            selected= 511 nonlinear= 511 seeds= 512 width= 512 nodes=  1023 live= 512 work=  40511 verified=True
+tseitin_or               n=1023 SAT            selected= 511 nonlinear= 511 seeds= 512 width= 512 nodes=  1023 live= 512 work=  40412 verified=True
+tseitin_alternating      n=1023 SAT            selected= 511 nonlinear= 511 seeds= 512 width= 512 nodes=  1023 live= 512 work=  40412 verified=True
+planted_circuit          n=  64 SAT            selected=  58 nonlinear=  30 seeds=   6 width=   5 nodes=    56 live=   6 work=   1037 verified=True
+planted_circuit          n= 256 SAT            selected= 248 nonlinear= 125 seeds=   8 width=   7 nodes=   120 live=  15 work=   3457 verified=True
+planted_circuit          n=1024 SAT            selected=1014 nonlinear= 493 seeds=  10 width=   9 nodes=   140 live=   4 work=  11061 verified=True
+nonlinear_replicas       n=1024 SAT            selected= 768 nonlinear= 768 seeds= 256 width=   2 nodes=   768 live= 256 work=  18688 verified=True
+nae_chain                n=  16 SAT            selected=   0 nonlinear=   0 seeds=  16 width=  16 nodes=   165 live=  57 work=   1061 verified=True
+nae_chain                n=  32 SAT            selected=   0 nonlinear=   0 seeds=  32 width=  32 nodes=   357 live= 121 work=   2277 verified=True
+nae_chain                n=  64 SAT            selected=   0 nonlinear=   0 seeds=  64 width=  64 nodes=   741 live= 249 work=   4709 verified=True
+nae_chain                n= 128 SAT            selected=   0 nonlinear=   0 seeds= 128 width= 128 nodes=  1509 live= 505 work=   9573 verified=True
+nae_chain                n= 256 SAT            selected=   0 nonlinear=   0 seeds= 256 width= 256 nodes=  3045 live=1017 work=  19301 verified=True
+nae_chain                n= 512 SAT            selected=   0 nonlinear=   0 seeds= 512 width= 512 nodes=  6117 live=2041 work=  38757 verified=True
+random_3cnf_0            n=   8 SAT            selected=   0 nonlinear=   0 seeds=   8 width=   8 nodes=   256 live=  15 work=   1847 verified=True
+random_3cnf_1            n=   8 SAT            selected=   0 nonlinear=   0 seeds=   8 width=   8 nodes=   209 live=   7 work=   1450 verified=True
+random_3cnf_2            n=   8 SAT            selected=   0 nonlinear=   0 seeds=   8 width=   8 nodes=   221 live=   8 work=   1597 verified=True
+random_3cnf_0            n=  10 SAT            selected=   0 nonlinear=   0 seeds=  10 width=  10 nodes=   377 live=  28 work=   2948 verified=True
+random_3cnf_1            n=  10 SAT            selected=   0 nonlinear=   0 seeds=  10 width=  10 nodes=   351 live=  25 work=   2472 verified=True
+random_3cnf_2            n=  10 UNSAT          selected=   0 nonlinear=   0 seeds=  10 width=  10 nodes=   372 live=   0 work=   2397 verified=True
+random_3cnf_0            n=  12 SAT            selected=   0 nonlinear=   0 seeds=  12 width=  12 nodes=   452 live=  21 work=   3384 verified=True
+random_3cnf_1            n=  12 SAT            selected=   0 nonlinear=   0 seeds=  12 width=  12 nodes=   577 live=  24 work=   4516 verified=True
+random_3cnf_2            n=  12 UNSAT          selected=   0 nonlinear=   0 seeds=  12 width=  12 nodes=   606 live=   0 work=   4017 verified=True
+random_3cnf_0            n=  14 SAT            selected=   0 nonlinear=   0 seeds=  14 width=  14 nodes=  1408 live=  52 work=   9253 verified=True
+random_3cnf_1            n=  14 SAT            selected=   0 nonlinear=   0 seeds=  14 width=  14 nodes=  1341 live=  24 work=   8712 verified=True
+random_3cnf_2            n=  14 SAT            selected=   0 nonlinear=   0 seeds=  14 width=  14 nodes=   907 live=  28 work=   7177 verified=True
+random_3cnf_0            n=  16 SAT            selected=   0 nonlinear=   0 seeds=  16 width=  16 nodes=  1980 live=  16 work=  12563 verified=True
+random_3cnf_1            n=  16 SAT            selected=   0 nonlinear=   0 seeds=  16 width=  16 nodes=  1466 live=  14 work=  12122 verified=True
+random_3cnf_2            n=  16 UNSAT          selected=   0 nonlinear=   0 seeds=  16 width=  16 nodes=  1936 live=   0 work=  12702 verified=True
+random_3cnf_0            n=  18 SAT            selected=   0 nonlinear=   0 seeds=  18 width=  18 nodes=  6455 live=  77 work=  38188 verified=True
+random_3cnf_1            n=  18 SAT            selected=   0 nonlinear=   0 seeds=  18 width=  18 nodes=  3841 live=  17 work=  23324 verified=True
+random_3cnf_2            n=  18 SAT            selected=   0 nonlinear=   0 seeds=  18 width=  18 nodes=  6758 live=  18 work=  38032 verified=True
+random_3cnf_0            n=  20 SAT            selected=   0 nonlinear=   0 seeds=  20 width=  20 nodes=  8136 live=  90 work=  51552 verified=True
+random_3cnf_1            n=  20 SAT            selected=   0 nonlinear=   0 seeds=  20 width=  20 nodes=  5961 live=  20 work=  40105 verified=True
+random_3cnf_2            n=  20 UNSAT          selected=   0 nonlinear=   0 seeds=  20 width=  20 nodes=  7325 live=   0 work=  45025 verified=True
+random_3cnf_0            n=  22 SAT            selected=   0 nonlinear=   0 seeds=  22 width=  22 nodes= 15806 live= 206 work=  93507 verified=True
+random_3cnf_1            n=  22 SAT            selected=   0 nonlinear=   0 seeds=  22 width=  22 nodes= 10090 live=  47 work=  69137 verified=True
+random_3cnf_2            n=  22 SAT            selected=   0 nonlinear=   0 seeds=  22 width=  22 nodes= 12019 live=  28 work=  80556 verified=True
+random_3cnf_0            n=  24 SAT            selected=   0 nonlinear=   0 seeds=  24 width=  24 nodes= 24001 live=  24 work= 146106 verified=True
+random_3cnf_1            n=  24 SAT            selected=   0 nonlinear=   0 seeds=  24 width=  24 nodes= 14307 live=  30 work=  83734 verified=True
+random_3cnf_2            n=  24 SAT            selected=   0 nonlinear=   0 seeds=  24 width=  24 nodes= 46588 live=  30 work= 274413 verified=True
+extended_random_0        n=  26 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  26 width=  26 nodes= 53968 live=   0 work= 301572 verified=False
+extended_random_1        n=  26 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  26 width=  26 nodes= 67880 live=   0 work= 301373 verified=False
+extended_random_2        n=  26 UNSAT          selected=   0 nonlinear=   0 seeds=  26 width=  26 nodes= 37976 live=   0 work= 247594 verified=True
+extended_random_0        n=  28 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  28 width=  28 nodes= 59419 live=   0 work= 301521 verified=False
+extended_random_1        n=  28 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  28 width=  28 nodes= 54094 live=   0 work= 301498 verified=False
+extended_random_2        n=  28 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  28 width=  28 nodes= 56245 live=   0 work= 301574 verified=False
+extended_random_0        n=  30 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  30 width=  30 nodes= 58224 live=   0 work= 301600 verified=False
+extended_random_1        n=  30 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  30 width=  30 nodes= 48891 live=   0 work= 301766 verified=False
+extended_random_2        n=  30 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  30 width=  30 nodes= 60770 live=   0 work= 301594 verified=False
+extended_random_0        n=  32 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  32 width=  32 nodes= 52813 live=   0 work= 301663 verified=False
+extended_random_1        n=  32 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  32 width=  32 nodes= 60895 live=   0 work= 301617 verified=False
+extended_random_2        n=  32 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  32 width=  32 nodes= 69590 live=   0 work= 301595 verified=False
+extended_random_0        n=  36 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  36 width=  36 nodes= 68063 live=   0 work= 301778 verified=False
+extended_random_1        n=  36 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  36 width=  36 nodes= 73999 live=   0 work= 301773 verified=False
+extended_random_2        n=  36 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  36 width=  36 nodes= 60579 live=   0 work= 301846 verified=False
+extended_random_0        n=  40 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  40 width=  40 nodes= 68306 live=   0 work= 301960 verified=False
+extended_random_1        n=  40 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  40 width=  40 nodes= 53473 live=   0 work= 301919 verified=False
+extended_random_2        n=  40 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  40 width=  40 nodes= 87131 live=   0 work= 301914 verified=False
+extended_random_0        n=  48 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  48 width=  48 nodes= 66224 live=   0 work= 302300 verified=False
+extended_random_1        n=  48 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  48 width=  48 nodes= 68076 live=   0 work= 302280 verified=False
+extended_random_2        n=  48 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  48 width=  48 nodes= 78963 live=   0 work= 302336 verified=False
+extended_random_0        n=  56 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  56 width=  56 nodes= 74520 live=   0 work= 302624 verified=False
+extended_random_1        n=  56 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  56 width=  56 nodes= 79526 live=   0 work= 302575 verified=False
+extended_random_2        n=  56 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  56 width=  56 nodes= 68250 live=   0 work= 302610 verified=False
+extended_random_0        n=  64 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  64 width=  64 nodes= 76397 live=   0 work= 302986 verified=False
+extended_random_1        n=  64 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  64 width=  64 nodes= 89108 live=   0 work= 302956 verified=False
+extended_random_2        n=  64 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  64 width=  64 nodes= 83108 live=   0 work= 302969 verified=False
+stream80_random_0        n=  80 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  80 width=  80 nodes= 60089 live=   0 work= 303686 verified=False
+stream80_random_1        n=  80 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  80 width=  80 nodes= 64149 live=   0 work= 303682 verified=False
+stream80_random_2        n=  80 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  80 width=  80 nodes= 58532 live=   0 work= 303673 verified=False
+random_extended_0        n=  96 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  96 width=  96 nodes= 88571 live=   0 work= 304349 verified=False
+random_extended_1        n=  96 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  96 width=  96 nodes= 64314 live=   0 work= 304334 verified=False
+random_extended_2        n=  96 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds=  96 width=  96 nodes= 79731 live=   0 work= 304327 verified=False
+random_extended_0        n= 112 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds= 112 width= 112 nodes= 93118 live=   0 work= 305010 verified=False
+random_extended_1        n= 112 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds= 112 width= 112 nodes= 66192 live=   0 work= 305000 verified=False
+random_extended_2        n= 112 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds= 112 width= 112 nodes= 61503 live=   0 work= 305042 verified=False
+random_extended_0        n= 128 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds= 128 width= 128 nodes= 90585 live=   0 work= 305725 verified=False
+random_extended_1        n= 128 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds= 128 width= 128 nodes= 85047 live=   0 work= 305737 verified=False
+random_extended_2        n= 128 UNKNOWN_BUDGET selected=   0 nonlinear=   0 seeds= 128 width= 128 nodes= 73160 live=   0 work= 305746 verified=False
+affine_parity_chain      n=  64 SAT            selected=  62 nonlinear=   0 seeds=   2 width=   0 nodes=     0 live=   0 work=    744 verified=True
+mixed_equality_chain     n=  64 SAT            selected=  63 nonlinear=   0 seeds=   1 width=   1 nodes=     1 live=   1 work=    700 verified=True
+affine_parity_chain      n= 256 SAT            selected= 254 nonlinear=   0 seeds=   2 width=   0 nodes=     0 live=   0 work=   3048 verified=True
+mixed_equality_chain     n= 256 SAT            selected= 255 nonlinear=   0 seeds=   1 width=   1 nodes=     1 live=   1 work=   2236 verified=True
+affine_parity_chain      n= 512 SAT            selected= 510 nonlinear=   0 seeds=   2 width=   0 nodes=     0 live=   0 work=   6120 verified=True
+mixed_equality_chain     n= 512 SAT            selected= 511 nonlinear=   0 seeds=   1 width=   1 nodes=     1 live=   1 work=   4284 verified=True
+affine_parity_chain      n=1024 SAT            selected=1022 nonlinear=   0 seeds=   2 width=   0 nodes=     0 live=   0 work=  12264 verified=True
+mixed_equality_chain     n=1024 SAT            selected=1023 nonlinear=   0 seeds=   1 width=   1 nodes=     1 live=   1 work=   8380 verified=True
+signed_replicas          n=  64 SAT            selected=   0 nonlinear=   0 seeds=  64 width=   8 nodes=  1602 live= 142 work=  10329 verified=True
+signed_replicas          n= 256 SAT            selected=   0 nonlinear=   0 seeds= 256 width=   8 nodes=  6344 live= 559 work=  40753 verified=True
+signed_replicas          n=1024 SAT            selected=   0 nonlinear=   0 seeds=1024 width=   8 nodes= 25030 live=2270 work= 160842 verified=True
+COMPLETE Counter({('SAT', True): 58, ('UNKNOWN_BUDGET', False): 38, ('UNSAT', True): 6})

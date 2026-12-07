@@ -1,0 +1,30 @@
+{
+  "status": "SAT",
+  "count": 463,
+  "witness": null,
+  "n": 80,
+  "clauses": 340,
+  "stats": {
+    "work": 1212763,
+    "state_calls": 6964,
+    "states_expanded": 6889,
+    "state_cache_hits": 21,
+    "restrict_calls": 1205799,
+    "restrict_cache_hits": 68774,
+    "independent_splits": 94,
+    "component_count": 196,
+    "forced_choices": 6529,
+    "zero_branches": 6769,
+    "free_variable_folds": 110,
+    "peak_residual_factors": 339,
+    "peak_memo_entries": 12000,
+    "peak_memo_key_slots": 915024,
+    "peak_support": 80,
+    "peak_count_bits": 9,
+    "native_clauses": 340,
+    "generic_clauses": 0,
+    "arena_nodes": 1371,
+    "elapsed_ms": 2027.561
+  },
+  "reason": null
+}
