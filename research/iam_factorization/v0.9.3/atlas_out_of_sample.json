@@ -1,0 +1,22 @@
+{
+  "clock30": {
+    "test_primes": 1800,
+    "min_prime": 1229,
+    "max_prime": 17389,
+    "median_contraction": 16.0,
+    "no_contraction": 196,
+    "lifted_period_one": 214,
+    "ge_10": 1103,
+    "ge_100": 420
+  },
+  "prime200": {
+    "test_primes": 1800,
+    "min_prime": 1229,
+    "max_prime": 17389,
+    "median_contraction": 463.0,
+    "no_contraction": 157,
+    "lifted_period_one": 981,
+    "ge_10": 1282,
+    "ge_100": 1005
+  }
+}
