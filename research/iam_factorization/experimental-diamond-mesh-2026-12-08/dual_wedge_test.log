@@ -1,0 +1,4 @@
+WITNESS 16 33 17 1 0
+FORCED_HASH_COLLISION PASS: distinct exact kernel retained
+DEDUP_TEST PASS: square-scaled duplicate, reflected duplicate, distinct modular orientation, residual cancellation
+RECTANGLE_COMPILER PASS 15000 transported coefficient identities
