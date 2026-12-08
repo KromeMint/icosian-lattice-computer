@@ -1,0 +1,38 @@
+PASS projective versus affine {'ladder': 2112, 'diffadd': 869, 'degenerate': 91}
+{"bits": 64, "small": 32, "index": 2, "mode": "rational", "factor": "3982151029", "stage": "stage1", "arms": [{"kind": "stage1", "root": 0}]}
+{"bits": 64, "small": 32, "index": 0, "mode": "golden", "factor": "2860787819", "stage": "stage2", "arms": [{"kind": "stage2", "root": 2420288165, "closures": [17609], "prime_closures": [17609]}]}
+{"bits": 64, "small": 32, "index": 1, "mode": "golden", "factor": "2514779339", "stage": "stage1", "arms": [{"kind": "stage1", "root": 1243153388}]}
+{"bits": 64, "small": 32, "index": 2, "mode": "golden", "factor": "3602236969", "stage": "stage1", "arms": [{"kind": "stage1", "root": 2617747250}]}
+{"bits": 64, "small": 32, "index": 1, "mode": "rational", "factor": "3893068321", "stage": "stage1", "arms": [{"kind": "stage1", "root": 0}]}
+{"bits": 80, "small": 40, "index": 0, "mode": "golden", "factor": "825908325709", "stage": "stage1", "arms": [{"kind": "stage1", "root": 303645603415}]}
+{"bits": 64, "small": 32, "index": 0, "mode": "rational", "factor": "3346402853", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [13469], "prime_closures": [13469]}]}
+{"bits": 80, "small": 40, "index": 1, "mode": "rational", "factor": "1059757626899", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [17383], "prime_closures": [17383]}]}
+{"bits": 80, "small": 40, "index": 0, "mode": "rational", "factor": "825908325709", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [269089], "prime_closures": [269089]}]}
+{"bits": 96, "small": 48, "index": 0, "mode": "rational", "factor": "203219038967821", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [158923], "prime_closures": [158923]}]}
+{"bits": 80, "small": 40, "index": 2, "mode": "rational", "factor": "928054411483", "stage": "stage1", "arms": [{"kind": "stage1", "root": 0}]}
+{"bits": 80, "small": 40, "index": 1, "mode": "golden", "factor": "1059757626899", "stage": "stage2", "arms": [{"kind": "stage2", "root": 63992800699, "closures": [119653], "prime_closures": [119653]}]}
+{"bits": 96, "small": 48, "index": 2, "mode": "rational", "factor": "260806668890279", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [251639], "prime_closures": [251639]}]}
+{"bits": 112, "small": 56, "index": 0, "mode": "golden", "factor": "57587704194244649", "stage": "stage1", "arms": [{"kind": "stage1", "root": 51601797782858402}]}
+{"bits": 96, "small": 48, "index": 2, "mode": "golden", "factor": "260806668890279", "stage": "stage2", "arms": [{"kind": "stage2", "root": 43388805809212, "closures": [20747], "prime_closures": [20747]}]}
+{"bits": 112, "small": 56, "index": 1, "mode": "mixed", "factor": "61858345327302889", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [1955827], "prime_closures": [1955827]}]}
+{"bits": 112, "small": 56, "index": 0, "mode": "mixed", "factor": "57587704194244649", "stage": "stage1", "arms": [{"kind": "stage1", "root": 5985906411386248}]}
+{"bits": 128, "small": 64, "index": 0, "mode": "mixed", "factor": "14992723878457330463", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [223339], "prime_closures": [223339]}]}
+{"bits": 160, "small": 48, "index": 0, "mode": "mixed", "factor": "256546827845159", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [327443], "prime_closures": [327443]}]}
+{"bits": 160, "small": 48, "index": 1, "mode": "mixed", "factor": "254532989841257", "stage": "stage1", "arms": [{"kind": "stage1", "root": 0}]}
+{"bits": 192, "small": 56, "index": 0, "mode": "mixed", "factor": "47471517587222891", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [601201], "prime_closures": [601201]}]}
+{"bits": 256, "small": 64, "index": 1, "mode": "mixed", "factor": "14522063437463418839", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [1215463], "prime_closures": [1215463]}]}
+{"bits": 192, "small": 56, "index": 1, "mode": "mixed", "factor": "56183982640450933", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [159013], "prime_closures": [159013]}]}
+{"bits": 144, "small": 72, "index": 2, "mode": "mixed", "factor": "3330240949736185636909", "stage": "stage1", "arms": [{"kind": "stage1", "root": 0}]}
+{"bits": 128, "small": 64, "index": 901, "mode": "rational", "factor": "16565078994964389481", "stage": "stage1", "arms": [{"kind": "stage1", "root": 0}]}
+{"bits": 144, "small": 72, "index": 1, "mode": "rational", "factor": "4165204078479655031861", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [7848233], "prime_closures": [7848233]}]}
+{"bits": 160, "small": 80, "index": 0, "mode": "mixed", "factor": "1043912527328204486509399", "stage": "stage2", "arms": [{"kind": "stage2", "root": 85889686436456462982657, "closures": [2401117], "prime_closures": [2401117]}]}
+{"bits": 126, "small": 63, "index": 900, "mode": "mixed", "factor": "8539135277491184543", "stage": "stage1", "arms": [{"kind": "stage1", "root": 0}]}
+{"bits": 144, "small": 72, "index": 0, "mode": "mixed", "factor": "3318414765460934113967", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [4542809], "prime_closures": [4542809]}]}
+{"bits": 160, "small": 80, "index": 2, "mode": "mixed", "factor": "755870886090067990873247", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [2720297], "prime_closures": [2720297]}]}
+{"bits": 160, "small": 80, "index": 0, "mode": "mixed", "factor": "1043912527328204486509399", "stage": "stage2", "arms": [{"kind": "stage2", "root": 85889686436456462982657, "closures": [2401117], "prime_closures": [2401117]}]}
+{"bits": 160, "small": 80, "index": 0, "mode": "mixed", "factor": "1043912527328204486509399", "stage": "stage2", "arms": [{"kind": "stage2", "root": 85889686436456462982657, "closures": [2401117], "prime_closures": [2401117]}]}
+{"bits": 160, "small": 80, "index": 0, "mode": "mixed", "factor": "1043912527328204486509399", "stage": "stage2", "arms": [{"kind": "stage2", "root": 85889686436456462982657, "closures": [2401117], "prime_closures": [2401117]}]}
+{"bits": 176, "small": 88, "index": 1, "mode": "rational", "factor": "244313470105601722947901103", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [5031683], "prime_closures": [5031683]}]}
+{"bits": 192, "small": 96, "index": 1, "mode": "rational", "factor": "49754955734668054517164127971", "stage": "stage2", "arms": [{"kind": "stage2", "root": 0, "closures": [267131], "prime_closures": [267131]}]}
+{"bits": 176, "small": 88, "index": 0, "mode": "mixed", "factor": "263717182973239282592539501", "stage": "stage1", "arms": [{"kind": "stage1", "root": 190961626680624807278639278}]}
+PASS independent exact product, gcd and affine replay {'FACTOR': 36, 'phase_verified': 36, 'UNKNOWN': 26}

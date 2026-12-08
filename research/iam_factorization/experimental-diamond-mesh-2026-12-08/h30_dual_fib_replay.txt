@@ -1,0 +1,3 @@
+PASS 512 exact trace-power identities on composite or arbitrary odd moduli
+PASS factor 47471517587222891 closure ticks [422923] N 3928291732541450661266642851563745120054772168617112275853
+PASS dual Fibonacci conic replay {'UNKNOWN': 13, 'FACTOR': 1}
