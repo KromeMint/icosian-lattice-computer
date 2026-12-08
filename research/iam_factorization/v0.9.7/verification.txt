@@ -1,0 +1,3 @@
+PASS 31900 exact class-transport gcd comparisons
+PASS 3886 ledger/first collision checks; 416 aliases; 375 certified retirements
+PASS work-cap guard
