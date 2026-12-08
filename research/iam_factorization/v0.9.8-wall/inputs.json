@@ -1,0 +1,58 @@
+{
+  "schema": "iam-wall-v1",
+  "baseline": "7dbc6094dd88e207cab63ad4c0b9d2c94ac1e074",
+  "samples": [
+    {
+      "id": "rough136_0",
+      "N": 39070509147201233128099873457246262491117,
+      "bits": 135,
+      "factor_bits": 68,
+      "threshold": 4194304
+    },
+    {
+      "id": "rough144_0",
+      "N": 19123400955806462994683386075723160963494357,
+      "bits": 144,
+      "factor_bits": 72,
+      "threshold": 4194304
+    },
+    {
+      "id": "rough144_1",
+      "N": 11412509037742219785943424583459863489948653,
+      "bits": 144,
+      "factor_bits": 72,
+      "threshold": 4194304
+    },
+    {
+      "id": "rough160_0",
+      "N": 590433206786828235821619221273246266982820987379,
+      "bits": 159,
+      "factor_bits": 80,
+      "threshold": 4194304
+    },
+    {
+      "id": "rough192_0",
+      "N": 3895979922560971009633466508523517001619038678504121811597,
+      "bits": 192,
+      "factor_bits": 96,
+      "threshold": 4194304
+    }
+  ],
+  "tier_A": {
+    "lift_width": 524288,
+    "fold_width": 131072,
+    "max_gaps": 17179869184,
+    "timeout_s": 120,
+    "as_gib": 2
+  },
+  "tier_B": {
+    "lift_width": 1048576,
+    "fold_width": 262144,
+    "max_gaps": 68719476736,
+    "timeout_s": 240,
+    "as_gib": 3
+  },
+  "advance_rule": "Run all A; replay earliest UNKNOWN in A at B. If no UNKNOWN, no replay. Time/process limits are not UNKNOWN.",
+  "parallel_A": 3,
+  "commitment": "0523d4b0552237bd19aa1e6dec729698660ab5bdcf3f1627bc07b0493bf46f74"
+}
