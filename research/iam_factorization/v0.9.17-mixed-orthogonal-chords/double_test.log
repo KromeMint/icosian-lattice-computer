@@ -1,0 +1,8 @@
+shared E bits 18906 L 1024 new channels {'words': 0, 'pairs': 159, 'golden': 0}
+9856995000 181 UNKNOWN None None 18.669 {('rational_pair', 'NO_PROPER_FACTOR'): 159}
+1041477248 200 UNKNOWN None None 21.145 {('rational_pair', 'NO_PROPER_FACTOR'): 159}
+1081615471 219 UNKNOWN None None 22.419 {('rational_pair', 'NO_PROPER_FACTOR'): 159}
+1041477248 253 UNKNOWN None None 24.285 {('rational_pair', 'NO_PROPER_FACTOR'): 159}
+1081615471 243 UNKNOWN None None 25.17 {('rational_pair', 'NO_PROPER_FACTOR'): 159}
+9856995000 247 UNKNOWN None None 25.37 {('rational_pair', 'NO_PROPER_FACTOR'): 159}
+parallel wall seconds 25.421880455999997

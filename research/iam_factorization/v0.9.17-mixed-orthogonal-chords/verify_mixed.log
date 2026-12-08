@@ -1,0 +1,5 @@
+triangle verified 9 rational pairs 0 direct golden/mixed pairs
+double verified 159 rational pairs 0 direct golden/mixed pairs
+raw_pair verified 19 rational pairs 232 direct golden/mixed pairs
+all 120 right translations independently verified for 184 retained source motifs
+target dot census Counter({(-2, 0): 20, (2, 0): 20, (-2, 2): 12, (0, -2): 12, (0, 2): 12, (2, -2): 12})

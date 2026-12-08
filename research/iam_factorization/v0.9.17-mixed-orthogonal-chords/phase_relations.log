@@ -1,0 +1,12 @@
+exact power relations (m,n <= 12) 11 Counter({('raw_pair', 'direct_pair'): 4, ('double', 'rational_pair'): 3, ('raw_pair', 'rational_pair'): 3, ('triangle', 'rational_pair'): 1})
+triangle rational_pair 7 ['-1/5', '-49/25'] (2, 1, 1) 512
+double rational_pair 6 ['-14/9', '34/81'] (2, 1, 1) 512
+double rational_pair 37 ['-17/9', '127/81'] (2, 1, 1) 512
+double rational_pair 136 ['-9/5', '31/25'] (2, 1, 1) 512
+raw_pair rational_pair 7 ['2/3', '-14/9'] (2, 1, 1) 512
+raw_pair rational_pair 13 ['-4/3', '-2/9'] (2, 1, 1) 512
+raw_pair rational_pair 18 ['-3/2', '1/4'] (2, 1, 1) 512
+raw_pair direct_pair 104 [['-4/3', '0'], ['-2/3', '4/3']] (2, 2, -1) None
+raw_pair direct_pair 145 [['-1/2', '-1/2'], ['-3/2', '3/4']] (2, 1, 1) 512
+raw_pair direct_pair 199 [['1/2', '0'], ['-1', '3/2']] (3, 3, 1) None
+raw_pair direct_pair 208 [['-1', '-1/2'], ['-3/4', '5/4']] (2, 1, 1) 512

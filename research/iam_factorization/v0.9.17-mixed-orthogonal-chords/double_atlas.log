@@ -1,0 +1,5 @@
+double targets 22 new 0 158 0
+double targets 44 new 0 158 0
+double targets 66 new 0 159 0
+double targets 88 new 0 159 0
+double {'anchors': 120, 'relative_targets': 88, 'orthogonals_per_node': 30, 'double': 78480} {'all_rational': 47, 'all_pairs': 517, 'all_golden': 30, 'new_rational': 0, 'new_pairs': 159, 'new_golden': 0} seconds 60.70567033499998

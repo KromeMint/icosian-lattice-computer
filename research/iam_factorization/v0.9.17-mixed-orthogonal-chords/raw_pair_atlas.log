@@ -1,0 +1,5 @@
+raw pairs target 22 new rational 16 new golden/mixed 199
+raw pairs target 44 new rational 16 new golden/mixed 199
+raw pairs target 66 new rational 17 new golden/mixed 224
+raw pairs target 88 new rational 19 new golden/mixed 232
+{'rational': 19, 'golden_mixed': 232, 'all': 271} seconds 11.272772517999982

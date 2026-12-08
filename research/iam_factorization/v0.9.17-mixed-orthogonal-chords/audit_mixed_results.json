@@ -1,0 +1,320 @@
+{
+  "triangle": [
+    {
+      "bits": 200,
+      "status": "UNKNOWN",
+      "seconds": 1.3526091509999958,
+      "rectangle_coordinates": 9437184,
+      "aliases": 512,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          9
+        ]
+      ]
+    },
+    {
+      "bits": 181,
+      "status": "UNKNOWN",
+      "seconds": 1.5428257039999949,
+      "rectangle_coordinates": 9437184,
+      "aliases": 512,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          9
+        ]
+      ]
+    },
+    {
+      "bits": 219,
+      "status": "UNKNOWN",
+      "seconds": 1.721129889999986,
+      "rectangle_coordinates": 9437184,
+      "aliases": 512,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          9
+        ]
+      ]
+    },
+    {
+      "bits": 247,
+      "status": "UNKNOWN",
+      "seconds": 2.1397373869999967,
+      "rectangle_coordinates": 9437184,
+      "aliases": 512,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          9
+        ]
+      ]
+    },
+    {
+      "bits": 243,
+      "status": "UNKNOWN",
+      "seconds": 2.146249102000013,
+      "rectangle_coordinates": 9437184,
+      "aliases": 512,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          9
+        ]
+      ]
+    },
+    {
+      "bits": 253,
+      "status": "UNKNOWN",
+      "seconds": 2.1712013280000235,
+      "rectangle_coordinates": 9437184,
+      "aliases": 512,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          9
+        ]
+      ]
+    }
+  ],
+  "double": [
+    {
+      "bits": 181,
+      "status": "UNKNOWN",
+      "seconds": 18.66939155,
+      "rectangle_coordinates": 166723584,
+      "aliases": 1536,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          159
+        ]
+      ]
+    },
+    {
+      "bits": 200,
+      "status": "UNKNOWN",
+      "seconds": 21.14484335200001,
+      "rectangle_coordinates": 166723584,
+      "aliases": 1536,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          159
+        ]
+      ]
+    },
+    {
+      "bits": 219,
+      "status": "UNKNOWN",
+      "seconds": 22.41885150600001,
+      "rectangle_coordinates": 166723584,
+      "aliases": 1536,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          159
+        ]
+      ]
+    },
+    {
+      "bits": 253,
+      "status": "UNKNOWN",
+      "seconds": 24.284578382999996,
+      "rectangle_coordinates": 166723584,
+      "aliases": 1536,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          159
+        ]
+      ]
+    },
+    {
+      "bits": 243,
+      "status": "UNKNOWN",
+      "seconds": 25.17021527899999,
+      "rectangle_coordinates": 166723584,
+      "aliases": 1536,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          159
+        ]
+      ]
+    },
+    {
+      "bits": 247,
+      "status": "UNKNOWN",
+      "seconds": 25.370473731000004,
+      "rectangle_coordinates": 166723584,
+      "aliases": 1536,
+      "statuses": [
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          159
+        ]
+      ]
+    }
+  ],
+  "raw_pair": [
+    {
+      "bits": 181,
+      "status": "UNKNOWN",
+      "seconds": 95.69976306799998,
+      "rectangle_coordinates": 261095424,
+      "aliases": 2560,
+      "statuses": [
+        [
+          "direct_pair",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "direct_pair",
+          "NO_PROPER_FACTOR",
+          230
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          19
+        ]
+      ]
+    },
+    {
+      "bits": 200,
+      "status": "UNKNOWN",
+      "seconds": 100.99661243600002,
+      "rectangle_coordinates": 261095424,
+      "aliases": 2560,
+      "statuses": [
+        [
+          "direct_pair",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "direct_pair",
+          "NO_PROPER_FACTOR",
+          230
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          19
+        ]
+      ]
+    },
+    {
+      "bits": 219,
+      "status": "UNKNOWN",
+      "seconds": 110.33405044899996,
+      "rectangle_coordinates": 261095424,
+      "aliases": 2560,
+      "statuses": [
+        [
+          "direct_pair",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "direct_pair",
+          "NO_PROPER_FACTOR",
+          230
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          19
+        ]
+      ]
+    },
+    {
+      "bits": 253,
+      "status": "UNKNOWN",
+      "seconds": 116.20931032100003,
+      "rectangle_coordinates": 261095424,
+      "aliases": 2560,
+      "statuses": [
+        [
+          "direct_pair",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "direct_pair",
+          "NO_PROPER_FACTOR",
+          230
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          19
+        ]
+      ]
+    },
+    {
+      "bits": 247,
+      "status": "UNKNOWN",
+      "seconds": 118.98714041800002,
+      "rectangle_coordinates": 261095424,
+      "aliases": 2560,
+      "statuses": [
+        [
+          "direct_pair",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "direct_pair",
+          "NO_PROPER_FACTOR",
+          230
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          19
+        ]
+      ]
+    },
+    {
+      "bits": 243,
+      "status": "UNKNOWN",
+      "seconds": 121.28169877800002,
+      "rectangle_coordinates": 261095424,
+      "aliases": 2560,
+      "statuses": [
+        [
+          "direct_pair",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "direct_pair",
+          "NO_PROPER_FACTOR",
+          230
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          19
+        ]
+      ]
+    }
+  ]
+}

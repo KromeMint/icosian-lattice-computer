@@ -1,0 +1,348 @@
+[
+  {
+    "atlas": "triangle",
+    "kind": "rational_pair",
+    "id": 7,
+    "traces": [
+      "-1/5",
+      "-49/25"
+    ],
+    "m": 2,
+    "n": 1,
+    "sign": 1,
+    "lifted_m": 2,
+    "lifted_n": 1,
+    "expected_identical_lift": false,
+    "expected_aliases_at_L1024": 512,
+    "source": {
+      "family": "orthogonal_branch_triangle",
+      "anchor": 119,
+      "target": 21,
+      "orthogonal_origin": 51,
+      "dot": [
+        -2,
+        2
+      ],
+      "right_translation_orbit": 120,
+      "sewing": [
+        1,
+        3,
+        1
+      ]
+    }
+  },
+  {
+    "atlas": "double",
+    "kind": "rational_pair",
+    "id": 6,
+    "traces": [
+      "-14/9",
+      "34/81"
+    ],
+    "m": 2,
+    "n": 1,
+    "sign": 1,
+    "lifted_m": 2,
+    "lifted_n": 1,
+    "expected_identical_lift": false,
+    "expected_aliases_at_L1024": 512,
+    "source": {
+      "family": "orthogonal_branch_double",
+      "anchor": 119,
+      "target": 1,
+      "orthogonal_origin": 45,
+      "dot": [
+        -2,
+        0
+      ],
+      "right_translation_orbit": 120,
+      "orthogonal_terminal": 19,
+      "sewing": [
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "atlas": "double",
+    "kind": "rational_pair",
+    "id": 37,
+    "traces": [
+      "-17/9",
+      "127/81"
+    ],
+    "m": 2,
+    "n": 1,
+    "sign": 1,
+    "lifted_m": 2,
+    "lifted_n": 1,
+    "expected_identical_lift": false,
+    "expected_aliases_at_L1024": 512,
+    "source": {
+      "family": "orthogonal_branch_double",
+      "anchor": 119,
+      "target": 1,
+      "orthogonal_origin": 46,
+      "dot": [
+        -2,
+        0
+      ],
+      "right_translation_orbit": 120,
+      "orthogonal_terminal": 16,
+      "sewing": [
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "atlas": "double",
+    "kind": "rational_pair",
+    "id": 136,
+    "traces": [
+      "-9/5",
+      "31/25"
+    ],
+    "m": 2,
+    "n": 1,
+    "sign": 1,
+    "lifted_m": 2,
+    "lifted_n": 1,
+    "expected_identical_lift": false,
+    "expected_aliases_at_L1024": 512,
+    "source": {
+      "family": "orthogonal_branch_double",
+      "anchor": 119,
+      "target": 21,
+      "orthogonal_origin": 45,
+      "dot": [
+        -2,
+        2
+      ],
+      "right_translation_orbit": 120,
+      "orthogonal_terminal": 64,
+      "sewing": [
+        1,
+        2,
+        -1
+      ]
+    }
+  },
+  {
+    "atlas": "raw_pair",
+    "kind": "rational_pair",
+    "id": 7,
+    "traces": [
+      "2/3",
+      "-14/9"
+    ],
+    "m": 2,
+    "n": 1,
+    "sign": 1,
+    "lifted_m": 2,
+    "lifted_n": 1,
+    "expected_identical_lift": false,
+    "expected_aliases_at_L1024": 512,
+    "source": {
+      "anchor": 119,
+      "target": 1,
+      "orthogonal_origin": 45,
+      "dot": [
+        -2,
+        0
+      ],
+      "right_translation_orbit": 120,
+      "family": "orthogonal_branch_double",
+      "orthogonal_terminal": 115
+    }
+  },
+  {
+    "atlas": "raw_pair",
+    "kind": "rational_pair",
+    "id": 13,
+    "traces": [
+      "-4/3",
+      "-2/9"
+    ],
+    "m": 2,
+    "n": 1,
+    "sign": 1,
+    "lifted_m": 2,
+    "lifted_n": 1,
+    "expected_identical_lift": false,
+    "expected_aliases_at_L1024": 512,
+    "source": {
+      "anchor": 119,
+      "target": 1,
+      "orthogonal_origin": 60,
+      "dot": [
+        -2,
+        0
+      ],
+      "right_translation_orbit": 120,
+      "family": "orthogonal_branch_triangle"
+    }
+  },
+  {
+    "atlas": "raw_pair",
+    "kind": "rational_pair",
+    "id": 18,
+    "traces": [
+      "-3/2",
+      "1/4"
+    ],
+    "m": 2,
+    "n": 1,
+    "sign": 1,
+    "lifted_m": 2,
+    "lifted_n": 1,
+    "expected_identical_lift": false,
+    "expected_aliases_at_L1024": 512,
+    "source": {
+      "anchor": 119,
+      "target": 99,
+      "orthogonal_origin": 49,
+      "dot": [
+        2,
+        0
+      ],
+      "right_translation_orbit": 120,
+      "family": "orthogonal_branch_triangle"
+    }
+  },
+  {
+    "atlas": "raw_pair",
+    "kind": "direct_pair",
+    "id": 104,
+    "traces": [
+      [
+        "-4/3",
+        "0"
+      ],
+      [
+        "-2/3",
+        "4/3"
+      ]
+    ],
+    "m": 2,
+    "n": 2,
+    "sign": -1,
+    "lifted_m": 1,
+    "lifted_n": 1,
+    "expected_identical_lift": true,
+    "expected_aliases_at_L1024": null,
+    "source": {
+      "anchor": 119,
+      "target": 1,
+      "orthogonal_origin": 60,
+      "dot": [
+        -2,
+        0
+      ],
+      "right_translation_orbit": 120,
+      "family": "orthogonal_branch_double",
+      "orthogonal_terminal": 12
+    }
+  },
+  {
+    "atlas": "raw_pair",
+    "kind": "direct_pair",
+    "id": 145,
+    "traces": [
+      [
+        "-1/2",
+        "-1/2"
+      ],
+      [
+        "-3/2",
+        "3/4"
+      ]
+    ],
+    "m": 2,
+    "n": 1,
+    "sign": 1,
+    "lifted_m": 2,
+    "lifted_n": 1,
+    "expected_identical_lift": false,
+    "expected_aliases_at_L1024": 512,
+    "source": {
+      "anchor": 119,
+      "target": 21,
+      "orthogonal_origin": 46,
+      "dot": [
+        -2,
+        2
+      ],
+      "right_translation_orbit": 120,
+      "family": "orthogonal_branch_triangle"
+    }
+  },
+  {
+    "atlas": "raw_pair",
+    "kind": "direct_pair",
+    "id": 199,
+    "traces": [
+      [
+        "1/2",
+        "0"
+      ],
+      [
+        "-1",
+        "3/2"
+      ]
+    ],
+    "m": 3,
+    "n": 3,
+    "sign": 1,
+    "lifted_m": 1,
+    "lifted_n": 1,
+    "expected_identical_lift": true,
+    "expected_aliases_at_L1024": null,
+    "source": {
+      "anchor": 119,
+      "target": 75,
+      "orthogonal_origin": 45,
+      "dot": [
+        0,
+        2
+      ],
+      "right_translation_orbit": 120,
+      "family": "orthogonal_branch_triangle"
+    }
+  },
+  {
+    "atlas": "raw_pair",
+    "kind": "direct_pair",
+    "id": 208,
+    "traces": [
+      [
+        "-1",
+        "-1/2"
+      ],
+      [
+        "-3/4",
+        "5/4"
+      ]
+    ],
+    "m": 2,
+    "n": 1,
+    "sign": 1,
+    "lifted_m": 2,
+    "lifted_n": 1,
+    "expected_identical_lift": false,
+    "expected_aliases_at_L1024": 512,
+    "source": {
+      "anchor": 119,
+      "target": 75,
+      "orthogonal_origin": 46,
+      "dot": [
+        0,
+        2
+      ],
+      "right_translation_orbit": 120,
+      "family": "orthogonal_branch_triangle"
+    }
+  }
+]

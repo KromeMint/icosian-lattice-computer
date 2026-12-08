@@ -1,0 +1,5 @@
+triangle targets 22 new 0 9 0
+triangle targets 44 new 0 9 0
+triangle targets 66 new 0 9 0
+triangle targets 88 new 0 9 0
+triangle {'anchors': 120, 'relative_targets': 88, 'orthogonals_per_node': 30, 'triangle': 2640} {'all_rational': 36, 'all_pairs': 102, 'all_golden': 13, 'new_rational': 0, 'new_pairs': 9, 'new_golden': 0} seconds 5.88983705199999
