@@ -1,0 +1,8 @@
+shared E bits 18906 L 1024 new channels {'words': 2, 'pairs': 84, 'golden': 1}
+9856995000 181 UNKNOWN None None 9.684 {('rational_single', 'NO_COLLISION'): 2, ('golden_single', 'NO_COLLISION'): 1, ('rational_pair', 'NO_PROPER_FACTOR'): 84, ('golden_conjugate', 'NO_PROPER_FACTOR'): 1}
+1041477248 200 UNKNOWN None None 9.875 {('rational_single', 'NO_COLLISION'): 2, ('golden_single', 'NO_COLLISION'): 1, ('rational_pair', 'NO_PROPER_FACTOR'): 84, ('golden_conjugate', 'NO_PROPER_FACTOR'): 1}
+1081615471 219 UNKNOWN None None 11.541 {('rational_single', 'NO_COLLISION'): 2, ('golden_single', 'NO_COLLISION'): 1, ('rational_pair', 'NO_PROPER_FACTOR'): 84, ('golden_conjugate', 'NO_PROPER_FACTOR'): 1}
+9856995000 247 UNKNOWN None None 12.282 {('rational_single', 'NO_COLLISION'): 2, ('golden_single', 'NO_COLLISION'): 1, ('rational_pair', 'NO_PROPER_FACTOR'): 84, ('golden_conjugate', 'NO_PROPER_FACTOR'): 1}
+1041477248 253 UNKNOWN None None 12.499 {('rational_single', 'NO_COLLISION'): 2, ('golden_single', 'NO_COLLISION'): 1, ('rational_pair', 'NO_PROPER_FACTOR'): 84, ('golden_conjugate', 'NO_PROPER_FACTOR'): 1}
+1081615471 243 UNKNOWN None None 12.562 {('rational_single', 'NO_COLLISION'): 2, ('golden_single', 'NO_COLLISION'): 1, ('rational_pair', 'NO_PROPER_FACTOR'): 84, ('golden_conjugate', 'NO_PROPER_FACTOR'): 1}
+parallel wall seconds 12.601488119999885

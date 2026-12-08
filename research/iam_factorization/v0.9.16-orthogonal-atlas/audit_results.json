@@ -1,0 +1,522 @@
+{
+  "orthogonal": [
+    {
+      "bits": 181,
+      "seconds": 39.188192838999385,
+      "doubles": [
+        {
+          "id": 16,
+          "base": "1/4",
+          "double": "-31/16",
+          "aliases": 512
+        },
+        {
+          "id": 34,
+          "base": "-7/4",
+          "double": "17/16",
+          "aliases": 512
+        },
+        {
+          "id": 40,
+          "base": "-3/4",
+          "double": "-23/16",
+          "aliases": 512
+        },
+        {
+          "id": 128,
+          "base": "-6/5",
+          "double": "-14/25",
+          "aliases": 512
+        }
+      ],
+      "rectangle_coordinates": 257949696,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          13
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          15
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          233
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          5
+        ]
+      ]
+    },
+    {
+      "bits": 200,
+      "seconds": 41.1094578860002,
+      "doubles": [
+        {
+          "id": 16,
+          "base": "1/4",
+          "double": "-31/16",
+          "aliases": 512
+        },
+        {
+          "id": 34,
+          "base": "-7/4",
+          "double": "17/16",
+          "aliases": 512
+        },
+        {
+          "id": 40,
+          "base": "-3/4",
+          "double": "-23/16",
+          "aliases": 512
+        },
+        {
+          "id": 128,
+          "base": "-6/5",
+          "double": "-14/25",
+          "aliases": 512
+        }
+      ],
+      "rectangle_coordinates": 257949696,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          13
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          15
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          233
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          5
+        ]
+      ]
+    },
+    {
+      "bits": 219,
+      "seconds": 45.047864608000054,
+      "doubles": [
+        {
+          "id": 16,
+          "base": "1/4",
+          "double": "-31/16",
+          "aliases": 512
+        },
+        {
+          "id": 34,
+          "base": "-7/4",
+          "double": "17/16",
+          "aliases": 512
+        },
+        {
+          "id": 40,
+          "base": "-3/4",
+          "double": "-23/16",
+          "aliases": 512
+        },
+        {
+          "id": 128,
+          "base": "-6/5",
+          "double": "-14/25",
+          "aliases": 512
+        }
+      ],
+      "rectangle_coordinates": 257949696,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          13
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          15
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          233
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          5
+        ]
+      ]
+    },
+    {
+      "bits": 253,
+      "seconds": 49.18268599899966,
+      "doubles": [
+        {
+          "id": 16,
+          "base": "1/4",
+          "double": "-31/16",
+          "aliases": 512
+        },
+        {
+          "id": 34,
+          "base": "-7/4",
+          "double": "17/16",
+          "aliases": 512
+        },
+        {
+          "id": 40,
+          "base": "-3/4",
+          "double": "-23/16",
+          "aliases": 512
+        },
+        {
+          "id": 128,
+          "base": "-6/5",
+          "double": "-14/25",
+          "aliases": 512
+        }
+      ],
+      "rectangle_coordinates": 257949696,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          13
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          15
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          233
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          5
+        ]
+      ]
+    },
+    {
+      "bits": 247,
+      "seconds": 50.081782495999505,
+      "doubles": [
+        {
+          "id": 16,
+          "base": "1/4",
+          "double": "-31/16",
+          "aliases": 512
+        },
+        {
+          "id": 34,
+          "base": "-7/4",
+          "double": "17/16",
+          "aliases": 512
+        },
+        {
+          "id": 40,
+          "base": "-3/4",
+          "double": "-23/16",
+          "aliases": 512
+        },
+        {
+          "id": 128,
+          "base": "-6/5",
+          "double": "-14/25",
+          "aliases": 512
+        }
+      ],
+      "rectangle_coordinates": 257949696,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          13
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          15
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          233
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          5
+        ]
+      ]
+    },
+    {
+      "bits": 243,
+      "seconds": 51.56559656399986,
+      "doubles": [
+        {
+          "id": 16,
+          "base": "1/4",
+          "double": "-31/16",
+          "aliases": 512
+        },
+        {
+          "id": 34,
+          "base": "-7/4",
+          "double": "17/16",
+          "aliases": 512
+        },
+        {
+          "id": 40,
+          "base": "-3/4",
+          "double": "-23/16",
+          "aliases": 512
+        },
+        {
+          "id": 128,
+          "base": "-6/5",
+          "double": "-14/25",
+          "aliases": 512
+        }
+      ],
+      "rectangle_coordinates": 257949696,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "IDENTICAL_LIFTED_TRACE",
+          2
+        ],
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          13
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          15
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          233
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          5
+        ]
+      ]
+    }
+  ],
+  "relative": [
+    {
+      "bits": 181,
+      "seconds": 9.683943473999534,
+      "doubles": [],
+      "rectangle_coordinates": 89128960,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          1
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          1
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          84
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          2
+        ]
+      ]
+    },
+    {
+      "bits": 200,
+      "seconds": 9.875139128999763,
+      "doubles": [],
+      "rectangle_coordinates": 89128960,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          1
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          1
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          84
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          2
+        ]
+      ]
+    },
+    {
+      "bits": 219,
+      "seconds": 11.540959605999888,
+      "doubles": [],
+      "rectangle_coordinates": 89128960,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          1
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          1
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          84
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          2
+        ]
+      ]
+    },
+    {
+      "bits": 247,
+      "seconds": 12.282144490999599,
+      "doubles": [],
+      "rectangle_coordinates": 89128960,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          1
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          1
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          84
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          2
+        ]
+      ]
+    },
+    {
+      "bits": 253,
+      "seconds": 12.498639393000303,
+      "doubles": [],
+      "rectangle_coordinates": 89128960,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          1
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          1
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          84
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          2
+        ]
+      ]
+    },
+    {
+      "bits": 243,
+      "seconds": 12.562437589000183,
+      "doubles": [],
+      "rectangle_coordinates": 89128960,
+      "statuses": [
+        [
+          "golden_conjugate",
+          "NO_PROPER_FACTOR",
+          1
+        ],
+        [
+          "golden_single",
+          "NO_COLLISION",
+          1
+        ],
+        [
+          "rational_pair",
+          "NO_PROPER_FACTOR",
+          84
+        ],
+        [
+          "rational_single",
+          "NO_COLLISION",
+          2
+        ]
+      ]
+    }
+  ]
+}

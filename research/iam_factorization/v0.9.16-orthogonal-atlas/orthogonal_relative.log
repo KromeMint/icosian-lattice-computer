@@ -1,0 +1,5 @@
+atlas vertices 30 new 2 84 1
+atlas vertices 60 new 2 84 1
+atlas vertices 90 new 2 84 1
+atlas vertices 120 new 2 84 1
+geometry {'vertices': 120, 'orthogonal_degree': 30, 'directed_edges': 3600, 'undirected_edges': 1800, 'orthogonal_H4_oriented_cycles': 900, 'orthogonal_H4_unoriented_cycles': 450, 'relative_H30': 87000} counts {'all_rational': 46, 'all_pairs': 356, 'all_golden': 30, 'new_rational': 2, 'new_pairs': 84, 'new_golden': 1} seconds 30.201928545000555
