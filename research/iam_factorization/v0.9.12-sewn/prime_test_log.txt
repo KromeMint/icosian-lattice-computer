@@ -1,0 +1,11 @@
+EXHAUSTIVE {('prime', 'PRIME', 'base_prime'): 3, ('composite', 'FACTOR', 'base_division'): 5998, ('prime', 'PRIME', 'sewn_order_certificate'): 1226, ('composite', 'FACTOR', 'golden_rank_gcd'): 972, ('composite', 'COMPOSITE_WITNESS', 'golden_rank_failure'): 1791, ('composite', 'COMPOSITE_WITNESS', 'sewn_strong_failure'): 5, ('composite', 'FACTOR', 'sewn_strong_gcd'): 4}
+PASS first 200 projective orbit profiles
+GOLDEN PSEUDOPRIMES 50 Counter({'sewn_strong_failure': 30, 'sewn_strong_gcd': 13, 'sewn_singularity': 7})
+WIDE 48 Counter({(False, 'COMPOSITE_WITNESS'): 12, (True, 'UNRESOLVED'): 7, (True, 'PRIME'): 5})
+WIDE 64 Counter({(False, 'COMPOSITE_WITNESS'): 12, (True, 'UNRESOLVED'): 11, (True, 'PRIME'): 1})
+WIDE 96 Counter({(True, 'UNRESOLVED'): 12, (False, 'COMPOSITE_WITNESS'): 12})
+WIDE 128 Counter({(True, 'UNRESOLVED'): 12, (False, 'COMPOSITE_WITNESS'): 12})
+WIDE 192 Counter({(True, 'UNRESOLVED'): 12, (False, 'COMPOSITE_WITNESS'): 12})
+WIDE 256 Counter({(True, 'UNRESOLVED'): 12, (False, 'COMPOSITE_WITNESS'): 12})
+ROUGH 195 Counter({'COMPOSITE_WITNESS': 195})
+PASS independent Jacobi, certificate corruption, fallback and factor mode

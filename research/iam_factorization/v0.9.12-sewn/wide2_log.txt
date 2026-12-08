@@ -1,0 +1,1 @@
+fresh144 {'version': '0.9.12-sewn', 'N': 14709403619157492780596706273806407513531301, 'status': 'UNKNOWN', 'lift_width': 65536, 'max_width': 16384, 'mode': 'combined', 'pair_cap': None, 'seconds': 66.91386819299998}

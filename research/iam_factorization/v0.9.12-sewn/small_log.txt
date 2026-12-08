@@ -1,0 +1,15 @@
+replay 16
+replay 32
+replay 48
+replay 64
+replay [('single', 35, 1.758), ('pair', 54, 1.735), ('old_single', 34, 5.821), ('old_pair', 45, 6.516)] prefix21 50 union 54
+replay2 16
+replay2 32
+replay2 48
+replay2 64
+replay2 [('single', 45, 0.589), ('pair', 59, 1.178), ('old_single', 46, 4.303), ('old_pair', 45, 6.321)] prefix21 58 union 59
+fresh 16
+fresh 32
+fresh 48
+fresh 64
+fresh [('single', 36, 0.813), ('pair', 60, 1.348), ('old_single', 36, 5.135), ('old_pair', 43, 6.236)] prefix21 56 union 60

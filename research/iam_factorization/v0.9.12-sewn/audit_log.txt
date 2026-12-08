@@ -1,0 +1,9 @@
+PASS fresh seed regeneration and truth commitment
+PASS replay independent witnesses and factor products
+PASS replay2 independent witnesses and factor products
+PASS fresh independent witnesses and factor products
+PASS replay143 result UNKNOWN
+PASS replay191 result UNKNOWN
+PASS fresh144 result UNKNOWN
+PASS extension144 result UNKNOWN
+verified native proper-factor witnesses 289

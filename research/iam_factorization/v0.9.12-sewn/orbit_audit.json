@@ -1,0 +1,7 @@
+{
+  "group_size": 24,
+  "subgroup_action_size": 24,
+  "clock_partitions": 24,
+  "trace_classes": 32,
+  "pair_classes": 35
+}

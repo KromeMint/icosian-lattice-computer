@@ -1,0 +1,2 @@
+verified proper factors with independent full quaternion computations 289
+shared nonidentity rectangles 173 / 173

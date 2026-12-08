@@ -1,0 +1,1 @@
+replay143 {'version': '0.9.12-sewn', 'N': 7349401334218116211795525822343032635651467, 'status': 'UNKNOWN', 'lift_width': 65536, 'max_width': 16384, 'mode': 'combined', 'pair_cap': None, 'seconds': 63.084631973}

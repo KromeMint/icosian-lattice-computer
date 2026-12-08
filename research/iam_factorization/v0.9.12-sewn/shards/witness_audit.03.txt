@@ -1,0 +1,372 @@
+el": 2,
+    "i": 26,
+    "j": 1,
+    "trace_values": [
+      99899563083285,
+      193483557470787
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_46",
+    "N": 131592433363361,
+    "factor": 13552933,
+    "cofactor": 9709517,
+    "method": "rectangle",
+    "pair": 2,
+    "channel": 2,
+    "i": 31,
+    "j": 32,
+    "trace_values": [
+      130918635262896,
+      14645637739688
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_48",
+    "N": 144861998908181,
+    "factor": 9352711,
+    "cofactor": 15488771,
+    "method": "single",
+    "trace": "-161/81",
+    "exponent_bits": 374
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_48",
+    "N": 144861998908181,
+    "factor": 9352711,
+    "cofactor": 15488771,
+    "method": "rectangle",
+    "pair": 1,
+    "channel": 2,
+    "i": 11,
+    "j": 58,
+    "trace_values": [
+      140577862921980,
+      106881934436602
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_49",
+    "N": 108840803341631,
+    "factor": 8866441,
+    "cofactor": 12275591,
+    "method": "single",
+    "trace": "-161/81",
+    "exponent_bits": 374
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_49",
+    "N": 108840803341631,
+    "factor": 12275591,
+    "cofactor": 8866441,
+    "method": "rectangle",
+    "pair": 0,
+    "channel": 2,
+    "i": 4,
+    "j": 5,
+    "trace_values": [
+      84950201656426,
+      25008625834927
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_50",
+    "N": 151123827990469,
+    "factor": 14684119,
+    "cofactor": 10291651,
+    "method": "single",
+    "trace": "-161/81",
+    "exponent_bits": 374
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_50",
+    "N": 151123827990469,
+    "factor": 14684119,
+    "cofactor": 10291651,
+    "method": "rectangle",
+    "pair": 0,
+    "channel": 2,
+    "i": 4,
+    "j": 27,
+    "trace_values": [
+      10343713851903,
+      97024773146615
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_51",
+    "N": 226721026218787,
+    "factor": 16413031,
+    "cofactor": 13813477,
+    "method": "single",
+    "trace": "-161/81",
+    "exponent_bits": 373
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_51",
+    "N": 226721026218787,
+    "factor": 13813477,
+    "cofactor": 16413031,
+    "method": "rectangle",
+    "pair": 0,
+    "channel": 2,
+    "i": 13,
+    "j": 1,
+    "trace_values": [
+      71911016537419,
+      95923701907323
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_52",
+    "N": 107621458485683,
+    "factor": 11175061,
+    "cofactor": 9630503,
+    "method": "rectangle",
+    "pair": 0,
+    "channel": 2,
+    "i": 5,
+    "j": 17,
+    "trace_values": [
+      81172290540756,
+      82358076263466
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_53",
+    "N": 222781208231159,
+    "factor": 14795873,
+    "cofactor": 15056983,
+    "method": "rectangle",
+    "pair": 0,
+    "channel": 2,
+    "i": 38,
+    "j": 51,
+    "trace_values": [
+      16448080473132,
+      112043446540736
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_54",
+    "N": 225908998669243,
+    "factor": 14904271,
+    "cofactor": 15157333,
+    "method": "rectangle",
+    "pair": 1,
+    "channel": 2,
+    "i": 41,
+    "j": 35,
+    "trace_values": [
+      225835095243178,
+      84700740478488
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_55",
+    "N": 80894439592027,
+    "factor": 9271891,
+    "cofactor": 8724697,
+    "method": "single",
+    "trace": "-11/6",
+    "exponent_bits": 374
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_55",
+    "N": 80894439592027,
+    "factor": 9271891,
+    "cofactor": 8724697,
+    "method": "rectangle",
+    "pair": 7,
+    "channel": 2,
+    "i": 1,
+    "j": 13,
+    "trace_values": [
+      957395335867,
+      19480760631885
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_56",
+    "N": 136281882652093,
+    "factor": 13774973,
+    "cofactor": 9893441,
+    "method": "single",
+    "trace": "-11/6",
+    "exponent_bits": 375
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_56",
+    "N": 136281882652093,
+    "factor": 9893441,
+    "cofactor": 13774973,
+    "method": "rectangle",
+    "pair": 10,
+    "channel": 2,
+    "i": 7,
+    "j": 11,
+    "trace_values": [
+      126422466261633,
+      97566880290275
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_58",
+    "N": 142521753296431,
+    "factor": 11294111,
+    "cofactor": 12619121,
+    "method": "single",
+    "trace": "-31/16",
+    "exponent_bits": 374
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_58",
+    "N": 142521753296431,
+    "factor": 11294111,
+    "cofactor": 12619121,
+    "method": "rectangle",
+    "pair": 0,
+    "channel": 2,
+    "i": 26,
+    "j": 1,
+    "trace_values": [
+      112845012600804,
+      65065931073742
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_59",
+    "N": 132733348259783,
+    "factor": 14596847,
+    "cofactor": 9093289,
+    "method": "single",
+    "trace": "-161/81",
+    "exponent_bits": 374
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_59",
+    "N": 132733348259783,
+    "factor": 9093289,
+    "cofactor": 14596847,
+    "method": "rectangle",
+    "pair": 0,
+    "channel": 2,
+    "i": 61,
+    "j": 22,
+    "trace_values": [
+      20957395168712,
+      1435995089824
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_60",
+    "N": 191173707395381,
+    "factor": 14789539,
+    "cofactor": 12926279,
+    "method": "rectangle",
+    "pair": 0,
+    "channel": 2,
+    "i": 34,
+    "j": 43,
+    "trace_values": [
+      140220152280762,
+      111694059878484
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_61",
+    "N": 213663457823009,
+    "factor": 13026289,
+    "cofactor": 16402481,
+    "method": "rectangle",
+    "pair": 6,
+    "channel": 2,
+    "i": 4,
+    "j": 13,
+    "trace_values": [
+      101904622655957,
+      211371849897375
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_62",
+    "N": 136139708148083,
+    "factor": 15713221,
+    "cofactor": 8664023,
+    "method": "single",
+    "trace": "-161/81",
+    "exponent_bits": 374
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_62",
+    "N": 136139708148083,
+    "factor": 15713221,
+    "cofactor": 8664023,
+    "method": "rectangle",
+    "pair": 5,
+    "channel": 2,
+    "i": 17,
+    "j": 12,
+    "trace_values": [
+      135320301539748,
+      67326790149935
+    ],
+    "shared_nonidentity": true
+  },
+  {
+    "batch": "fresh",
+    "id": "rough48_63",
+    "N": 146780894065327,
+    "factor": 8997239,
+    "cofactor": 16313993,
+    "method": "rectangle",
+    "pair": 1,
+    "channel": 2,
+    "i": 55,
+    "j": 29,
+    "trace_values": [
+      107231329464621,
+      121383392593847
+    ],
+    "shared_nonidentity": true
+  }
+]
