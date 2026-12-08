@@ -1,0 +1,26 @@
+{
+  "id": "rough_50x50",
+  "exit_code": 0,
+  "wall_s": 36.89764800500052,
+  "stderr": "",
+  "stdout": "{\n  \"version\": \"0.9.2\",\n  \"N\": 546417474965129894023117288693,\n  \"full_gap_bound\": 739200564775982,\n  \"gap_budget\": 4398046511104,\n  \"backend\": \"gmp\",\n  \"examined_prefix\": 4398046511104,\n  \"family_checks\": 0,\n  \"width\": 2097152,\n  \"planned_rows\": 2097152,\n  \"fold_build_s\": 9.482683236999947,\n  \"fold_eval_s\": 27.379016789999696,\n  \"tile_rows\": 2097152,\n  \"tiles\": 1,\n  \"status\": \"UNKNOWN_GAP_BUDGET\",\n  \"method\": \"no_collision_in_covered_prefix\",\n  \"seconds\": 36.865938687999915\n}\n",
+  "peak_kib": 3129448,
+  "result": {
+    "version": "0.9.2",
+    "N": 546417474965129894023117288693,
+    "full_gap_bound": 739200564775982,
+    "gap_budget": 4398046511104,
+    "backend": "gmp",
+    "examined_prefix": 4398046511104,
+    "family_checks": 0,
+    "width": 2097152,
+    "planned_rows": 2097152,
+    "fold_build_s": 9.482683236999947,
+    "fold_eval_s": 27.379016789999696,
+    "tile_rows": 2097152,
+    "tiles": 1,
+    "status": "UNKNOWN_GAP_BUDGET",
+    "method": "no_collision_in_covered_prefix",
+    "seconds": 36.865938687999915
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "rough_50x50_extended",
+  "N": 546417474965129894023117288693,
+  "factor_bits": 50,
+  "threshold": 262144,
+  "max_width": 4194304,
+  "max_gaps": 17592186044416,
+  "tile_rows": 2097152,
+  "timeout_s": 180,
+  "max_family_checks": 100000,
+  "backend": "gmp"
+}

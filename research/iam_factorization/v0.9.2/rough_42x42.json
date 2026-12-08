@@ -1,0 +1,36 @@
+{
+  "id": "rough_42x42",
+  "exit_code": 0,
+  "wall_s": 27.204532998000104,
+  "stderr": "",
+  "stdout": "{\n  \"version\": \"0.9.2\",\n  \"N\": 9090553202619619326115789,\n  \"full_gap_bound\": 3015054427804,\n  \"gap_budget\": 3015054427804,\n  \"backend\": \"gmp\",\n  \"examined_prefix\": 2896290182117,\n  \"family_checks\": 0,\n  \"width\": 1736392,\n  \"planned_rows\": 1736391,\n  \"fold_build_s\": 6.6881471149999925,\n  \"fold_eval_s\": 20.47260278900012,\n  \"tile_rows\": 1736391,\n  \"tiles\": 1,\n  \"row\": 1667994,\n  \"baby_index\": 1255530,\n  \"carrier_address\": {\n    \"lap\": 13899,\n    \"clock\": 1,\n    \"tick\": 28\n  },\n  \"status\": \"FACTOR\",\n  \"method\": \"partial_overlap\",\n  \"factor\": 2896290182119,\n  \"cofactor\": 3138688677931,\n  \"witness_gap\": 2896290182118,\n  \"seconds\": 27.171377599000152\n}\n",
+  "peak_kib": 2265352,
+  "result": {
+    "version": "0.9.2",
+    "N": 9090553202619619326115789,
+    "full_gap_bound": 3015054427804,
+    "gap_budget": 3015054427804,
+    "backend": "gmp",
+    "examined_prefix": 2896290182117,
+    "family_checks": 0,
+    "width": 1736392,
+    "planned_rows": 1736391,
+    "fold_build_s": 6.6881471149999925,
+    "fold_eval_s": 20.47260278900012,
+    "tile_rows": 1736391,
+    "tiles": 1,
+    "row": 1667994,
+    "baby_index": 1255530,
+    "carrier_address": {
+      "lap": 13899,
+      "clock": 1,
+      "tick": 28
+    },
+    "status": "FACTOR",
+    "method": "partial_overlap",
+    "factor": 2896290182119,
+    "cofactor": 3138688677931,
+    "witness_gap": 2896290182118,
+    "seconds": 27.171377599000152
+  }
+}
