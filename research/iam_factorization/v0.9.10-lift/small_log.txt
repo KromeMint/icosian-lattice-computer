@@ -1,0 +1,2 @@
+replay [('rect', 45, 7.891), ('diagonal_matched', 25, 7.579), ('diagonal_axis', 0, 1.826)]
+fresh [('rect', 45, 7.936), ('diagonal_matched', 30, 6.863), ('diagonal_axis', 0, 1.802)]

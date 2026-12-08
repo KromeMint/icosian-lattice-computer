@@ -1,0 +1,5 @@
+PASS all 64 fresh sample outcomes and all 45 rectangle witnesses identical in cached replay
+PASS cached_rough144_4096.json 352321536 logical coordinate pairs, all rows unit in tested rectangles
+PASS cached_rough192_4096.json 352321536 logical coordinate pairs, all rows unit in tested rectangles
+PASS cached_known135_4096.json 352321536 logical coordinate pairs, all rows unit in tested rectangles
+PASS cached_known192_4096.json 352321536 logical coordinate pairs, all rows unit in tested rectangles

@@ -1,0 +1,2 @@
+fresh example matched embedding 8939885 orders [4177, 4177] lattice index 4177
+PASS 90 proper factors through shared nonidentity eigenphase
