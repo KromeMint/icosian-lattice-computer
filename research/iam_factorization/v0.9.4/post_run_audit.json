@@ -1,0 +1,324 @@
+[
+  {
+    "id": "known111_recursive",
+    "bits": 111,
+    "N": 2237843315884842978004331564962987,
+    "p": 39848737663631531,
+    "q": 56158449353522177,
+    "original_ranks": [
+      39848737663631530,
+      28079224676761089
+    ],
+    "original_Ks": [
+      1,
+      2
+    ],
+    "largest_prime_factors": null,
+    "status": "UNKNOWN_LIFT_BUDGET",
+    "peak_kib": 3515376,
+    "wall_s": 83.54887906500016,
+    "stages": [
+      {
+        "cycle": 0,
+        "atlas": 200,
+        "width": 262144,
+        "planned_budget": 68719476736,
+        "carry": 0,
+        "examined": 68719476736,
+        "lifted_ranks": [
+          3984873766363153,
+          719980119916951
+        ],
+        "lifted_Ks": [
+          10,
+          78
+        ],
+        "first_rank": 719980119916951,
+        "phase_s": 5.859861796999894,
+        "status": "NO_COLLISION"
+      },
+      {
+        "cycle": 1,
+        "atlas": 400,
+        "width": 524288,
+        "planned_budget": 274877906944,
+        "carry": 0,
+        "examined": 274877906944,
+        "lifted_ranks": [
+          3984873766363153,
+          719980119916951
+        ],
+        "lifted_Ks": [
+          10,
+          78
+        ],
+        "first_rank": 719980119916951,
+        "phase_s": 10.936797483000191,
+        "status": "NO_COLLISION"
+      },
+      {
+        "cycle": 2,
+        "atlas": 800,
+        "width": 1048576,
+        "planned_budget": 1099511627776,
+        "carry": 0,
+        "examined": 1099511627776,
+        "lifted_ranks": [
+          3984873766363153,
+          719980119916951
+        ],
+        "lifted_Ks": [
+          10,
+          78
+        ],
+        "first_rank": 719980119916951,
+        "phase_s": 21.547486139000057,
+        "status": "NO_COLLISION"
+      },
+      {
+        "cycle": 3,
+        "atlas": 1600,
+        "width": 2097152,
+        "planned_budget": 4398046511104,
+        "carry": 0,
+        "examined": 4398046511104,
+        "lifted_ranks": [
+          3984873766363153,
+          719980119916951
+        ],
+        "lifted_Ks": [
+          10,
+          78
+        ],
+        "first_rank": 719980119916951,
+        "phase_s": 45.157191388,
+        "status": "NO_COLLISION"
+      }
+    ]
+  },
+  {
+    "id": "rough_56x56",
+    "bits": 111,
+    "N": 2447088149828747643562623834901637,
+    "p": 42109619780973973,
+    "q": 58112330687307569,
+    "original_ranks": [
+      21054809890486987,
+      29056165343653784
+    ],
+    "original_Ks": [
+      2,
+      2
+    ],
+    "largest_prime_factors": [
+      1531425743,
+      61585560653,
+      1221707,
+      11599267602257,
+      4000677726583399
+    ],
+    "status": "UNKNOWN_LIFT_BUDGET",
+    "peak_kib": 3515256,
+    "wall_s": 80.83339243199998,
+    "stages": [
+      {
+        "cycle": 0,
+        "atlas": 200,
+        "width": 262144,
+        "planned_budget": 68719476736,
+        "carry": 0,
+        "examined": 68719476736,
+        "lifted_ranks": [
+          21054809890486987,
+          74122870774627
+        ],
+        "lifted_Ks": [
+          2,
+          784
+        ],
+        "first_rank": 74122870774627,
+        "phase_s": 5.238540703999888,
+        "status": "NO_COLLISION"
+      },
+      {
+        "cycle": 1,
+        "atlas": 400,
+        "width": 524288,
+        "planned_budget": 274877906944,
+        "carry": 0,
+        "examined": 274877906944,
+        "lifted_ranks": [
+          21054809890486987,
+          74122870774627
+        ],
+        "lifted_Ks": [
+          2,
+          784
+        ],
+        "first_rank": 74122870774627,
+        "phase_s": 10.726018131999808,
+        "status": "NO_COLLISION"
+      },
+      {
+        "cycle": 2,
+        "atlas": 800,
+        "width": 1048576,
+        "planned_budget": 1099511627776,
+        "carry": 0,
+        "examined": 1099511627776,
+        "lifted_ranks": [
+          21054809890486987,
+          74122870774627
+        ],
+        "lifted_Ks": [
+          2,
+          784
+        ],
+        "first_rank": 74122870774627,
+        "phase_s": 20.961462928999936,
+        "status": "NO_COLLISION"
+      },
+      {
+        "cycle": 3,
+        "atlas": 1600,
+        "width": 2097152,
+        "planned_budget": 4398046511104,
+        "carry": 0,
+        "examined": 4398046511104,
+        "lifted_ranks": [
+          21054809890486987,
+          74122870774627
+        ],
+        "lifted_Ks": [
+          2,
+          784
+        ],
+        "first_rank": 74122870774627,
+        "phase_s": 43.84918830799984,
+        "status": "NO_COLLISION"
+      }
+    ]
+  },
+  {
+    "id": "rough_64x64",
+    "bits": 127,
+    "N": 108983444989636181744059615669136345819,
+    "p": 9311331886357174703,
+    "q": 11704388407561447573,
+    "original_ranks": [
+      9311331886357174704,
+      5852194203780723787
+    ],
+    "original_Ks": [
+      1,
+      2
+    ],
+    "largest_prime_factors": [
+      598357117,
+      2085871838341661,
+      162750826068767,
+      269897809518089,
+      370109141
+    ],
+    "status": "UNKNOWN_LIFT_BUDGET",
+    "peak_kib": 3946516,
+    "wall_s": 94.67715440700022,
+    "stages": [
+      {
+        "cycle": 0,
+        "atlas": 200,
+        "width": 131072,
+        "planned_budget": 17179869184,
+        "carry": 0,
+        "examined": 17179869184,
+        "lifted_ranks": [
+          2085871838341661,
+          5852194203780723787
+        ],
+        "lifted_Ks": [
+          4464,
+          2
+        ],
+        "first_rank": 2085871838341661,
+        "phase_s": 2.8510642629998983,
+        "status": "NO_COLLISION"
+      },
+      {
+        "cycle": 1,
+        "atlas": 400,
+        "width": 262144,
+        "planned_budget": 68719476736,
+        "carry": 0,
+        "examined": 68719476736,
+        "lifted_ranks": [
+          2085871838341661,
+          5852194203780723787
+        ],
+        "lifted_Ks": [
+          4464,
+          2
+        ],
+        "first_rank": 2085871838341661,
+        "phase_s": 6.463079182999991,
+        "status": "NO_COLLISION"
+      },
+      {
+        "cycle": 2,
+        "atlas": 800,
+        "width": 524288,
+        "planned_budget": 274877906944,
+        "carry": 0,
+        "examined": 274877906944,
+        "lifted_ranks": [
+          2085871838341661,
+          5852194203780723787
+        ],
+        "lifted_Ks": [
+          4464,
+          2
+        ],
+        "first_rank": 2085871838341661,
+        "phase_s": 12.962206287000072,
+        "status": "NO_COLLISION"
+      },
+      {
+        "cycle": 3,
+        "atlas": 1600,
+        "width": 1048576,
+        "planned_budget": 1099511627776,
+        "carry": 0,
+        "examined": 1099511627776,
+        "lifted_ranks": [
+          2085871838341661,
+          5852194203780723787
+        ],
+        "lifted_Ks": [
+          4464,
+          2
+        ],
+        "first_rank": 2085871838341661,
+        "phase_s": 24.260138652000023,
+        "status": "NO_COLLISION"
+      },
+      {
+        "cycle": 4,
+        "atlas": 3200,
+        "width": 2097152,
+        "planned_budget": 4398046511104,
+        "carry": 0,
+        "examined": 4398046511104,
+        "lifted_ranks": [
+          2085871838341661,
+          5852194203780723787
+        ],
+        "lifted_Ks": [
+          4464,
+          2
+        ],
+        "first_rank": 2085871838341661,
+        "phase_s": 48.0753467410002,
+        "status": "NO_COLLISION"
+      }
+    ]
+  }
+]
