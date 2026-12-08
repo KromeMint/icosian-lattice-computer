@@ -1,0 +1,1 @@
+PASS 600 literal quaternion displacement determinants

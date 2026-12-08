@@ -1,0 +1,10 @@
+PASS committed sample regeneration
+PASS 64 small cases and every factor witness; all twin UNKNOWN first-closure opportunities independently checked
+twin 34
+original 34
+scalar 48
+twin vs original {('FACTOR', 'FACTOR'): 34, ('UNKNOWN', 'UNKNOWN'): 30}
+twin vs scalar {('FACTOR', 'UNKNOWN'): 5, ('FACTOR', 'FACTOR'): 29, ('UNKNOWN', 'FACTOR'): 19, ('UNKNOWN', 'UNKNOWN'): 11}
+rough144_0 {'twin': {'status': 'UNKNOWN', 'prefix_checks': 0, 'indeterminate_prefix_checks': 34}} [1, 3163659040910495513] p²+1 embeddings 16
+known135 {'twin': {'status': 'UNKNOWN', 'prefix_checks': 11, 'indeterminate_prefix_checks': 23}} [1, 40218393373957607] p²+1 embeddings 11
+known192 {'twin': {'status': 'UNKNOWN', 'prefix_checks': 32, 'indeterminate_prefix_checks': 2}} [1, 1450519068324935347369] p²+1 embeddings 13

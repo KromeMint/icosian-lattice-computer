@@ -1,0 +1,6 @@
+twin 34 4.867943863997425
+original 34 0.26871861399922636
+scalar 48 0.30697558600058983
+known135 {'version': '0.9.9-twin', 'N': 39070509147201233128099873457246262491117, 'status': 'UNKNOWN', 'lift_width': 65536, 'fold_width': 16384, 'max_gaps': 268435456, 'seconds': 62.969023209000625, 'folds': 34}
+rough144_0 {'version': '0.9.9-twin', 'N': 14570780238213546256472265092025673524718019, 'status': 'UNKNOWN', 'lift_width': 65536, 'fold_width': 16384, 'max_gaps': 268435456, 'seconds': 66.55423428100039, 'folds': 34}
+known192 {'version': '0.9.9-twin', 'N': 3895979922560971009633466508523517001619038678504121811597, 'status': 'UNKNOWN', 'lift_width': 65536, 'fold_width': 16384, 'max_gaps': 268435456, 'seconds': 81.8336428090006, 'folds': 34}

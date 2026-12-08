@@ -1,0 +1,2 @@
+cross 21 pairs, 25 of 64 seconds 6.7871790390008755
+known192 cross UNKNOWN 14.956807339000079 queries 21
