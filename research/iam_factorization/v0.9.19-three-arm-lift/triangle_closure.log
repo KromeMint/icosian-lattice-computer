@@ -1,0 +1,1 @@
+triangle motifs 2640 unique ordered raw three-words 2010 unique literal trace triples 34 finite pattern {(False, True, False): 120, (False, False, False): 1920, (False, False, True): 360, (True, True, True): 120, (True, False, False): 120} seconds 0.7095910900000035
