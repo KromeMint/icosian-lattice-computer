@@ -1,0 +1,8 @@
+native diamond 49 165 catalogue seconds 17.649519146999864
+9856995000 181 UNKNOWN None None 19.68 {('single', 'NO_COLLISION'): 49, ('pair', 'NO_PROPER_FACTOR'): 165}
+1081615471 219 UNKNOWN None None 24.75 {('single', 'NO_COLLISION'): 49, ('pair', 'NO_PROPER_FACTOR'): 165}
+1041477248 237 UNKNOWN None None 25.406 {('single', 'NO_COLLISION'): 49, ('pair', 'NO_PROPER_FACTOR'): 165}
+9856995000 247 UNKNOWN None None 26.338 {('single', 'NO_COLLISION'): 49, ('pair', 'NO_PROPER_FACTOR'): 165}
+1041477248 253 UNKNOWN None None 26.593 {('single', 'NO_COLLISION'): 49, ('pair', 'NO_PROPER_FACTOR'): 165}
+1081615471 243 UNKNOWN None None 27.354 {('single', 'NO_COLLISION'): 49, ('pair', 'NO_PROPER_FACTOR'): 165}
+parallel wall seconds 27.40054200199984

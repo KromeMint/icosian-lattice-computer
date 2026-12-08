@@ -1,0 +1,8 @@
+shared exponent base 5925 extra 12981 total 18906 source counts {'words': 90, 'pairs': 251, 'golden': 29} prep sec 19.36902930300039
+1041477248 237 FACTOR 109355615939 shared_rational_rectangle 28.399
+9856995000 181 UNKNOWN None None 51.34
+1081615471 219 UNKNOWN None None 60.288
+1041477248 253 UNKNOWN None None 65.196
+9856995000 247 UNKNOWN None None 66.769
+1081615471 243 UNKNOWN None None 68.274
+parallel wall seconds 68.31709734300011
