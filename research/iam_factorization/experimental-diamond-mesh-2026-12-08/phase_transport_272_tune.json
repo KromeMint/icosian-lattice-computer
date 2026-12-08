@@ -1,0 +1,178 @@
+{
+  "N": "6062389558149978825411308252686100789964229906489706834605559018788389597897739369",
+  "width": 272,
+  "scores": [
+    [
+      7.418659045994355,
+      1
+    ],
+    [
+      6.540643519050635,
+      97
+    ],
+    [
+      6.433798757237478,
+      34
+    ],
+    [
+      6.186886427971592,
+      5
+    ],
+    [
+      5.862259519131854,
+      3
+    ]
+  ],
+  "rows": [
+    {
+      "B": 1000000,
+      "M": 65536,
+      "LP": 24,
+      "k": 1,
+      "wall": 2.404775280000081,
+      "engine": 2.39234,
+      "raw_per_fb_sec": 0.04657815847279316,
+      "stats": {
+        "polys": 8000,
+        "fb": 39184,
+        "raw": 4389,
+        "smooth": 168,
+        "single": 1201,
+        "double": 3020,
+        "cycles": 2,
+        "closed": 170,
+        "candidates": 47391,
+        "deps": 0,
+        "accepted": 4389,
+        "duplicates": 0,
+        "kernelhits": 0,
+        "familydups": 0,
+        "stdfamilies": 8000,
+        "wedgefamilies": 0,
+        "stdaccepted": 4389,
+        "wedgeaccepted": 0
+      },
+      "profile": "PROFILE 8.72325 3.0246 3.34562 0.22563"
+    },
+    {
+      "B": 1300000,
+      "M": 65536,
+      "LP": 24,
+      "k": 1,
+      "wall": 2.7544424889999846,
+      "engine": 2.74641,
+      "raw_per_fb_sec": 0.04638946397114621,
+      "stats": {
+        "polys": 8000,
+        "fb": 49962,
+        "raw": 6384,
+        "smooth": 256,
+        "single": 1772,
+        "double": 4356,
+        "cycles": 3,
+        "closed": 259,
+        "candidates": 68738,
+        "deps": 0,
+        "accepted": 6384,
+        "duplicates": 0,
+        "kernelhits": 0,
+        "familydups": 0,
+        "stdfamilies": 8000,
+        "wedgefamilies": 0,
+        "stdaccepted": 6384,
+        "wedgeaccepted": 0
+      },
+      "profile": "PROFILE 9.97083 3.06163 4.07911 0.36499"
+    },
+    {
+      "B": 1300000,
+      "M": 131072,
+      "LP": 24,
+      "k": 1,
+      "wall": 3.4215815789999624,
+      "engine": 3.409,
+      "raw_per_fb_sec": 0.06636479941053654,
+      "stats": {
+        "polys": 8000,
+        "fb": 49962,
+        "raw": 11345,
+        "smooth": 443,
+        "single": 3184,
+        "double": 7718,
+        "cycles": 14,
+        "closed": 457,
+        "candidates": 119305,
+        "deps": 0,
+        "accepted": 11345,
+        "duplicates": 0,
+        "kernelhits": 0,
+        "familydups": 0,
+        "stdfamilies": 8000,
+        "wedgefamilies": 0,
+        "stdaccepted": 11345,
+        "wedgeaccepted": 0
+      },
+      "profile": "PROFILE 13.3803 4.30354 5.322 0.578091"
+    },
+    {
+      "B": 1600000,
+      "M": 131072,
+      "LP": 24,
+      "k": 1,
+      "wall": 4.027228724999986,
+      "engine": 4.00907,
+      "raw_per_fb_sec": 0.06032475727428481,
+      "stats": {
+        "polys": 8000,
+        "fb": 60389,
+        "raw": 14671,
+        "smooth": 668,
+        "single": 4123,
+        "double": 9880,
+        "cycles": 10,
+        "closed": 678,
+        "candidates": 156296,
+        "deps": 0,
+        "accepted": 14671,
+        "duplicates": 0,
+        "kernelhits": 0,
+        "familydups": 0,
+        "stdfamilies": 8000,
+        "wedgefamilies": 0,
+        "stdaccepted": 14671,
+        "wedgeaccepted": 0
+      },
+      "profile": "PROFILE 14.5685 4.36855 6.35357 0.757465"
+    },
+    {
+      "B": 1600000,
+      "M": 262144,
+      "LP": 24,
+      "k": 1,
+      "wall": 6.637739389999979,
+      "engine": 6.61634,
+      "raw_per_fb_sec": 0.0643488307920195,
+      "stats": {
+        "polys": 8000,
+        "fb": 60389,
+        "raw": 25794,
+        "smooth": 1062,
+        "single": 7339,
+        "double": 17393,
+        "cycles": 37,
+        "closed": 1099,
+        "candidates": 275903,
+        "deps": 0,
+        "accepted": 25794,
+        "duplicates": 0,
+        "kernelhits": 0,
+        "familydups": 0,
+        "stdfamilies": 8000,
+        "wedgefamilies": 0,
+        "stdaccepted": 25794,
+        "wedgeaccepted": 0
+      },
+      "profile": "PROFILE 24.4778 9.36714 11.8162 1.35426"
+    }
+  ]
+}
