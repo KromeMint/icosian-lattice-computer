@@ -1,0 +1,1 @@
+PASS 250 fused score arrays, 17567 exact selections and valuation vectors, 3 nontrivial 256-bit witnesses

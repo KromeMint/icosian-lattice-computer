@@ -1,0 +1,1 @@
+PASS 862 modular constructions; 20000 support points; 7069 wide unit charts; 28276 quotient-first row endpoints; 0 long axes bypassed

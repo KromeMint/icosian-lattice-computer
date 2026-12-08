@@ -1,0 +1,18 @@
+=== dual_wedge_bucket_closure ===
+RESULT UNKNOWN 0 4.36493 polys 2048 fb 31919 raw 6563 smooth 238 single 1745 double 4580 cycles 4 closed 242 candidates 68281 deps 0 accepted 6563 duplicates 0 kernelhits 0 familydups 0 stdfamilies 2048 wedgefamilies 0 stdaccepted 6563 wedgeaccepted 0
+PROFILE 2.9687 0.148771 0.28966 0.261132
+=== fused_8192 ===
+RESULT UNKNOWN 0 4.41024 polys 2048 fb 31919 raw 6563 smooth 238 single 1745 double 4580 cycles 4 closed 242 candidates 68281 deps 0 accepted 6563 duplicates 0 kernelhits 0 familydups 0 stdfamilies 2048 wedgefamilies 0 stdaccepted 6563 wedgeaccepted 0
+PROFILE 2.69427 0.700687 0.0847551 0.258803
+=== fused_16384 ===
+RESULT UNKNOWN 0 3.94225 polys 2048 fb 31919 raw 6563 smooth 238 single 1745 double 4580 cycles 4 closed 242 candidates 68281 deps 0 accepted 6563 duplicates 0 kernelhits 0 familydups 0 stdfamilies 2048 wedgefamilies 0 stdaccepted 6563 wedgeaccepted 0
+PROFILE 2.36882 0.548861 0.140816 0.250858
+=== fused_32768 ===
+RESULT UNKNOWN 0 4.01373 polys 2048 fb 31919 raw 6563 smooth 238 single 1745 double 4580 cycles 4 closed 242 candidates 68281 deps 0 accepted 6563 duplicates 0 kernelhits 0 familydups 0 stdfamilies 2048 wedgefamilies 0 stdaccepted 6563 wedgeaccepted 0
+PROFILE 2.36911 0.506079 0.235276 0.254598
+=== fused_65536 ===
+RESULT UNKNOWN 0 4.1889 polys 2048 fb 31919 raw 6563 smooth 238 single 1745 double 4580 cycles 4 closed 242 candidates 68281 deps 0 accepted 6563 duplicates 0 kernelhits 0 familydups 0 stdfamilies 2048 wedgefamilies 0 stdaccepted 6563 wedgeaccepted 0
+PROFILE 2.43703 0.46436 0.350234 0.271266
+=== Checked build ===
+RESULT UNKNOWN 0 0.47099 polys 32 fb 31919 raw 105 smooth 3 single 28 double 74 cycles 0 closed 3 candidates 1062 deps 0 accepted 105 duplicates 0 kernelhits 0 familydups 0 stdfamilies 32 wedgefamilies 0 stdaccepted 105 wedgeaccepted 0
+PROFILE 0.12483 0.0757149 0.226761 0.00450131

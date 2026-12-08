@@ -1,0 +1,8 @@
+AUDIT_OFFSET=1
+UNKNOWN 0 sec 0.632546 charts 4096 rows 19658518 roots 7403 blocks 309187 wheel_hits 7428 fallbacks 0 canonical 4096 empty_blocks 301977 phase_empty_charts 1733 support_trimmed 4169054 support_empty 0 short_dir 0
+AUDIT_OFFSET=1000000000
+UNKNOWN 0 sec 0.342487 charts 4096 rows 13070843 roots 5433 blocks 205572 wheel_hits 5448 fallbacks 0 canonical 2724 empty_blocks 200364 phase_empty_charts 1129 support_trimmed 2751257 support_empty 0 short_dir 0
+AUDIT_OFFSET=1500000000
+UNKNOWN 0 sec 0.222316 charts 4096 rows 9847102 roots 3617 blocks 154859 wheel_hits 3633 fallbacks 0 canonical 2033 empty_blocks 151322 phase_empty_charts 870 support_trimmed 2114648 support_empty 0 short_dir 0
+AUDIT_OFFSET=2500000000
+UNKNOWN 0 sec 0.0695363 charts 4096 rows 3294366 roots 1402 blocks 51806 wheel_hits 1404 fallbacks 0 canonical 683 empty_blocks 50439 phase_empty_charts 272 support_trimmed 709194 support_empty 0 short_dir 0

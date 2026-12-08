@@ -1,0 +1,40 @@
+{
+  "engine": "fused_16384",
+  "width": 256,
+  "N": "73737894218124835249869978660815957280974179593828910364433185877617770734811",
+  "config": [
+    "31",
+    "500000",
+    "131072",
+    "24",
+    "2500000",
+    "1",
+    "4",
+    "8"
+  ],
+  "factor": "292190469558673084956396212828776779061",
+  "cofactor": "252362420750749207777837749987306060751",
+  "seconds": 26.7566,
+  "wall": 27.03399915300008,
+  "stats": {
+    "polys": 148262,
+    "fb": 20844,
+    "raw": 172480,
+    "smooth": 5715,
+    "single": 44746,
+    "double": 122019,
+    "cycles": 15016,
+    "closed": 20731,
+    "candidates": 1745973,
+    "deps": 1,
+    "accepted": 172480,
+    "duplicates": 0,
+    "kernelhits": 0,
+    "familydups": 0,
+    "stdfamilies": 148262,
+    "wedgefamilies": 0,
+    "stdaccepted": 172480,
+    "wedgeaccepted": 0
+  },
+  "output": "WITNESS 25430254539554576806056982775619531642835034628417796988887673095865020783762 47593334301041262675787330637237257456932899246905612284640955944417315752009 292190469558673084956396212828776779061 20731 1\nRESULT FACTOR 292190469558673084956396212828776779061 26.7566 polys 148262 fb 20844 raw 172480 smooth 5715 single 44746 double 122019 cycles 15016 closed 20731 candidates 1745973 deps 1 accepted 172480 duplicates 0 kernelhits 0 familydups 0 stdfamilies 148262 wedgefamilies 0 stdaccepted 172480 wedgeaccepted 0\n"
+}
