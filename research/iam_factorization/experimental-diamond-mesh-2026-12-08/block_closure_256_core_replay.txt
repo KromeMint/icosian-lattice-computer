@@ -1,0 +1,5 @@
+REPLAY scalar 28203 28189 nullity 18 seconds 25.0083
+BLOCK_CLOSURE 28203 28189 rank 28185 nullity 18 reductions 35652295 log_bytes 99387372 block_s 8.48015
+REPLAY block 28203 28189 nullity 18 seconds 10.0382
+BLOCK_CLOSURE 28203 28189 rank 28185 nullity 18 reductions 23189985 log_bytes 99387372 block_s 5.59238
+REPLAY block-degree 28203 28189 nullity 18 seconds 7.42474

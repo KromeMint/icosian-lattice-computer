@@ -1,0 +1,2 @@
+PASS exact small charts 232 lattice sites 1695 curve hits 4
+PASS true-factor membership up to 512 bits 561 addition-only coefficient steps 6732

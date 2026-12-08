@@ -1,0 +1,15 @@
+# Block closure and direct same-chart inverse integration
+
+Two independent paths from the previous periodic + sparse guaranteed experiments.
+
+Build: sh build_block_and_same_chart.sh. Existing production entry points remain unchanged.
+
+- dual_wedge_block_closure.cpp adds parity_block_closure.hpp to the previous sparse-guaranteed solver. Exact sparse provenance and rank trigger unchanged. The tested 288 binary predates the optional IAM_CORE_DUMP output-only instrumentation; the later matched 256 replay used that instrumented source compiled as dual_wedge_block_closure_next.
+- parity_block_closure_verify.cpp tests the complete kernel against brute small matrices and independent multiword rank.
+- benchmark_block_closure_wide.py 288 produces the N-only 288-bit certificate. Six tuning samples, selected raw/FB/time proxy; no supplied true factors. block_closure_288.json, block_closure_288_tune.json and block_closure_288_final.log are the observed outputs.
+- For 256 replay: IAM_CORE_DUMP=block_256_core.bin python benchmark_sparse_revisit.py dual_wedge_block_closure. The archived observed JSON retains the actual executable name dual_wedge_block_closure_next.
+- Frozen matrix: block_256_core.delta.gz is exact lossless rowwise unsigned-varint delta coding followed by gzip. Decode with python pack_parity_core.py unpack block_256_core.delta.gz block_256_core.bin. Original SHA256 d976465b1eb402328a3406ed2c1ae5198a02fa0358ae02972cdde43c75db7444; compressed SHA256 82c0282777519ac66c9ffe494d5e5b9b2b876da5d6c4fb4466e6ca0f00183aca. Byte-for-byte verified after decoding. For mode in scalar block block-degree; do ./parity_core_replay block_256_core.bin "$mode"; done. All modes enumerate and independently check the entire nullspace basis; same input, different pivot orders. The original tested binary had no degree order in the factorization path. Degree order only implemented in replay; test prior to integration.
+- fibonacci_square_lift.cpp is a separate direct inverse, not using the wide collector. CHECK_STRING recomputes each quadratic row to check exact difference propagation. Scaled build extends guarded finite width, no change in mathematical route. benchmark_square_lift.py uses matched prior fixtures; benchmark_square_lift_scale.py scale tests matched denominator offsets, fresh and high reproduce 80-100 bit independent holdouts. Full outputs archived. All passed exact product and prime checks. The source bound limits larger tests; further expansion should use checked arbitrary-precision arithmetic. No direct 256+ claim.
+- Private scripts import benchmark_overlap_join.py and benchmark_sparse_revisit.py from the previous commits in this same experimental directory.
+
+The 288 record, 256 speed improvement and 100 direct record are three distinct results. The 256 replay is one old fixture, not fresh. Prior and current complete runs may differ in collection prefix or configuration; frozen matrix timings isolate the closure stage. The mathematical proofs do not assert a physical pentlet-clock mapping.
