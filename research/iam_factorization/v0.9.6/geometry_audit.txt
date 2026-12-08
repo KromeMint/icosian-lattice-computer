@@ -1,0 +1,4 @@
+PASS 14400 full carrier products, 576 H24 products
+rational plane count (fixed first vertex) 2620 H24 412
+PASS rational trace distinguishes the 3 finite classes from 10 infinite classes
+PASS exact plane orders on Counter({'primes': 664, 'distinct_ranks': 664, 'opposite_golden_sign': 652, 'both_signs': 630})

@@ -1,0 +1,8 @@
+PASS 100 inputs regenerated; exact ranks, factors, first collisions and no-collision prefixes verified
+scalar_single {('UNKNOWN_GEOMETRY_BUDGET', 'UNKNOWN_LIFT_BUDGET'): 39, ('FACTOR', 'FACTOR'): 37, ('FACTOR', 'UNKNOWN_LIFT_BUDGET'): 24}
+scalar_total {('UNKNOWN_GEOMETRY_BUDGET', 'UNKNOWN_LIFT_BUDGET'): 25, ('UNKNOWN_GEOMETRY_BUDGET', 'FACTOR'): 14, ('FACTOR', 'FACTOR'): 46, ('FACTOR', 'UNKNOWN_LIFT_BUDGET'): 15}
+geometry 61
+scalar_single 37
+scalar_total 60
+geometry-only example: {"id": 15, "N": 142324516782247, "p": 9235529, "q": 15410543, "golden_ranks": [2308882, 5136848], "golden_residuals": [1154441, 321053], "planes": {"2": {"signs": [1, -1], "ranks": [9235528, 7705272], "residuals": [1154441, 321053]}, "5": {"signs": [1, 1], "ranks": [9235528, 1100753], "residuals": [1154441, 37957]}, "7": {"signs": [1, 1], "ranks": [1154441, 7705271], "residuals": [1154441, 37957]}, "11": {"signs": [-1, 1], "ranks": [1847106, 7705271], "residuals": [1153, 37957]}, "15": {"signs": [-1, 1], "ranks": [513085, 7705271], "residuals": [1153, 37957]}}, "geometry": "FACTOR", "scalar_single": "UNKNOWN_LIFT_BUDGET", "scalar_total": "UNKNOWN_LIFT_BUDGET"}
+union with total-cap scalar: 75
