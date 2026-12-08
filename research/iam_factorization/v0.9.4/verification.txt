@@ -1,0 +1,4 @@
+PASS 70 exact recursive atlas state transitions
+PASS 1686 recursive lifted window/prefix transport checks
+PASS 19999 complete classifications {'base_prime': 2, 'common_family_bound': 593, 'base_division': 11998, 'strip_full_lift': 3092, 'complete_lifted_bound': 1655, 'partial_lifted_overlap': 2642, 'common_family_exhausted': 12, 'common_family_divisor': 5}
+PASS 1300 bounded variants
