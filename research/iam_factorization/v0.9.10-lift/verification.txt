@@ -1,0 +1,1 @@
+PASS 5833 packed row identities including exact norms;  368 recursive rectangles;  95 full aliases refined
