@@ -1,0 +1,4 @@
+independent exact ranks verified 12342
+all six residual ledgers verified complete, logical rectangle coords 257949696
+positive classification independent representative witnesses verified 97
+branch-only independent witness {'id': 'rough48_36', 'N': 153381417593141, 'factor': 11894651, 'cofactor': 12894991, 'witness': {'relation': 0, 'stage': '2^0', 'exponent_divisor': 4096, 'expression': 't_plus_2', 'gcd_kind': 'norm', 'factor': 11894651}, 'source': {'atlas': 'triangle', 'kind': 'rational_pair', 'id': 7, 'traces': ['-1/5', '-49/25'], 'm': 2, 'n': 1, 'sign': 1, 'lifted_m': 2, 'lifted_n': 1, 'expected_identical_lift': False, 'expected_aliases_at_L1024': 512, 'source': {'family': 'orthogonal_branch_triangle', 'anchor': 119, 'target': 21, 'orthogonal_origin': 51, 'dot': [-2, 2], 'right_translation_orbit': 120, 'sewing': [1, 3, 1]}}, 'full_control_independently_checked': True}

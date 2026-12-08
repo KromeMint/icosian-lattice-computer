@@ -1,0 +1,31 @@
+manifest sizes {('rough', 48): 40, ('rough', 47): 24, ('rough', 144): 1, ('fresh_composite', 128): 6, ('fresh_composite', 192): 6, ('fresh_composite', 256): 6}
+complete 8 rough48_2 47 full True branch True s 1.414
+complete 16 rough48_12 47 full False branch False s 1.424
+complete 24 rough48_20 48 full True branch True s 1.433
+complete 32 rough48_31 48 full True branch True s 1.431
+complete 37 rough48_36 48 full False branch True s 1.339
+complete 40 rough48_39 48 full False branch False s 1.4
+complete 48 rough48_46 47 full False branch False s 1.487
+complete 56 rough48_55 47 full True branch True s 1.365
+complete 64 rough48_63 48 full False branch False s 1.519
+complete 66 fresh_3 128 full False branch False s 1.496
+complete 67 fresh_1 128 full False branch False s 1.737
+complete 68 fresh_5 128 full False branch False s 1.621
+complete 69 fresh_7 128 full False branch False s 1.588
+complete 70 fresh_9 128 full False branch False s 1.576
+complete 71 fresh_11 128 full False branch False s 1.475
+complete 72 fresh_13 192 full False branch False s 1.586
+complete 73 fresh_17 192 full False branch False s 1.696
+complete 74 fresh_15 192 full False branch False s 1.771
+complete 75 fresh_19 192 full False branch False s 1.695
+complete 76 fresh_21 192 full False branch False s 1.972
+complete 77 fresh_23 192 full False branch False s 1.922
+complete 78 fresh_25 256 full False branch False s 2.022
+complete 79 fresh_27 256 full False branch False s 2.174
+complete 80 fresh_29 256 full False branch False s 2.139
+complete 81 fresh_31 256 full False branch False s 1.902
+complete 82 fresh_33 256 full False branch False s 2.311
+complete 83 fresh_35 256 full False branch False s 2.413
+fresh_composite results {(False, False): 18}
+rough results {(True, True): 48, (False, False): 16, (False, True): 1}
+wall seconds 16.271124538000095
