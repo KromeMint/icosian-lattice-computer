@@ -14,7 +14,7 @@ D=Path(__file__).resolve().parent
 def rows(filename):
     p=D/filename
     return [json.loads(s) for s in p.read_text().splitlines()] if p.exists() else []
-counts=rows('large_prime_field_counts.jsonl')+rows('large_prime_field_counts_extended.jsonl')
+counts=rows('large_prime_field_counts.jsonl')+rows('large_prime_field_counts_extended.jsonl')+rows('large_prime_field_counts_80.jsonl')
 stress=rows('large_prime_field_stress.jsonl')
 # The direct benchmark logs may be present alongside the public proof or
 # in the local private experiment directory.
@@ -22,6 +22,10 @@ def find_rows(filename):
     return rows(filename) or rows('prime_relation/'+filename)
 direct=find_rows('hard_prime_directions.jsonl')+find_rows('nonsmooth_124.jsonl')
 negative=find_rows('prime_negative_controls.jsonl')
+wider_audits=find_rows('wider_direction_audit.jsonl')
+wider=find_rows('wider_direction_fresh.jsonl')
+reverse=find_rows('wider_direction_reverse_126.jsonl')
+posthoc=find_rows('wider_direction_posthoc_126.jsonl')
 needed=set()
 for row in counts:
     if row['event']!='curve_order':continue
@@ -32,6 +36,15 @@ for r in direct:
     if r.get('event')=='postcheck':
         needed.update(v for k,v in r.items() if k.startswith('largest_'))
 for r in negative:needed.update([int(r['prime']),r['s']])
+for r in wider_audits:
+    if r.get('kind')=='square':needed.update([int(r['p']),r['s']])
+for r in wider+reverse:
+    if r.get('status')=='FACTOR':needed.update([int(r['factor']),int(r['cofactor']),r['s']])
+for r in posthoc:needed.update([int(r['factor']),int(r['cofactor']),r['s']])
+for name in ('dual_fib_phase_inverse.jsonl','dual_fib_phase_inverse_all.jsonl'):
+    for r in rows(name):
+        for f in r['rows']:
+            needed.update(map(int,f['base_order_factors']));needed.update(map(int,f['period_factors']))
 path=D/'large_prime_factor_certificates.json'
 if '--generate' in sys.argv:
     from sympy import factorint,isprime
@@ -161,3 +174,25 @@ if wide.exists():
     X,Y,g=map(int,c['witness'])
     assert (X*X-Y*Y)%N==0 and g in (p,q) and g in (gcd(X-Y,N),gcd(X+Y,N))
     print('PASS certified 256-bit wide relation witness, four nonsmooth neighbors')
+
+n_wide=0
+for r in wider+reverse:
+    if r.get('status')=='FACTOR':
+        p,q=int(r['factor']),int(r['cofactor'])
+        assert p*q==int(r['N']) and prime(p) and prime(q) and prime(r['s'])
+        n_wide+=1
+n_square=0
+for r in wider_audits:
+    if r.get('kind')=='square':
+        p=int(r['p']);assert prime(p) and prime(r['s']) and p*p==int(r['N']) and r['output'].split()[:2]==['FACTOR',str(p)]
+        n_square+=1
+print('PASS widened exact products',n_wide,'prime squares',n_square)
+
+for r in posthoc:
+    p,q,s=int(r['factor']),int(r['cofactor']),r['s'];x,y=r['x'],r['y'];N=p*q
+    assert N==int(r['N']) and prime(p) and prime(q) and prime(s)
+    assert (x-y)**2+16*(x+y)**2==r['metric']<=(924*s+99)//100
+    # Orientation may exchange the two recovered factors.
+    assert any((a*y+b*x)%s==0 and (a*y-b*x)**2+4*N*x*y==(a*y+b*x)**2 for a,b in [(p,q),(q,p)])
+    assert r['kind']=='posthoc_known_direction_not_blind'
+print('PASS posthoc known-direction witnesses (not blind factors)',len(posthoc))

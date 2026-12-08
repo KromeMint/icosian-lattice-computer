@@ -1,0 +1,6 @@
+PASS prime field recursive certificates 23 auxiliary prime proofs 483
+PASS exact curve counts 21 independent twists 21 phase reconstruction ticks 399 minimal dual+h30 returns 7
+PASS direct factors 6 prime/square controls 12
+PASS certified 256-bit wide relation witness, four nonsmooth neighbors
+PASS widened exact products 0 prime squares 3
+PASS posthoc known-direction witnesses (not blind factors) 1
