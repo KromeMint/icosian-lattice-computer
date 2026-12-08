@@ -1,0 +1,9 @@
+PASS committed seed and first-accepted rough sample regeneration
+AUDIT rough136_0 A UNKNOWN closure min bounds 40218393373957607 40218393373957607 exact ranks 16 /16 prefix checks 8 indeterminate 0
+AUDIT rough136_0 B UNKNOWN closure min bounds 40218393373957607 40218393373957607 exact ranks 16 /16 prefix checks 8 indeterminate 0
+AUDIT rough144_0 A UNKNOWN closure min bounds 137556775201423 137556775201423 exact ranks 16 /16 prefix checks 8 indeterminate 0
+AUDIT rough144_1 A FACTOR closure min bounds 12321479 12321479 exact ranks 16 /16 prefix checks 3 indeterminate 0
+AUDIT rough160_0 A UNKNOWN closure min bounds 111671170301 111671170301 exact ranks 16 /16 prefix checks 8 indeterminate 0
+AUDIT rough160_0 C FACTOR closure min bounds 111671170301 111671170301 exact ranks 16 /16 prefix checks 1 indeterminate 0
+AUDIT rough192_0 A UNKNOWN closure min bounds 1450519068324935347369 1450519068324935347369 exact ranks 16 /16 prefix checks 8 indeterminate 0
+PASS no witness/cap mismatch; indeterminate rank bounds retained explicitly

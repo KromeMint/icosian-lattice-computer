@@ -1,0 +1,8 @@
+START A 5
+{"id": "rough144_1", "tier": "A", "N": 11412509037742219785943424583459863489948653, "bits": 144, "exit_code": 0, "wall_s": 12.534066983999764, "cpu_s": 12.522597, "peak_kib": 289272, "status": "FACTOR", "factor": 3723430908641324609851, "arm": "5", "gap": 12321479}
+{"id": "rough144_0", "tier": "A", "N": 19123400955806462994683386075723160963494357, "bits": 144, "exit_code": 0, "wall_s": 31.850660527999935, "cpu_s": 31.810071999999998, "peak_kib": 289272, "status": "UNKNOWN", "factor": null, "arm": null, "gap": null}
+{"id": "rough136_0", "tier": "A", "N": 39070509147201233128099873457246262491117, "bits": 135, "exit_code": 0, "wall_s": 32.43082858799971, "cpu_s": 32.3988, "peak_kib": 275800, "status": "UNKNOWN", "factor": null, "arm": null, "gap": null}
+{"id": "rough160_0", "tier": "A", "N": 590433206786828235821619221273246266982820987379, "bits": 159, "exit_code": 0, "wall_s": 35.92388192499993, "cpu_s": 35.874931, "peak_kib": 319896, "status": "UNKNOWN", "factor": null, "arm": null, "gap": null}
+{"id": "rough192_0", "tier": "A", "N": 3895979922560971009633466508523517001619038678504121811597, "bits": 192, "exit_code": 0, "wall_s": 43.41366413100013, "cpu_s": 43.328298000000004, "peak_kib": 373252, "status": "UNKNOWN", "factor": null, "arm": null, "gap": null}
+START B rough136_0
+{"id": "rough136_0", "tier": "B", "N": 39070509147201233128099873457246262491117, "bits": 135, "exit_code": 0, "wall_s": 66.92031247900013, "cpu_s": 66.681301, "peak_kib": 587748, "status": "UNKNOWN", "factor": null, "arm": null, "gap": null}

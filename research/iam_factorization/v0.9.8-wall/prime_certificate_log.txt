@@ -1,0 +1,6 @@
+verified prime roots 69 / 69 recursive certificates 171 unproved []
+rough136_0 p/q certified True True
+rough144_0 p/q certified True True
+rough144_1 p/q certified True True
+rough160_0 p/q certified True True
+rough192_0 p/q certified True True
