@@ -1,0 +1,30 @@
+{
+  "schema": "iam-v0.9.6-blind-v1",
+  "commitment": "5e354fd8a552bc45d1edd8e68735baeae70dc6e7bdf1294f3f658462aea86c76",
+  "samples": [
+    {
+      "id": "rough_64x64",
+      "N": 124271982641956500656423217838268338451,
+      "factor_bits": 64,
+      "threshold": 16777216,
+      "fold_width": 524288,
+      "lift_width": 2097152,
+      "max_gaps": 274877906944,
+      "max_arms": 0,
+      "timeout_s": 180,
+      "backend": "gmp"
+    }
+  ],
+  "known_controls": [
+    {
+      "id": "known127_planes",
+      "N": 108983444989636181744059615669136345819,
+      "lift_width": 2097152,
+      "fold_width": 524288,
+      "max_gaps": 274877906944,
+      "max_arms": 0,
+      "timeout_s": 180,
+      "backend": "gmp"
+    }
+  ]
+}
