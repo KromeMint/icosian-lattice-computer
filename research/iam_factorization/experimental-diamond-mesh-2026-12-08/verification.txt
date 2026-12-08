@@ -1,0 +1,3 @@
+PASS 39 factor outputs and squared-residue witnesses; 36 distinct exactly certified prime factors
+PASS 16 fresh exact-width manifest products
+PROVEN 36 of 36 miss []

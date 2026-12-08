@@ -1,0 +1,8 @@
+(250000, 16384, 24) 0.889 0 RESULT UNKNOWN 0 0.886633 polys 1000 fb 10978 raw 51 smooth 0 single 10 double 41 cycles 0 closed 0 candidates 559 deps 0 ['PROFILE 0.583824 0.16876 0.100655 0.00173297']
+(500000, 16384, 24) 1.176 0 RESULT UNKNOWN 0 1.17325 polys 1000 fb 20810 raw 171 smooth 3 single 40 double 128 cycles 0 closed 3 candidates 1833 deps 0 ['PROFILE 0.845807 0.132487 0.147483 0.0062479']
+(500000, 32768, 24) 1.431 0 RESULT UNKNOWN 0 1.42439 polys 1000 fb 20810 raw 302 smooth 8 single 77 double 217 cycles 0 closed 8 candidates 3191 deps 0 ['PROFILE 0.958625 0.234691 0.178065 0.0112489']
+(800000, 32768, 24) 2.1 0 RESULT UNKNOWN 0 2.09216 polys 1000 fb 32111 raw 599 smooth 23 single 163 double 413 cycles 0 closed 23 candidates 6023 deps 0 ['PROFILE 1.41164 0.275822 0.2703 0.0255395']
+(800000, 65536, 24) 2.511 0 RESULT UNKNOWN 0 2.50726 polys 1000 fb 32111 raw 1026 smooth 32 single 271 double 723 cycles 0 closed 32 candidates 10701 deps 0 ['PROFILE 1.58533 0.446257 0.334591 0.0411016']
+(1200000, 32768, 24) 2.436 0 RESULT UNKNOWN 0 2.4324 polys 1000 fb 46641 raw 1045 smooth 45 single 281 double 719 cycles 0 closed 45 candidates 11106 deps 0 ['PROFILE 1.71304 0.20922 0.316863 0.0452193']
+(500000, 32768, 48) 1.348 0 RESULT UNKNOWN 0 1.3452 polys 1000 fb 20810 raw 458 smooth 8 single 99 double 351 cycles 0 closed 8 candidates 4216 deps 0 ['PROFILE 0.907711 0.202452 0.173062 0.0178461']
+(800000, 32768, 12) 1.949 0 RESULT UNKNOWN 0 1.94552 polys 1000 fb 32111 raw 371 smooth 23 single 119 double 229 cycles 0 closed 23 candidates 4627 deps 0 ['PROFILE 1.34199 0.239401 0.24561 0.0133579']
