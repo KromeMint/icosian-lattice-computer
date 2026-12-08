@@ -1,0 +1,1 @@
+Counter({(False, 'FACTOR'): 6974, (False, 'COMPOSITE_WITNESS'): 1796, (True, 'PRIME'): 1229})

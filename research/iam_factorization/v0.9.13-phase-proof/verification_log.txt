@@ -1,0 +1,5 @@
+EXHAUSTIVE Counter({(False, 'FACTOR'): 6974, (False, 'COMPOSITE_WITNESS'): 1796, (True, 'PRIME'): 1229})
+results.json crt valid prime certificates 17
+results.json recursive valid prime certificates 26
+fold_results.json None valid prime certificates 50
+fresh_results.json None valid prime certificates 12
