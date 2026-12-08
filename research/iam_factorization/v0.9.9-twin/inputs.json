@@ -1,0 +1,674 @@
+{
+  "samples": [
+    {
+      "id": "rough48_0",
+      "N": 226685420511223,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_1",
+      "N": 178202592497101,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_2",
+      "N": 102763652228141,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_3",
+      "N": 141118724190349,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_4",
+      "N": 275957007456617,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_5",
+      "N": 214903856177347,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_6",
+      "N": 189031187690957,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_7",
+      "N": 95926534410383,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_8",
+      "N": 176187861938797,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_9",
+      "N": 142569788702777,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_10",
+      "N": 135743708519357,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_11",
+      "N": 132323049909889,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_12",
+      "N": 129053034155599,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_13",
+      "N": 165481560545039,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_14",
+      "N": 119387464870981,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_15",
+      "N": 95444251768783,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_16",
+      "N": 87149698077287,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_17",
+      "N": 186200722234697,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_18",
+      "N": 136339962023563,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_19",
+      "N": 216212097205469,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_20",
+      "N": 114509505872287,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_21",
+      "N": 236425078281121,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_22",
+      "N": 191432985702971,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_23",
+      "N": 112619575691813,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_24",
+      "N": 129195540609253,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_25",
+      "N": 166591449733717,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_26",
+      "N": 137200838813321,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_27",
+      "N": 114082587865637,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_28",
+      "N": 201954582294943,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_29",
+      "N": 168253042020163,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_30",
+      "N": 122359060117667,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_31",
+      "N": 110438648374937,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_32",
+      "N": 137321270409293,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_33",
+      "N": 172651366553317,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_34",
+      "N": 182363054040899,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_35",
+      "N": 133625624926733,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_36",
+      "N": 209743530696629,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_37",
+      "N": 105661164697643,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_38",
+      "N": 204358343097361,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_39",
+      "N": 139059354896321,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_40",
+      "N": 154805826491399,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_41",
+      "N": 108802506831947,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_42",
+      "N": 140162181388937,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_43",
+      "N": 84476568029089,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_44",
+      "N": 139787410204159,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_45",
+      "N": 116021304202291,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_46",
+      "N": 120860915704579,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_47",
+      "N": 113148984758021,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_48",
+      "N": 144707269829741,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_49",
+      "N": 175947269750407,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_50",
+      "N": 216591042795223,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_51",
+      "N": 144655699479293,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_52",
+      "N": 146934741102473,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_53",
+      "N": 139062530030353,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_54",
+      "N": 248848059534601,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_55",
+      "N": 158446546811383,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_56",
+      "N": 166971916329007,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_57",
+      "N": 165476266972411,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_58",
+      "N": 139318053735229,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_59",
+      "N": 174481565703707,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_60",
+      "N": 155237753865137,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_61",
+      "N": 110136214180301,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_62",
+      "N": 138240091060039,
+      "bits": 47,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough48_63",
+      "N": 210212074557281,
+      "bits": 48,
+      "factor_bits": 24,
+      "threshold": 512,
+      "lift_width": 256,
+      "fold_width": 64,
+      "max_gaps": 4096
+    },
+    {
+      "id": "rough144_0",
+      "N": 14570780238213546256472265092025673524718019,
+      "bits": 144,
+      "factor_bits": 72,
+      "threshold": 262144,
+      "lift_width": 65536,
+      "fold_width": 16384,
+      "max_gaps": 268435456
+    }
+  ],
+  "known_controls": [
+    {
+      "id": "known135",
+      "N": 39070509147201233128099873457246262491117,
+      "bits": 135,
+      "lift_width": 65536,
+      "fold_width": 16384,
+      "max_gaps": 268435456
+    },
+    {
+      "id": "known192",
+      "N": 3895979922560971009633466508523517001619038678504121811597,
+      "bits": 192,
+      "lift_width": 65536,
+      "fold_width": 16384,
+      "max_gaps": 268435456
+    }
+  ],
+  "commitment": "0799b1f4f256211b2a9355d2154cec355236b6c357d78607c289239801471078",
+  "protocol": "all 34 trace classes, paired native order; small controls original 8 at same per-arm cap and scalar at 34B; wide twin only"
+}

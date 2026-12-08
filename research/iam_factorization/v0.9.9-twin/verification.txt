@@ -1,0 +1,2 @@
+PASS 800 full-quaternion / four-coordinate power comparisons
+PASS 1143 exact folded norm-closure comparisons
