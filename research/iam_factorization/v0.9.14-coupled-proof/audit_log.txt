@@ -1,0 +1,3 @@
+failed_replay.json validated certificates 1 / inputs 6 corrupted group rejected 1
+full_replay.json validated certificates 13 / inputs 36 corrupted group rejected 13
+wide_sweep.json validated certificates 2 / inputs 5 corrupted group rejected 2

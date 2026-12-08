@@ -1,0 +1,4 @@
+EXHAUSTIVE Counter({(False, 'FACTOR'): 6974, (False, 'COMPOSITE_WITNESS'): 1796, (True, 'PRIME'): 1229})
+128 Counter({(True, 'PRIME'): 6, (False, 'COMPOSITE_WITNESS'): 6}) s 6.121565257998554
+192 Counter({(False, 'COMPOSITE_WITNESS'): 6, (True, 'PRIME'): 5, (True, 'UNRESOLVED'): 1}) s 9.754591748000166
+256 Counter({(False, 'COMPOSITE_WITNESS'): 6, (True, 'UNRESOLVED'): 4, (True, 'PRIME'): 2}) s 17.97666013099979

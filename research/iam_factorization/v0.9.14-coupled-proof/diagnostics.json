@@ -1,0 +1,104 @@
+{
+  "roots": [
+    {
+      "N": 3690721967326104150215346500753644068756263083835715821947,
+      "bits": 192,
+      "old_classes": 256,
+      "new_classes": 4,
+      "old_candidates": 181104,
+      "new_candidates": 2829,
+      "old_modulus_bits": 87,
+      "new_modulus_bits": 87,
+      "root_remainder_bits": [
+        134,
+        162
+      ],
+      "status": "PRIME",
+      "seconds": 2.28472577499997
+    },
+    {
+      "N": 3538498626638927678264266280824550277285470315894185698151,
+      "bits": 192,
+      "old_classes": 64,
+      "new_classes": 4,
+      "old_candidates": 103053114617894605626,
+      "new_candidates": 6440819663618412850,
+      "old_modulus_bits": 36,
+      "new_modulus_bits": 36,
+      "root_remainder_bits": [
+        174,
+        174
+      ],
+      "status": "UNRESOLVED",
+      "seconds": 1.8133042090003073
+    },
+    {
+      "N": 92186129868618598348725848936298036810991959304332061096382110722332080848611,
+      "bits": 256,
+      "old_classes": 128,
+      "new_classes": 4,
+      "old_candidates": 10341182318,
+      "new_candidates": 323161946,
+      "old_modulus_bits": 102,
+      "new_modulus_bits": 102,
+      "root_remainder_bits": [
+        250,
+        160
+      ],
+      "status": "UNRESOLVED",
+      "seconds": 2.1847126200000275
+    },
+    {
+      "N": 98569950004690244096669054957501937610389367479094033872051316019212085571439,
+      "bits": 256,
+      "old_classes": 128,
+      "new_classes": 4,
+      "old_candidates": 2243884998225641,
+      "new_candidates": 70121406194549,
+      "old_modulus_bits": 84,
+      "new_modulus_bits": 84,
+      "root_remainder_bits": [
+        247,
+        181
+      ],
+      "status": "UNRESOLVED",
+      "seconds": 2.5657377200000155
+    },
+    {
+      "N": 108161547181782297669521395550219847653204112440878040315535114120200549463553,
+      "bits": 256,
+      "old_classes": 32,
+      "new_classes": 4,
+      "old_candidates": 6773085608095887601646705,
+      "new_candidates": 846635701011985950205837,
+      "old_modulus_bits": 51,
+      "new_modulus_bits": 51,
+      "root_remainder_bits": [
+        219,
+        243
+      ],
+      "status": "UNRESOLVED",
+      "seconds": 2.5257248850002725
+    },
+    {
+      "N": 104147724872032006938198137342133937390897059504819308689779757331937410205731,
+      "bits": 256,
+      "old_classes": 64,
+      "new_classes": 4,
+      "old_candidates": 5813484945945484506526843358199445,
+      "new_candidates": 363342809121592781657927709887464,
+      "old_modulus_bits": 22,
+      "new_modulus_bits": 22,
+      "root_remainder_bits": [
+        253,
+        237
+      ],
+      "status": "UNRESOLVED",
+      "seconds": 2.485590603000219
+    }
+  ],
+  "known_large_primes": 16,
+  "unique_residuals": 12,
+  "common_residual_gcds": [],
+  "known_prime_links": []
+}
