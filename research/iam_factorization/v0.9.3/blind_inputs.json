@@ -1,0 +1,45 @@
+{
+  "schema": "iam-v0.9.3-blind-v1",
+  "commitment": "e4d27b5c937f86311bbe0a0ad2cb1f2266c10a538dcc72f811f219491e8de804",
+  "samples": [
+    {
+      "id": "rough_50x50",
+      "N": 673863272637645548462964661619,
+      "factor_bits": 50,
+      "threshold": 262144,
+      "max_width": 2097152,
+      "max_gaps": 4398046511104,
+      "lift": "prime200",
+      "tile_rows": 2097152,
+      "timeout_s": 150,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    },
+    {
+      "id": "rough_56x56",
+      "N": 1958950988744127453615737745219431,
+      "factor_bits": 56,
+      "threshold": 1048576,
+      "max_width": 2097152,
+      "max_gaps": 4398046511104,
+      "lift": "prime200",
+      "tile_rows": 2097152,
+      "timeout_s": 150,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    }
+  ],
+  "known_controls": [
+    {
+      "id": "known99_clock30",
+      "N": 546417474965129894023117288693,
+      "max_width": 1048576,
+      "max_gaps": 1099511627776,
+      "tile_rows": 1048576,
+      "timeout_s": 100,
+      "lift": "clock30",
+      "backend": "gmp",
+      "max_family_checks": 100000
+    }
+  ]
+}

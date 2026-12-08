@@ -1,0 +1,5 @@
+PASS 21978 exact prime rank/orbit contractions and complete-bound checks
+PASS 488 lifted coefficient and window checks against direct exact recurrence
+PASS identity {'base_prime': 2, 'exhaustive_lifted_no_closure': 2238, 'base_division': 11998, 'partial_lifted_overlap': 5734, 'common_family_bound': 10, 'common_family_exhausted': 12, 'common_family_divisor': 5}
+PASS clock30 {'base_prime': 2, 'common_family_bound': 593, 'base_division': 11998, 'strip_full_lift': 3092, 'exhaustive_lifted_no_closure': 1655, 'partial_lifted_overlap': 2642, 'common_family_exhausted': 12, 'common_family_divisor': 5}
+PASS prime200 {'base_prime': 2, 'common_family_bound': 1350, 'base_division': 11998, 'strip_full_lift': 5315, 'partial_lifted_overlap': 419, 'exhaustive_lifted_no_closure': 898, 'common_family_exhausted': 12, 'common_family_divisor': 5}
