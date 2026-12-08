@@ -1,0 +1,25 @@
+replay 128 20 suyama suyama stage2 15612609212508001511
+replay 128 22 chord suyama stage1 13397661138183632033
+replay 128 22 suyama suyama stage1 13397661138183632033
+replay 128 20 chord suyama stage2 15612609212508001511
+replay 144 20 chord suyama stage2 3100821434654809682147
+replay 144 20 suyama suyama stage2 3100821434654809682147
+replay 144 21 chord chord_minus stage2 3431130878293253180767
+replay 128 23 suyama suyama stage2 14898145738677957677
+PASS prime_relation/h30_torsion_chord_matched.jsonl {('suyama', 'stage2'): 3, ('chord', 'stage1'): 1, ('suyama', 'stage1'): 1, ('chord', 'stage2'): 3, ('suyama', 'UNKNOWN'): 12, ('chord', 'UNKNOWN'): 12}
+replay 256 21 chord suyama stage2 12525945322663617643
+replay 256 21 suyama suyama stage2 12525945322663617643
+replay 256 20 suyama suyama stage2 18127779994318017613
+replay 384 20 chord chord_minus stage2 14927330054778426977
+replay 512 20 suyama suyama stage2 17936192715508667627
+replay 512 20 chord suyama stage2 17936192715508667627
+replay 512 21 suyama suyama stage1 15800584066683134429
+PASS prime_relation/h30_torsion_chord_wide.jsonl {('chord', 'stage2'): 3, ('suyama', 'stage2'): 3, ('suyama', 'UNKNOWN'): 2, ('chord', 'UNKNOWN'): 3, ('suyama', 'stage1'): 1}
+PASS prime_relation/h30_torsion_chord_prime.jsonl {('suyama', 'UNKNOWN'): 4, ('chord', 'UNKNOWN'): 4}
+PASS prime_relation/h30_torsion_chord_deep.jsonl {('suyama', 'UNKNOWN'): 8, ('chord', 'UNKNOWN'): 8}
+replay 160 26 suyama suyama stage2 1083293272207109571106033
+replay 160 26 chord suyama stage2 1083293272207109571106033
+replay 160 25 suyama suyama stage2 724292895345298473415321
+replay 160 25 chord suyama stage2 724292895345298473415321
+replay 176 26 suyama suyama stage2 164225251565577150057059933
+PASS prime_relation/h30_torsion_chord_bridge.jsonl {('suyama', 'stage2'): 3, ('chord', 'stage2'): 2, ('chord', 'UNKNOWN'): 2, ('suyama', 'UNKNOWN'): 1}
