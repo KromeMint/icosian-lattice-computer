@@ -1,0 +1,2 @@
+PASS 86400 ordered multiplication checks, six involutive node/clock transports
+PASS 5663 rational folded row identities; 450 rectangle comparisons; 64 full aliases refined; 265 single fold comparisons
