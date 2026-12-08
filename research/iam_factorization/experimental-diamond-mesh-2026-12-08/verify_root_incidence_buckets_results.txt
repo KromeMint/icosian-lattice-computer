@@ -1,0 +1,1 @@
+PASS 250 random polynomial score arrays, 7906 exact candidate valuation vectors, 2 exact 256-bit witnesses

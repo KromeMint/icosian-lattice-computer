@@ -1,0 +1,1 @@
+UNKNOWN 0 sec 0.287439 charts 4096 rows 13574977 roots 230116 blocks 214113 wheel_hits 276464 fallbacks 0 canonical 4096
