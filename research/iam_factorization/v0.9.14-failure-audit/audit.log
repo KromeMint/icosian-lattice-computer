@@ -1,0 +1,6 @@
+N 9856995000 neighbor -1 residual 247 UNKNOWN {('single', 'NO_COLLISION'): 28, ('pair', 'NO_PROPER_FACTOR'): 33, ('pair', 'COVERED_BY_SINGLE'): 2} s 6.131
+N 9856995000 neighbor 1 residual 181 UNKNOWN {('single', 'NO_COLLISION'): 28, ('pair', 'NO_PROPER_FACTOR'): 33, ('pair', 'COVERED_BY_SINGLE'): 2} s 4.3
+N 1081615471 neighbor -1 residual 219 UNKNOWN {('single', 'NO_COLLISION'): 28, ('pair', 'NO_PROPER_FACTOR'): 33, ('pair', 'COVERED_BY_SINGLE'): 2} s 4.907
+N 1081615471 neighbor 1 residual 243 UNKNOWN {('single', 'NO_COLLISION'): 28, ('pair', 'NO_PROPER_FACTOR'): 33, ('pair', 'COVERED_BY_SINGLE'): 2} s 5.587
+N 1041477248 neighbor -1 residual 253 UNKNOWN {('single', 'NO_COLLISION'): 28, ('pair', 'NO_PROPER_FACTOR'): 33, ('pair', 'COVERED_BY_SINGLE'): 2} s 5.332
+N 1041477248 neighbor 1 residual 237 UNKNOWN {('single', 'NO_COLLISION'): 28, ('pair', 'NO_PROPER_FACTOR'): 33, ('pair', 'COVERED_BY_SINGLE'): 2} s 4.937
