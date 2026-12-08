@@ -1,0 +1,40 @@
+{
+  "width": 256,
+  "N": "91141801394037795707729180007166492276087742672266179984451922493919393579807",
+  "config": [
+    "1",
+    "800000",
+    "262144",
+    "24",
+    "2500000",
+    "1",
+    "4",
+    "8"
+  ],
+  "executable": "dual_wedge_sparse",
+  "factor": "282018420312053348060662391622770767721",
+  "cofactor": "323176767294807918780492388808444042567",
+  "engine": 86.3545,
+  "wall": 86.60164865299998,
+  "stats": {
+    "polys": 80906,
+    "fb": 31919,
+    "raw": 261819,
+    "smooth": 9380,
+    "single": 70364,
+    "double": 182074,
+    "cycles": 22858,
+    "closed": 32238,
+    "candidates": 2721229,
+    "deps": 1,
+    "accepted": 261819,
+    "duplicates": 0,
+    "kernelhits": 0,
+    "familydups": 0,
+    "stdfamilies": 80906,
+    "wedgefamilies": 0,
+    "stdaccepted": 261819,
+    "wedgeaccepted": 0
+  },
+  "output": "WITNESS 20900929062399482061978533614103467396058691316428589487293827193452197597679 72942683059306621660194218727546410739803769363750807422576145130792453035656 282018420312053348060662391622770767721 32238 1\nRESULT FACTOR 282018420312053348060662391622770767721 86.3545 polys 80906 fb 31919 raw 261819 smooth 9380 single 70364 double 182074 cycles 22858 closed 32238 candidates 2721229 deps 1 accepted 261819 duplicates 0 kernelhits 0 familydups 0 stdfamilies 80906 wedgefamilies 0 stdaccepted 261819 wedgeaccepted 0\n"
+}
