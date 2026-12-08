@@ -1,0 +1,7 @@
+PASS exhaustive 2..20000: {('PRIME', 'base_prime'): 2, ('PRIME', 'exhaustive_no_closure'): 2238, ('FACTOR', 'base_division'): 11998, ('FACTOR', 'giant_coefficient'): 1342, ('FACTOR', 'partial_overlap'): 483, ('PRIME', 'common_family_bound'): 10, ('FACTOR', 'baby_coefficient'): 3909, ('PRIME', 'common_family_exhausted'): 12, ('FACTOR', 'common_family_divisor'): 5}
+PASS 2500 randomized bounded/partial-row cases
+PASS 10 same-family composites and explicit family budget stop
+PASS 200 exact prime profiles including full signed returns
+PASS 2500 native scalar/overlap identities
+PASS 4 native H30 clocks, antipodes and 360 row addresses
+PASS polynomial ring arithmetic, packed backend and end-to-end differential checks: ['python', 'gmp']

@@ -1,0 +1,8 @@
+rough_16x16 FACTOR ranks [13267, 63348] gap cap 57981 public full width 241 diagnostic first-gap width 116
+rough_24x24 FACTOR ranks [14780370, 5120406] gap cap 15067997 public full width 3882 diagnostic first-gap width 2263
+rough_28x28 FACTOR ranks [147656124, 16319404] gap cap 170046815 public full width 13041 diagnostic first-gap width 4040
+rough_32x32 FACTOR ranks [399143684, 3165827924] gap cap 2974111891 public full width 54536 diagnostic first-gap width 19979
+rough_36x36 FACTOR ranks [19594614134, 21458823106] gap cap 50228121121 public full width 224117 diagnostic first-gap width 139981
+rough_40x40 UNKNOWN_GAP_BUDGET ranks [567527548450, 289264429309] gap cap 4294967296 public full width 756969 diagnostic first-gap width 537834
+v0.8_frozen_budgeted UNKNOWN_GAP_BUDGET ranks [39848737663631530, 28079224676761089] gap cap 16777216 public full width 217499078 diagnostic first-gap width 167568568
+PASS exact rank diagnostics; witness-only information was not used to steer the run.

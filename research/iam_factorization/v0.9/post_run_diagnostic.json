@@ -1,0 +1,184 @@
+[
+  {
+    "id": "rough_16x16",
+    "prime_profiles": [
+      {
+        "prime": 53069,
+        "rank": 13267,
+        "epsilon": 1,
+        "fixed": 2,
+        "orbits": 4,
+        "full_period": 53068
+      },
+      {
+        "prime": 63347,
+        "rank": 63348,
+        "epsilon": -1,
+        "fixed": 0,
+        "orbits": 1,
+        "full_period": 126696
+      }
+    ],
+    "first_nonunit_gap": 13267,
+    "gap_budget": 57981,
+    "public_full_width": 241,
+    "witness_only_width_to_first_gap": 116,
+    "explanation": "recovered at exact first nonunit gap"
+  },
+  {
+    "id": "rough_24x24",
+    "prime_profiles": [
+      {
+        "prime": 14780371,
+        "rank": 14780370,
+        "epsilon": 1,
+        "fixed": 2,
+        "orbits": 1,
+        "full_period": 14780370
+      },
+      {
+        "prime": 15361219,
+        "rank": 5120406,
+        "epsilon": 1,
+        "fixed": 2,
+        "orbits": 3,
+        "full_period": 5120406
+      }
+    ],
+    "first_nonunit_gap": 5120406,
+    "gap_budget": 15067997,
+    "public_full_width": 3882,
+    "witness_only_width_to_first_gap": 2263,
+    "explanation": "recovered at exact first nonunit gap"
+  },
+  {
+    "id": "rough_28x28",
+    "prime_profiles": [
+      {
+        "prime": 147656123,
+        "rank": 147656124,
+        "epsilon": -1,
+        "fixed": 0,
+        "orbits": 1,
+        "full_period": 295312248
+      },
+      {
+        "prime": 195832849,
+        "rank": 16319404,
+        "epsilon": 1,
+        "fixed": 2,
+        "orbits": 12,
+        "full_period": 32638808
+      }
+    ],
+    "first_nonunit_gap": 16319404,
+    "gap_budget": 170046815,
+    "public_full_width": 13041,
+    "witness_only_width_to_first_gap": 4040,
+    "explanation": "recovered at exact first nonunit gap"
+  },
+  {
+    "id": "rough_32x32",
+    "prime_profiles": [
+      {
+        "prime": 2794005787,
+        "rank": 399143684,
+        "epsilon": -1,
+        "fixed": 0,
+        "orbits": 7,
+        "full_period": 798287368
+      },
+      {
+        "prime": 3165827923,
+        "rank": 3165827924,
+        "epsilon": -1,
+        "fixed": 0,
+        "orbits": 1,
+        "full_period": 6331655848
+      }
+    ],
+    "first_nonunit_gap": 399143684,
+    "gap_budget": 2974111891,
+    "public_full_width": 54536,
+    "witness_only_width_to_first_gap": 19979,
+    "explanation": "recovered at exact first nonunit gap"
+  },
+  {
+    "id": "rough_36x36",
+    "prime_profiles": [
+      {
+        "prime": 39189228269,
+        "rank": 19594614134,
+        "epsilon": 1,
+        "fixed": 2,
+        "orbits": 2,
+        "full_period": 19594614134
+      },
+      {
+        "prime": 64376469319,
+        "rank": 21458823106,
+        "epsilon": 1,
+        "fixed": 2,
+        "orbits": 3,
+        "full_period": 21458823106
+      }
+    ],
+    "first_nonunit_gap": 19594614134,
+    "gap_budget": 50228121121,
+    "public_full_width": 224117,
+    "witness_only_width_to_first_gap": 139981,
+    "explanation": "recovered at exact first nonunit gap"
+  },
+  {
+    "id": "rough_40x40",
+    "prime_profiles": [
+      {
+        "prime": 567527548451,
+        "rank": 567527548450,
+        "epsilon": 1,
+        "fixed": 2,
+        "orbits": 1,
+        "full_period": 567527548450
+      },
+      {
+        "prime": 578528858617,
+        "rank": 289264429309,
+        "epsilon": -1,
+        "fixed": 0,
+        "orbits": 2,
+        "full_period": 1157057717236
+      }
+    ],
+    "first_nonunit_gap": 289264429309,
+    "gap_budget": 4294967296,
+    "public_full_width": 756969,
+    "witness_only_width_to_first_gap": 537834,
+    "explanation": "first nonunit gap strictly outside covered prefix"
+  },
+  {
+    "id": "v0.8_frozen_budgeted",
+    "prime_profiles": [
+      {
+        "prime": 39848737663631531,
+        "rank": 39848737663631530,
+        "epsilon": 1,
+        "fixed": 2,
+        "orbits": 1,
+        "full_period": 39848737663631530
+      },
+      {
+        "prime": 56158449353522177,
+        "rank": 28079224676761089,
+        "epsilon": -1,
+        "fixed": 0,
+        "orbits": 2,
+        "full_period": 112316898707044356
+      }
+    ],
+    "first_nonunit_gap": 28079224676761089,
+    "gap_budget": 16777216,
+    "public_full_width": 217499078,
+    "witness_only_width_to_first_gap": 167568568,
+    "explanation": "first nonunit gap strictly outside covered prefix"
+  }
+]

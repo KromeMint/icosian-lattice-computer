@@ -1,0 +1,7 @@
+PASS rough_16x16 FACTOR draws 1 largest divisors [13267, 61, 1667, 5279, 571]
+PASS rough_24x24 FACTOR draws 1 largest divisors [44789, 2711, 284467, 971, 12101]
+PASS rough_28x28 FACTOR draws 2 largest divisors [1995353, 53267, 214729, 4759, 1852951]
+PASS rough_32x32 FACTOR draws 3 largest divisors [3256417, 99785921, 323903, 10957, 41759]
+PASS rough_36x36 FACTOR draws 1 largest divisors [21820283, 56795983, 1532773079, 8991127, 92959]
+PASS rough_40x40 UNKNOWN_GAP_BUDGET draws 1 largest divisors [22643, 71549111, 471259, 289264429309, 10205297]
+PASS commitment, exact seed replay, trial primality, nonsmoothness, all budgets and recovered products

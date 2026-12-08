@@ -1,0 +1,14 @@
+START rough_16x16 N 3361761943 bits 32 width 4096
+RESULT rough_16x16 FACTOR partial_overlap factor 53069 prefix 13266 seconds 0.004554908000045543
+START rough_24x24 N 227044515832249 bits 48 width 4096
+RESULT rough_24x24 FACTOR partial_overlap factor 15361219 prefix 5120405 seconds 0.1460095740003453
+START rough_28x28 N 28915919239384427 bits 55 width 16384
+RESULT rough_28x28 FACTOR partial_overlap factor 195832849 prefix 16319403 seconds 0.4354434599999877
+START rough_32x32 N 8845341537508190401 bits 63 width 65536
+RESULT rough_32x32 FACTOR partial_overlap factor 2794005787 prefix 399143683 seconds 2.742104953999842
+START rough_36x36 N 2522864151294565978811 bits 72 width 262144
+RESULT rough_36x36 FACTOR partial_overlap factor 39189228269 prefix 19594614133 seconds 20.856523443999777
+START rough_40x40 N 328331064839061196352267 bits 79 width 65536
+RESULT rough_40x40 UNKNOWN_GAP_BUDGET no_collision_in_covered_prefix factor None prefix 4294967296 seconds 7.970657640999889
+START v0.8_frozen_budgeted N 2237843315884842978004331564962987 bits 111 width 4096
+RESULT v0.8_frozen_budgeted UNKNOWN_GAP_BUDGET no_collision_in_covered_prefix factor None prefix 16777216 seconds 0.48072702699982983
