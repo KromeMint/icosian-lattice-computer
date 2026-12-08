@@ -1,0 +1,2 @@
+PASS 480 coefficient or early collision cases; 5984 exact window value comparisons
+PASS randomized bounded window coverage and exact first collision

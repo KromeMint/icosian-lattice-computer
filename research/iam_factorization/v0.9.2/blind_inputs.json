@@ -1,0 +1,55 @@
+{
+  "schema": "iam-v0.9.2-blind-v1",
+  "commitment": "bac5e01f18cbad18272a3309388944fe4f9a3454a044ac10cce1f8b59df127ef",
+  "samples": [
+    {
+      "id": "rough_42x42",
+      "N": 9090553202619619326115789,
+      "factor_bits": 42,
+      "threshold": 32768,
+      "max_width": 2097152,
+      "max_gaps": 3015054427804,
+      "tile_rows": 2097152,
+      "timeout_s": 120,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    },
+    {
+      "id": "rough_44x44",
+      "N": 157762058778014100277502279,
+      "factor_bits": 44,
+      "threshold": 65536,
+      "max_width": 4194304,
+      "max_gaps": 12560336730280,
+      "tile_rows": 2097152,
+      "timeout_s": 180,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    },
+    {
+      "id": "rough_46x46",
+      "N": 2029902543160007054807928181,
+      "factor_bits": 46,
+      "threshold": 131072,
+      "max_width": 4194304,
+      "max_gaps": 45054439771903,
+      "tile_rows": 2097152,
+      "timeout_s": 240,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    },
+    {
+      "id": "rough_50x50",
+      "N": 546417474965129894023117288693,
+      "factor_bits": 50,
+      "threshold": 262144,
+      "max_width": 2097152,
+      "max_gaps": 4398046511104,
+      "tile_rows": 2097152,
+      "timeout_s": 120,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    }
+  ],
+  "known_controls": []
+}
