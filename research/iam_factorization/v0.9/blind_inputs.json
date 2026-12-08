@@ -1,0 +1,69 @@
+{
+  "schema": "iam-v0.9-blind-v1",
+  "commitment": "747e45f8cfc4e82e4a2e33d39585d4a01bbc4d17a7a606623eec50f18e665af4",
+  "samples": [
+    {
+      "id": "rough_16x16",
+      "N": 3361761943,
+      "factor_bits": 16,
+      "threshold": 13,
+      "max_width": 4096,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    },
+    {
+      "id": "rough_24x24",
+      "N": 227044515832249,
+      "factor_bits": 24,
+      "threshold": 127,
+      "max_width": 4096,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    },
+    {
+      "id": "rough_28x28",
+      "N": 28915919239384427,
+      "factor_bits": 28,
+      "threshold": 1024,
+      "max_width": 16384,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    },
+    {
+      "id": "rough_32x32",
+      "N": 8845341537508190401,
+      "factor_bits": 32,
+      "threshold": 4096,
+      "max_width": 65536,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    },
+    {
+      "id": "rough_36x36",
+      "N": 2522864151294565978811,
+      "factor_bits": 36,
+      "threshold": 8192,
+      "max_width": 262144,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    },
+    {
+      "id": "rough_40x40",
+      "N": 328331064839061196352267,
+      "factor_bits": 40,
+      "threshold": 10000,
+      "max_width": 65536,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    }
+  ],
+  "known_controls": [
+    {
+      "id": "v0.8_frozen_budgeted",
+      "N": 2237843315884842978004331564962987,
+      "max_width": 4096,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    }
+  ]
+}
