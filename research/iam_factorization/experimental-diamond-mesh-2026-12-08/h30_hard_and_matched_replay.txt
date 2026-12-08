@@ -1,0 +1,7 @@
+{"bits": 160, "small": 80, "index": 0, "mode": "mixed", "engine": "h30_projective_closure_2310", "factor": "1043912527328204486509399", "stage": "stage2", "arms": [{"kind": "stage2", "root": 85889686436456462982657, "closures": [2401117], "residual_order": 2401117, "residual_factors": {"2401117": 1}, "beyond_bound": false}]}
+{"bits": 160, "small": 80, "index": 0, "mode": "mixed", "engine": "h30_golden_binary", "factor": "1043912527328204486509399", "stage": "stage2", "arms": [{"kind": "stage2", "root": 85889686436456462982657, "closures": [2401117], "residual_order": 2401117, "residual_factors": {"2401117": 1}, "beyond_bound": false}]}
+{"bits": 160, "small": 80, "index": 0, "mode": "mixed", "engine": "h30_golden_euclidean", "factor": "1043912527328204486509399", "stage": "stage2", "arms": [{"kind": "stage2", "root": 85889686436456462982657, "closures": [2401117], "residual_order": 2401117, "residual_factors": {"2401117": 1}, "beyond_bound": false}]}
+PASS h30_euclidean_matched.jsonl {'FACTOR': 3, 'phase_verified': 3, 'degenerate_only': 0, 'beyond_bound': 0, 'UNKNOWN': 3}
+PASS h30_euclidean_hard.jsonl {'TIMEOUT': 6}
+{"bits": 200, "small": 100, "index": 2, "mode": "rational", "engine": "h30_lift_30030_2", "factor": "820837229431116403510462633247", "stage": "stage2", "arms": [{"kind": "polynomial", "root": 0, "closures": [65255424334741], "residual_order": 9309929, "residual_factors": {"9309929": 1}, "beyond_bound": false}]}
+PASS h30_quadratic_hard.jsonl {'FACTOR': 1, 'phase_verified': 1, 'degenerate_only': 0, 'beyond_bound': 0, 'TIMEOUT': 3}

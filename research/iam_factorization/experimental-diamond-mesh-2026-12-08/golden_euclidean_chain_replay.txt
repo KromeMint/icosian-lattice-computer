@@ -1,0 +1,2 @@
+PASS symbolic identities {'all': 50000, 'binary_ops': 1913752, 'selected_ops': 1611282, 'chain_selected': 44135}
+PASS independent affine finite-curve checks {'finite': 1106, 'undefined': 152}

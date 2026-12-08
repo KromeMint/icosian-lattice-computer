@@ -1,0 +1,1 @@
+PASS exact parameter orbit checks {'valid_seed_parameters': 1804, 'canonical_classes': 350, 'signed_inversion_pairs': 5412, 'inert_conjugate_pairs': 988, 'split_conjugate_pairs': 239}
