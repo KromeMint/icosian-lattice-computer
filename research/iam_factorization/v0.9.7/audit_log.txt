@@ -1,0 +1,11 @@
+PASS commitment and first-accepted sample regeneration
+PASS all 500 small outcomes and every returned factor witness; coverage independently predicted by exact ranks
+cycle_all 43
+terminal_all 43
+terminal_original 43
+terminal_scalar 53
+lazy_all 43
+cycle vs scalar {(True, True): 32, (True, False): 11, (False, True): 21, (False, False): 36}
+PASS rough56_000 {'cycle_all': 'UNKNOWN', 'terminal_scalar': 'FACTOR'} min residuals {'golden': 8747706757, '2': 8747706757, '5': 2106497518409, '7': 2106497518409, '11': 8747706757, '15': 8747706757, '5b': 2106497518409, '7sq': 2106497518409, '11sq': 8747706757, '15b': 8747706757}
+PASS rough64_000 {'cycle_all': 'FACTOR', 'terminal_scalar': 'FACTOR', 'lazy_all': 'FACTOR', 'stream_scalar': 'FACTOR'} min residuals {'golden': 39479492473, '2': 2577500867, '5': 132736010777, '7': 2577500867, '11': 39479492473, '15': 39479492473, '5b': 132736010777, '7sq': 2577500867, '11sq': 39479492473, '15b': 39479492473}
+PASS known127 {'cycle_all': 'UNKNOWN', 'terminal_scalar': 'UNKNOWN'} min residuals {'golden': 269897809518089, '2': 269897809518089, '5': 269897809518089, '7': 269897809518089, '11': 269897809518089, '15': 269897809518089, '5b': 269897809518089, '7sq': 269897809518089, '11sq': 269897809518089, '15b': 269897809518089}

@@ -1,0 +1,2 @@
+lazy small 43 1.9579693989981024
+lazy wide {'version': '0.9.7-lazy-replay', 'N': 188698932268577943047676660021877761943, 'status': 'FACTOR', 'lift_width': 524288, 'fold_width': 131072, 'max_gaps': 17179869184, 'policy': 'all', 'mode': 'lazy_terminal', 'seconds': 8.554035954999563, 'fold_work': 786432, 'factor': 13330782954726666937, 'cofactor': 14155127490217772239, 'method': 'closure', 'arm': '2', 'W': 524288, 'gap': 2577500867, 'extra': 1, 'actions': 32, 'folds': 2, 'retirements': 0}
