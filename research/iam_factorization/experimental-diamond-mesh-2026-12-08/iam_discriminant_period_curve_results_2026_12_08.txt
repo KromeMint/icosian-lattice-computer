@@ -1,0 +1,3 @@
+PASS periods 700 row masks 44800 completed-square phases 24512 1080 residue decomposition 1080 product 71628480
+PASS batch unit inversion 350 inverses 19656
+PASS exact curve minima/maxima 1000 integer curve hits 311 wide memberships 720

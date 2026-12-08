@@ -1,0 +1,8 @@
+BLOCK_CLOSURE 28203 28189 rank 28185 nullity 18 reductions 23189985 log_bytes 99387372 block_s 6.02175
+REPLAY block-degree 28203 28189 nullity 18 seconds 7.63044
+LIVE_BLOCK_CLOSURE 28203 28189 rank 28185 nullity 18 reductions 23189985 log_bytes 49716572 workers 1 degree 1 block_s 11.353
+REPLAY live1 28203 28189 nullity 18 seconds 11.5231
+LIVE_BLOCK_CLOSURE 28203 28189 rank 28185 nullity 18 reductions 23189985 log_bytes 49716572 workers 4 degree 1 block_s 3.77751
+REPLAY live4 28203 28189 nullity 18 seconds 3.95247
+LIVE_BLOCK_CLOSURE 28203 28189 rank 28185 nullity 18 reductions 23189985 log_bytes 49716572 workers 8 degree 1 block_s 4.02036
+REPLAY live8 28203 28189 nullity 18 seconds 4.18757
