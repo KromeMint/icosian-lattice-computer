@@ -1,0 +1,4 @@
+PASS full143 5637144576 logical coordinate pairs at full original cap
+PASS full191 5637144576 logical coordinate pairs at full original cap
+PASS exact selected fold and independent full quaternion witness agree
+PASS certified 262144-square interior: 68719476736

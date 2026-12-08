@@ -1,0 +1,39 @@
+START 1 seconds 0.325
+COMPLETE 1 seconds 0.325 rss_KiB 12800 nonunit_rows 0
+START 2 seconds 0.325
+COMPLETE 2 seconds 0.326 rss_KiB 12800 nonunit_rows 0
+START 4 seconds 0.326
+COMPLETE 4 seconds 0.342 rss_KiB 14952 nonunit_rows 0
+START 8 seconds 0.342
+COMPLETE 8 seconds 0.344 rss_KiB 15080 nonunit_rows 0
+START 16 seconds 0.344
+COMPLETE 16 seconds 0.345 rss_KiB 15080 nonunit_rows 0
+START 32 seconds 0.345
+COMPLETE 32 seconds 0.35 rss_KiB 15080 nonunit_rows 0
+START 64 seconds 0.35
+COMPLETE 64 seconds 0.357 rss_KiB 15080 nonunit_rows 0
+START 128 seconds 0.357
+COMPLETE 128 seconds 0.375 rss_KiB 15464 nonunit_rows 0
+START 256 seconds 0.375
+COMPLETE 256 seconds 0.408 rss_KiB 16652 nonunit_rows 0
+START 512 seconds 0.408
+COMPLETE 512 seconds 0.476 rss_KiB 18824 nonunit_rows 0
+START 1024 seconds 0.476
+COMPLETE 1024 seconds 0.615 rss_KiB 22660 nonunit_rows 0
+START 2048 seconds 0.615
+COMPLETE 2048 seconds 0.929 rss_KiB 30540 nonunit_rows 0
+START 4096 seconds 0.929
+COMPLETE 4096 seconds 1.551 rss_KiB 46576 nonunit_rows 0
+START 8192 seconds 1.551
+COMPLETE 8192 seconds 2.926 rss_KiB 76412 nonunit_rows 0
+START 16384 seconds 2.927
+COMPLETE 16384 seconds 5.729 rss_KiB 136988 nonunit_rows 0
+START 32768 seconds 5.729
+COMPLETE 32768 seconds 11.696 rss_KiB 243504 nonunit_rows 0
+START 65536 seconds 11.696
+COMPLETE 65536 seconds 24.749 rss_KiB 503668 nonunit_rows 0
+START 131072 seconds 24.749
+COMPLETE 131072 seconds 51.944 rss_KiB 946260 nonunit_rows 0
+START 262144 seconds 51.945
+COMPLETE 262144 seconds 106.907 rss_KiB 1894320 nonunit_rows 0
+START 524288 seconds 106.907

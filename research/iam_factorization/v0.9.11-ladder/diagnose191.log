@@ -1,0 +1,14 @@
+audited 46855513127462238946588058521 embeddings 2 rows 42
+audited 65529166002857723414237201491 embeddings 2 rows 84
+envelope 65536 axis 16384 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 763476243770916036516803
+envelope 65536 axis 32768 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 763476243770916036516803
+envelope 65536 axis 65536 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 763476243770916036516803
+envelope 65536 axis 262144 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 763476243770916036516803
+envelope 262144 axis 16384 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 7333572610592141129
+envelope 262144 axis 32768 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 7333572610592141129
+envelope 262144 axis 65536 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 7333572610592141129
+envelope 262144 axis 262144 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 7333572610592141129
+envelope 1048576 axis 16384 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 7333572610592141129
+envelope 1048576 axis 32768 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 7333572610592141129
+envelope 1048576 axis 65536 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 7333572610592141129
+envelope 1048576 axis 262144 embedding pairs 84 excluded 46 guaranteed field relation 0 min remaining upper index 7333572610592141129
