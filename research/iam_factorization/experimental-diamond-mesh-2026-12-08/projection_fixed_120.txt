@@ -1,0 +1,6 @@
+orbit_control_fixed
+UNKNOWN 0 sec 2.71006 charts 8000000 rows 40101540551 roots 20161714 blocks 630479743 wheel_hits 20242796 fallbacks 86759 canonical 7923957 empty_blocks 610978876 phase_empty_charts 2533561 support_trimmed 8454073906 support_empty 0 short_dir 0 groups 0 basis_builds 8010716 orbit_members 0
+lazy_projection_fixed
+UNKNOWN 0 sec 2.65438 charts 8000000 rows 39516068052 roots 19860757 blocks 621331568 wheel_hits 19949957 fallbacks 0 canonical 7923957 empty_blocks 602115410 phase_empty_charts 2546068 support_trimmed 0 support_empty 0 short_dir 0 groups 0 basis_builds 7923957 orbit_members 0 projected_groups 0 projection_fallback 0 unique_progressions 7923957 duplicate_progressions 0 cache_hits 0 cache_overflow 0 cache_bytes 0
+lazy_fast_fixed
+UNKNOWN 0 sec 2.38951 charts 8000000 rows 39653853617 roots 19935924 blocks 623484669 wheel_hits 20019227 fallbacks 0 canonical 7923957 empty_blocks 604200185 phase_empty_charts 2542954 support_trimmed 0 support_empty 0 short_dir 0 groups 0 basis_builds 7923957 orbit_members 0 projected_groups 0 projection_fallback 0 unique_progressions 7923957 duplicate_progressions 0 cache_hits 0 cache_overflow 0 cache_bytes 0

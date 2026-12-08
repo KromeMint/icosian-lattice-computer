@@ -1,0 +1,1 @@
+UNKNOWN 0 sec 0.801461 charts 512 rows 41421466 roots 20066 blocks 651464 wheel_hits 20135 fallbacks 0 canonical 8192 empty_blocks 632010 phase_empty_charts 2531 support_trimmed 0 support_empty 0 short_dir 0 groups 512 basis_builds 512 orbit_members 8192 projected_groups 512 projection_fallback 0 unique_progressions 8080 duplicate_progressions 112

@@ -1,0 +1,4 @@
+fibonacci_cached_audit
+UNKNOWN 0 sec 0.0284417 charts 192 rows 13 roots 0 blocks 13 wheel_hits 0 fallbacks 0 canonical 96 empty_blocks 13 phase_empty_charts 13 support_trimmed 4 support_empty 4 short_dir 0 groups 0 basis_builds 3 orbit_members 0 cache_hits 93 cache_overflow 0 cache_bytes 1572864
+fibonacci_lazy_project_audit
+UNKNOWN 0 sec 0.0363655 charts 192 rows 20 roots 0 blocks 20 wheel_hits 0 fallbacks 0 canonical 96 empty_blocks 20 phase_empty_charts 20 support_trimmed 0 support_empty 0 short_dir 0 groups 0 basis_builds 3 orbit_members 0 projected_groups 0 projection_fallback 0 unique_progressions 20 duplicate_progressions 0 cache_hits 93 cache_overflow 0 cache_bytes 4194304

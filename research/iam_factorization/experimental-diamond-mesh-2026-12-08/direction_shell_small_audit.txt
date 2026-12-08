@@ -1,0 +1,1 @@
+UNKNOWN 0 sec 0.00490406 setup 3.7956e-05 directions 788 primitive 461 compatible 210 progressions 142 rows 142 roots 0 blocks 142 empty_blocks 142 empty_directions 210 bound 7753 ymax 45 nonshort 41

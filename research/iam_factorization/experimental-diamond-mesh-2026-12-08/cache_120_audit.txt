@@ -1,0 +1,1 @@
+UNKNOWN 0 sec 0.427113 charts 4096 rows 20843477 roots 9895 blocks 327715 wheel_hits 9934 fallbacks 56 canonical 4092 empty_blocks 318070 phase_empty_charts 1321 support_trimmed 4343748 support_empty 0 short_dir 0 groups 0 basis_builds 4148 orbit_members 0 cache_hits 0 cache_overflow 0 cache_bytes 1572864

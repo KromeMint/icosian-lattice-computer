@@ -1,0 +1,4 @@
+PASS: 8861 disjoint orbit classes; 24284 unordered charts; 50696 transported basis vectors
+PASS: 15380 prime-scale shortest-direction coverage checks; 8635 normalized root-pair checks
+PASS: 3788 exact projection/direct decode identities (small and benchmark factors)
+F45 square-unity roots: [1, 13351801, 74419879, 87771681, 379541389, 453961269, 467313069, 541732949, 593170221, 667590101, 680941901, 755361781, 1047131489, 1060483291, 1121551369, 1134903169]
