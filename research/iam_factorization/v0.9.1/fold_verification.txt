@@ -1,0 +1,5 @@
+PASS all 14400 ordered endpoint reconstructions; 1440 directed chords -> 1440 ordered edges
+PASS 1600 modular fold inverses and golden overlap gcd equivalences
+PASS direct ordered polynomial and geometric evaluation comparisons
+PASS 2399 first-nonunit/coverage tests against direct recurrence (2..3000, excluding multiples of 5)
+PASS six packed golden-convolution Python/GMP/direct comparisons

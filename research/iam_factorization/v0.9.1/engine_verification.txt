@@ -1,0 +1,3 @@
+PASS all 19999 complete integer classifications: {'PRIME': 2262, 'FACTOR': 17737}
+PASS 2500 bounded classification variants
+PASS all 10 same-family composites; explicit family-budget stop
