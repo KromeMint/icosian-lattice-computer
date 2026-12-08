@@ -1,0 +1,29 @@
+{
+  "m": 31,
+  "n": 22,
+  "scale": 1,
+  "x": 2470796753350065355,
+  "y": -175018204910433,
+  "cell_lo": 2470796747151382269,
+  "cell_hi": 2470796764278519660,
+  "cell_span": 17127137392,
+  "base_step": 5121,
+  "plan_rank": 3524,
+  "planned_wave": 21,
+  "actual_wave": 20,
+  "last_cell_window": {
+    "m": 31,
+    "n": 22,
+    "scale": 1,
+    "radicand": 6104836565733851643995816509219028536,
+    "lo": 2470796748493816572,
+    "hi": 2470796749836255995,
+    "identity": false,
+    "status": "EXACT",
+    "checks": 6,
+    "indexed_span": 75101509,
+    "covered_span": 1342439424,
+    "elapsed_s": 0.10925551399986944
+  },
+  "certificate": "true coordinate outside every recorded window of its unique admissible ratio cell"
+}

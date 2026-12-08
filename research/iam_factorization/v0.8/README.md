@@ -23,3 +23,13 @@ Let a native lane comprise t consecutive integer quotient indices. A fold by pri
 ## Deterministic atlas support theorem
 
 The neighboring Farey mediant geometry gives |m-nt|<=1/(Q+1) for t=q/p within a center cell. Using the exact weighted signed residual identity, X-sqrt(C)<=sqrt(N)/(4sn(Q+1)^2). Summing over denominators gives a raw support bound 1+Q(Q+1)/2+sqrt(N)/(4(Q+1)). Choosing Q=Theta(N^(1/6)) balances terms into the familiar O(N^(1/3)) raw candidate count, not a new asymptotic factorization record. See atlas_span_theorem.md for the proof, including boundary and parity details. verify_atlas_span.py passed 105 atlases and 120353 nonempty cell bounds, plus all aggregate bounds.
+
+## Final trial outcome (completed)
+
+IAM v0.8 terminated normally with UNKNOWN_INDEX_BUDGET, factors=[], after 1058.460631888 seconds, 66280 windows, 20 wave starts, 274877896630 indexed positions (10314 short of the 2^38 cap), 16974 exact square checks, and covered raw span 11470800036799. The solver was not given witnesses, no promise, no adaptive steering, no budget increase. This is an unresolved instance under the fixed budget, not a claim that the integer is unfactorable.
+
+Independent Brent recovered p=39848737663631531, q=56158449353522177, with 116037886 modular evaluations in 31.344626645 seconds. Stage-one p-1 and p+1 both returned NO_FACTOR_STAGE1 at 100000, respectively in 0.165130746 and 0.227452821 seconds. Largest prime factors in the five selection quantities: p-1=3984873766363153; p+1=770863; q-1=54842235696799; q+1=719980119916951; q-p=19841498406193. The published witnesses reveal the seed and exact recursive prime certificates only after the trial. audit_wide.py passed seed replay, commitment, all prime certificates, non-smoothness, factor products, and recorded budgets. No IAM factor is credited from the independent control.
+
+Post-control diagnostic (not used to steer search): the actual pair belongs to the 31:22 cell (scale 1), the exact weighted mean is 2470796753350065355 and signed residual -175018204910433. Its expected progressive window is in wave 21, beyond the actual stop in wave 20. Thus the true cell/coordinate was not reached; this is a coverage/scheduling failure, not a rejected valid certificate. See raw record and independent diagnostic audit below.
+
+All raw window records are included in lossless XZ parts, with byte-exact reconstruction using restore_wide_logs.py. Run python restore_wide_logs.py, then python audit_wide.py. Source/protocol are pinned in the preregistration commit. This is a CPU software benchmark, not a hardware speed claim. The next distinct experiment should use public-N-only workload planning with a larger atlas and full-cell scheduling, not select a cell using the revealed factors.

@@ -1,0 +1,29 @@
+{
+  "raw_name": "paired_result.json",
+  "raw_bytes": 23711152,
+  "raw_sha256": "b16bff20d92874519047bb225614780683a02d695400e7c74518d78ec65d1e81",
+  "compressed_bytes": 1542068,
+  "compressed_sha256": "9139ae71db4f661ff82dd418987e72336e00b3ffd316b558e5822cb6c3ede548",
+  "parts": [
+    {
+      "name": "paired_result.json.xz.part000",
+      "bytes": 512000,
+      "sha256": "b293e34eacf53b218d0c04b13c2278ab6096762d4010f7c07484de99f954a5ca"
+    },
+    {
+      "name": "paired_result.json.xz.part001",
+      "bytes": 512000,
+      "sha256": "c3463e57c9ad55bc2e3be016f2ae904aa6bb88241c9194e82a7ce5cd4680d85c"
+    },
+    {
+      "name": "paired_result.json.xz.part002",
+      "bytes": 512000,
+      "sha256": "abac121043fa63b2426d48ea36dfc44d803d7717d7a7de71cd5a3d624dde6acd"
+    },
+    {
+      "name": "paired_result.json.xz.part003",
+      "bytes": 6068,
+      "sha256": "e29fac29889139b06b2631845049665b92b5b282a9e3ae506b07906ca18cb488"
+    }
+  ]
+}

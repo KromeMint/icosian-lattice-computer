@@ -1,0 +1,6 @@
+{'mode': 'paired', 'status': 'UNKNOWN_INDEX_BUDGET', 'N': 2237843315884842978004331564962987, 'p': '', 'q': '', 'checks': 16974, 'indexed_span': 274877896630, 'windows': 66280, 'waves': 20, 'steps': '', 'elapsed_s': 1058.4606318879999}
+{'mode': 'brent', 'status': 'FOUND', 'N': 2237843315884842978004331564962987, 'p': 39848737663631531, 'q': 56158449353522177, 'checks': '', 'indexed_span': '', 'windows': '', 'waves': '', 'steps': 116037886, 'elapsed_s': 31.344626645000005}
+{'mode': 'p-1', 'status': 'NO_FACTOR_STAGE1', 'N': 2237843315884842978004331564962987, 'p': '', 'q': '', 'checks': '', 'indexed_span': '', 'windows': '', 'waves': '', 'steps': '', 'elapsed_s': 0.1651307460000453}
+{'mode': 'p+1', 'status': 'NO_FACTOR_STAGE1', 'N': 2237843315884842978004331564962987, 'p': '', 'q': '', 'checks': '', 'indexed_span': '', 'windows': '', 'waves': '', 'steps': '', 'elapsed_s': 0.2274528210000426}
+PASS seed replay, witness commitment, prime certs, all five non-smoothness criteria, recovered factors and recorded budgets
+WITNESS 39848737663631531 56158449353522177 largest {'p-1': 3984873766363153, 'p+1': 770863, 'q-1': 54842235696799, 'q+1': 719980119916951, 'q-p': 19841498406193}

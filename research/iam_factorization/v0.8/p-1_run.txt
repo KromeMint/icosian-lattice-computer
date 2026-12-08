@@ -1,0 +1,1 @@
+RESULT {"status": "NO_FACTOR_STAGE1", "factors": [], "logs": [{"base": 2, "gcd": 1}, {"base": 3, "gcd": 1}, {"base": 5, "gcd": 1}, {"base": 7, "gcd": 1}, {"base": 11, "gcd": 1}], "elapsed_s": 0.1651307460000453}

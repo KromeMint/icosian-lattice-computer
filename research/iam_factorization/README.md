@@ -5,3 +5,5 @@ Versioned exact arithmetic experiments. Each directory contains its standalone a
 **v0.6:** Exact paired cofactor projection and seven non-smooth stress inputs. Includes certificates, separate blind and conditional comparisons, fixed-budget unknowns, recovery attempt, and lossless raw logs.
 
 **v0.7:** Reversible unimodular signed-residual atlas, exact H24 coset addresses, verified joint interval support (no large-input pruning at studied moduli), and deeper-fold blind recovery of formerly unresolved 104-bit case. Both random controls recovered with reduced index counts; elapsed timings increased. Full source and raw logs preserved.
+
+**v0.8:** Preregistered first-accepted random conditional non-smooth 111-bit trial. IAM stopped UNKNOWN_INDEX_BUDGET at 274877896630 indices / 16974 square checks (1058.46 s); independent Brent factored in 31.34 s. Both p±1 stage-one controls failed at B=100000. Complete raw logs, seed/certificates, independent diagnostic, exact fold-cost model, support-bound theorem and verified period reuse preserved. The next scheduled coordinate for the actual pair was beyond the cap; no IAM recovery is attributed to this trial.
