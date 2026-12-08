@@ -1,0 +1,35 @@
+{
+  "schema": "iam-v0.9.5-envelope-retest-v1",
+  "commitment": "cce60a468d5a2937b6a02a1f3eaa13a353d0c0c9f1864520d15a915aac6bd644",
+  "samples": [
+    {
+      "id": "rough_56x56",
+      "N": 2447088149828747643562623834901637,
+      "factor_bits": 56,
+      "threshold": 1048576,
+      "max_width": 2097152,
+      "max_gaps": 4398046511104,
+      "cycles_cap": 6,
+      "base_atlas": 200,
+      "tile_rows": 2097152,
+      "timeout_s": 180,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    },
+    {
+      "id": "rough_64x64",
+      "N": 108983444989636181744059615669136345819,
+      "factor_bits": 64,
+      "threshold": 16777216,
+      "max_width": 2097152,
+      "max_gaps": 4398046511104,
+      "cycles_cap": 6,
+      "base_atlas": 200,
+      "tile_rows": 2097152,
+      "timeout_s": 180,
+      "max_family_checks": 100000,
+      "backend": "gmp"
+    }
+  ],
+  "known_controls": []
+}
