@@ -8,15 +8,25 @@ def run_case(c):
     import resource
     def cap():resource.setrlimit(resource.RLIMIT_AS,(7*1024**3,7*1024**3))
     t=time.monotonic()
-    proc=subprocess.run(['/usr/bin/time','-f','PEAK_KIB=%M','timeout','--kill-after=3',str(c['timeout_s']),*args],capture_output=True,text=True,preexec_fn=cap)
-    ans=dict(id=c['id'],exit_code=proc.returncode,wall_s=time.monotonic()-t,stderr=proc.stderr,stdout=proc.stdout)
-    if proc.returncode==0:
-        ans['result']=json.loads(proc.stdout)
+    import tempfile
+    with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+        pid=os.fork()
+        if pid==0:
+            try:
+                cap();os.dup2(stdout.fileno(),1);os.dup2(stderr.fileno(),2)
+                os.execvp('timeout',['timeout','--kill-after=3',str(c['timeout_s']),*args])
+            except BaseException:
+                os._exit(127)
+        _,status,usage=os.wait4(pid,0)
+        code=os.waitstatus_to_exitcode(status)
+        stdout.seek(0);stderr.seek(0)
+        out=stdout.read().decode();err=stderr.read().decode()
+    ans=dict(id=c['id'],exit_code=code,wall_s=time.monotonic()-t,stderr=err,stdout=out,peak_kib=usage.ru_maxrss)
+    if code==0:
+        ans['result']=json.loads(out)
         r=ans['result']
         if r['status']=='FACTOR':assert 1<r['factor']<c['N'] and r['factor']*r['cofactor']==c['N']
-    else:ans['status']='TIME_LIMIT' if proc.returncode==124 else 'PROCESS_FAILURE'
-    for line in proc.stderr.splitlines():
-        if line.startswith('PEAK_KIB='):ans['peak_kib']=int(line.split('=')[1])
+    else:ans['status']='TIME_LIMIT' if code==124 else 'PROCESS_FAILURE'
     return ans
 if __name__=='__main__':
     cases=json.loads((p/'blind_inputs.json').read_text())['samples']
