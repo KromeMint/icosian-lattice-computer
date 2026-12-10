@@ -1,0 +1,9 @@
+Suite runs commits acks logical_ticks moves recoveries serial two four_fixed four_flex eight_flex remaining
+Early 12 7200 14400 15290 68 24 2312 1326 1020 1020 816 0
+Stress_401 3 2400 4800 9876 1127 217 40298 22908 13941 13606 9598 0
+Stress_401_403 9 7200 14400 29710 3392 681 121004 68658 42837 41899 29771 0
+Total_excluding_duplicate_subset 21 14400 28800 45000 3460 705 123316 69984 43857 42919 30587 0
+Peak relocation batch 19; peak simultaneous paths 8; peak intermediate relays 8.
+Shared relay control (45,46),(47,48): fixed 134 ticks, flexible 67.
+Random controls: 300 batches, 30636 parallel frame checks, peak 8.
+All charges are trace-based model estimates, not physical timing.
