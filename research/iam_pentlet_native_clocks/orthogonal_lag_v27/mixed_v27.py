@@ -60,7 +60,7 @@ class Fabric:
 def run(seed,steps=40,width=16,loss=.2,plates=2,lanes=4,serial=False,limit=180000,guard=True,protect=True):
     rng=Random(seed);m=Limbs(28);p=LivePool(plates);f=Fabric(p,lanes,serial);st=f.st
     w=8;start=period(w)-17;heads=[tick((SEEDS[d],(1,0)),C,start,w) for d in range(4)];counts=[0]*4;records=[None]*120
-    inj=[tuple(tuple(2*rng.randrange(-(1<<width),1<<width) for _ in range(2)) for _ in range(4)) for d in range(4)]
+    inj=[tuple(tuple(2*rng.randrange(-(1<<width),1<<width) for _ in range(2)) for _ in range(4)) for _ in range(4)]
     ref=[(ZERO,)*4]
     for _ in range(steps):
         a=ref[-1];ref.append(tuple(tuple(tuple(a[d][j][k]+a[prev[d]][j][k]+inj[d][j][k] for k in range(2)) for j in range(4)) for d in range(4)))
