@@ -1,0 +1,7 @@
+suite runs commits acks logical_ticks moves hops seams words movement_ticks charged_total remaining
+controls 14400 ordered pairs, hops 0:120 1:3600 2:10680, one modeled seam per pair
+Early 12 7200 14400 15273 59 108 2 3520 3689 18962 0
+Stress_baseline 3 2400 4800 9847 1107 1957 167 67968 71199 81046 0
+Stress_route_aware 3 2400 4800 9876 1127 1181 6 37984 40298 50174 0
+Total 18 12000 24000 34996 2293 3246 175 109472 115186 150182 0
+Stress movement reduction 43.4%; cross-plate 167 to 6. Charges are hypothetical serialized increments, not measured physical timing.
