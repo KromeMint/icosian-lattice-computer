@@ -1,0 +1,13 @@
+controls: full 30-credit release across wrap, future/stale rejection, duplicate head, full-period alias
+127 0 False seat commits 400 data 832 control 31062 peak 30 ticks 1680 {'accepted': 800, 'ack': 17334, 'data': 832, 'missing': 33, 'query': 13695, 'released': 800}
+127 0 False head commits 400 data 1221 control 1486 peak 30 ticks 1680 {'accepted': 800, 'data': 1221, 'query': 664, 'released': 800, 'report': 822, 'stale_report': 2}
+127 0 False guard commits 400 data 800 control 1503 peak 30 ticks 1700 {'accepted': 800, 'data': 800, 'query': 667, 'released': 800, 'report': 836, 'stale_report': 9}
+521 0.2 False seat commits 400 data 1068 control 22313 peak 30 ticks 3320 {'accepted': 800, 'ack': 10838, 'data': 1068, 'missing': 295, 'query': 11180, 'released': 800}
+521 0.2 False head commits 400 data 1403 control 2710 peak 10 ticks 3820 {'accepted': 800, 'data': 1403, 'query': 1357, 'released': 800, 'report': 1353, 'stale_report': 5}
+521 0.2 False guard commits 400 data 1012 control 4307 peak 8 ticks 6222 {'accepted': 800, 'data': 1012, 'query': 2147, 'released': 800, 'report': 2160, 'stale_report': 5}
+2048 0.35 False seat commits 400 data 1330 control 14694 peak 24 ticks 6200 {'accepted': 800, 'ack': 5758, 'data': 1330, 'missing': 643, 'query': 8293, 'released': 800}
+2048 0.35 False head commits 400 data 1489 control 4069 peak 8 ticks 6560 {'accepted': 800, 'data': 1489, 'query': 2235, 'released': 800, 'report': 1834}
+2048 0.35 False guard commits 400 data 1221 control 7121 peak 6 ticks 11580 {'accepted': 800, 'data': 1221, 'query': 3923, 'released': 800, 'report': 3198, 'stale_report': 3}
+16 0.35 True seat commits 400 data 1276 control 13919 peak 22 ticks 5900 {'accepted': 800, 'ack': 5445, 'data': 1276, 'missing': 604, 'query': 7870, 'released': 800}
+16 0.35 True head commits 400 data 1472 control 4503 peak 6 ticks 7100 {'accepted': 800, 'data': 1472, 'query': 2486, 'released': 800, 'report': 2017, 'stale_report': 1}
+16 0.35 True guard commits 400 data 1256 control 7662 peak 5 ticks 12820 {'accepted': 800, 'data': 1256, 'query': 4251, 'released': 800, 'report': 3411, 'stale_report': 2}
