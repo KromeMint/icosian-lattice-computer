@@ -1,0 +1,17 @@
+# IAM Orthogonal Lag V9 — conjugate routing and bounded relay repair
+
+10 December 2026. Standalone software research extension to V8. Run `python native_lag_v9.py` and `python repair_v9.py` in the archive. In the repository use PYTHONPATH pointing to the V8, V7, V6, V5 and V4 sibling directories. Prior builds unchanged.
+
+## Three distinct routing models
+
+Original: one 120-seat relay bank. Direct: original endpoint ports and 216 distinct relay vertices in V union sigma(V), with exact zero dot products required on both hops. The 24 shared vertices are counted once. Golden conjugation preserves orthogonality only when applied to both arguments; cross-plate orthogonality is separately enumerated. The direct union adds 3456 ordered relay paths for 432 endpoint pairs. The common-relay census is 4:3600, 6:4416, 10:5760, 12:384, 30:192, 54:48. All added paths were exercised with exact raw quaternion frame transport, using the V4 dyadic arithmetic rather than assuming mixed-group closure.
+
+Bank: two separate 120-seat relay banks, including independent capacity for the 24 common coordinates. Conjugate endpoints and framed payload on ingress, transport on sigma(V), then conjugate back on egress. This assumes independent bank access and adequate seam bandwidth, not a two-hop mixed orthogonal path. The two additional logical frame changes are not assigned physical tick costs. All modes use distinct source/destination ports, separate ingress/egress stages, and one grant per relay. Original-first local proposals, static rotated priority, and host synchronous rounds are model choices; no physical distributed scheduler is claimed.
+
+## Results
+
+700 paired random batches (100 at each load 4/8/16/32/60/90/120): 33000 requests per mode. The bank serves all 33000; direct serves 31546; all 64546 direct/bank granted payloads checked with 127-bit input coefficient limbs. Added direct paths separately checked with small signed coefficients. No normalization. At 120 concurrent requests the original local arbiter serves 10807/12000 (optimal 11995), direct 10860/12000 (optimal 12000), bank 12000/12000. A separate 120-permutation family deliberately makes each original relay unavailable to every request in turn, using disjoint swaps between its 30 neighbors and 30 non-neighbors. Original optimum fails all 120; direct and bank optimum complete all 120; local direct completes only 2 batches, local bank all 120. The drain model checks unique destination reservations and removes served requests, but does not model V7 credits or continuous asynchronous traffic. No universal full-load theorem for direct or bank routing is inferred from these finite samples.
+
+## Bounded repair
+
+Before moving payloads, an unserved request can acquire a relay if the current owner can move to one unused alternative. At most one existing grant changes per repair. On 200 additional paired full permutations the direct local grants improve from 21740 to 23588 of 24000; optimum 24000. Original improves from 21663 to 23498, optimum 23988. Bank already serves all. Repairs are sequential and pre-transfer only, with matching validity asserted; no simultaneous atomic repair protocol, starvation guarantee, or full matching guarantee. No separate orthogonal shadow defined or added in this experiment. No RTL or hardware results. Next: physical seam/port budget and integrated seat-specific credit ownership with conflict-safe local reservations.
