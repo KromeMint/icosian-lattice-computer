@@ -1,0 +1,11 @@
+controls 208 peak 24 conflict/outside/stale/wrap-alias controls passed
+counter-moving reference candidates restoring lane 2 period 30
+width 16 zero False deliveries 628 commits 320 out_of_order 162 first_arrival_reorders 61 early 85 duplicates 20 stale 128 peak_pending 5 max_lag 21649 skew 12
+counter-moving reference candidates restoring lane 2 period 30
+width 127 zero False deliveries 647 commits 320 out_of_order 169 first_arrival_reorders 60 early 81 duplicates 26 stale 141 peak_pending 5 max_lag 20596 skew 13
+counter-moving reference candidates restoring lane 2 period 30
+width 521 zero False deliveries 649 commits 320 out_of_order 180 first_arrival_reorders 69 early 94 duplicates 16 stale 153 peak_pending 5 max_lag 23453 skew 16
+counter-moving reference candidates restoring lane 2 period 30
+width 2048 zero False deliveries 625 commits 320 out_of_order 158 first_arrival_reorders 67 early 95 duplicates 25 stale 120 peak_pending 5 max_lag 21836 skew 18
+counter-moving reference candidates restoring lane 2 period 30
+width 16 zero True deliveries 654 commits 320 out_of_order 170 first_arrival_reorders 58 early 90 duplicates 34 stale 140 peak_pending 5 max_lag 22170 skew 16
