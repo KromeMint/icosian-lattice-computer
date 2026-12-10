@@ -1,0 +1,12 @@
+radial compact checks 256 materialized and conjugate checks 215 zero/reset/noncanonical controls passed; modular periods w=1..12 verified
+counter-moving reference candidates restoring lane 2 period 30
+lane 0 mixed cycle trace denominator depths [24, 24, 19, 20]
+lane 0 kind 0 age checks 240 7200-tick trace denominator depth 5760 max numerator limb bits 5761
+lane 1 mixed cycle trace denominator depths [24, 24, 20, 18]
+lane 1 kind 0 age checks 240 7200-tick trace denominator depth 5760 max numerator limb bits 5761
+lane 2 mixed cycle trace denominator depths [25, 24, 20, 22]
+lane 2 kind 0 age checks 240 7200-tick trace denominator depth 6000 max numerator limb bits 6001
+lane 3 mixed cycle trace denominator depths [19, 24, 15, 16]
+lane 3 kind 0 age checks 240 7200-tick trace denominator depth 4560 max numerator limb bits 4561
+counter-moving reference candidates restoring lane 2 period 30
+integration transfers 576 recurrence checks 384 wrong sign rejected 576 direct step comparisons 364 max lag 9856
