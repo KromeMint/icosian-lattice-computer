@@ -1,0 +1,16 @@
+# IAM orthogonal lag build v3 — 10 December 2026
+
+Run `python native_lag_v3.py` (Python 3 standard library). v2 remains intact and runs with `python native_lag_v2.py`.
+
+## Native phase extension
+For fixed reference a and moving endpoint b, W(a,b) is the set of common orthogonal intermediates. Select w by lexicographically maximizing two signed raw golden overlaps: first with fixed c, then with moving d_n. Initially d_0 is orthogonal to c; d_n follows C or C^-1 and is derived from the registered endpoint phase, not independently stored. Reject a configuration if any phase has a tied maximum. Accumulate r=a^-1*w on every tick, alongside the two v2 accumulators. Both r and s=w^-1*b have order 4, and rs=a^-1*b. The separate first-leg accumulator records route selection rather than endpoint displacement alone.
+
+All 4 lanes use a=116 in the independent sorted-coordinate model. Chosen (a,c,d0,motion) are (116,4,15,+), (116,1,18,+), (116,10,14,+), (116,7,9,-). This is a search-selected design, not a historical ROM crosswalk. No single choice among the tested options works on all four lanes. The search uses 2 possible a, 120 possible c, 30 d0 orthogonal to c and 2 motion directions per lane. Valid order-four cycle product configurations: 232, 288, 88, 364. Single fixed comparison never resolves every phase; two fixed comparisons never give an order-four cycle product. Since W(a,b)=W(a,-b), any unique static selector repeats at 15 ticks, making the 30-cycle product a square. In 2I no square has order 4. The moving tie-breaker breaks this restriction.
+
+## Exact limit
+The exponent of 2I is lcm(1,2,3,4,5,6,10)=60. For any number of independent right-multiplicative 2I accumulators with 30-periodic factor streams, the complete registered state returns by 30*60=1800 ticks. Selected lane product orders are [6,5,4], [10,3,4], [10,3,4], [10,3,4]. All attain the upper bound. A 1080 exact period cannot arise in this particular family (36 does not divide 60); the historic H3/1080 scheduler is a separate construction. Conjugating the entire state and factor stream via the golden automorphism preserves order, hence a deterministic mirror alone cannot extend the joint period. Mixed-plate products not confined to 2I are not covered by the bound and were not tested here.
+
+## Tests
+9200 phase/lag assertions (7200 exhaustive origin phases + 2000 random starts); 2000 old 900-tick aliases resolved; 2000 new 1800-tick aliases confirmed. Full four-lane recurrence: 2880 raw quaternion transfers, 1920 lane checks, max delay 1799 ticks, input widths 16/127/521/2048 bits per limb. The host retains generation barriers, static group geometry and calibrated registration. No RTL, physical latency or asynchronous arbitration claim.
+
+Independent radial lift test: starting (1,0), multiplication by phi via (a,b)->(b,a+b) is reversible using (c,d)->(d-c,c). 7201 distinct states, 4998 maximum limb bits at tick 7200. Exact unbounded integers produce distinct powers; a finite-width or modular representation does not provide unlimited independent storage. This scalar test is not yet integrated into packet decoding. Next: compare existing radial payload state against independently generated lift, including zero, repeated value, saturation and finite-width controls, before adopting a new accumulator.
