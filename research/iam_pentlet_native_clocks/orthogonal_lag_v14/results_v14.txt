@@ -1,0 +1,19 @@
+exact registered vertex checks 120; incidence Counter({(2, 2, 2, 0): 12, (4, 2, 0, 0): 6, (6, 0, 0, 0): 2})
+service routes (source,receiver): (hops,fiber,receiver node,source node), original 0-based nodes
+(0, 0) (1, 0, 0, 32)
+(0, 1) (1, 1, 10, 73)
+(1, 1) (3, 2, 2, 117)
+(1, 3) (1, 10, 24, 69)
+(2, 2) (3, 4, 4, 115)
+(2, 0) (1, 5, 5, 28)
+(3, 3) (1, 16, 83, 79)
+(3, 2) (1, 13, 49, 20)
+total directed hops 12 distinct fibers 8
+127 0 False query commits 240 data 480 query 168 report 205 peak 30 ticks 528 released 480
+127 0 False fiber commits 240 data 480 query 0 report 184 peak 30 ticks 565 released 480
+521 0.2 False query commits 240 data 600 query 1060 report 1058 peak 7 ticks 4056 released 480
+521 0.2 False fiber commits 240 data 599 query 0 report 1168 peak 5 ticks 3512 released 480
+2048 0.35 False query commits 240 data 727 query 1881 report 1548 peak 7 ticks 6912 released 480
+2048 0.35 False fiber commits 240 data 743 query 0 report 1984 peak 6 ticks 5969 released 480
+16 0.35 True query commits 240 data 737 query 2153 report 1807 peak 6 ticks 7680 released 480
+16 0.35 True fiber commits 240 data 779 query 0 report 2096 peak 5 ticks 6300 released 480
