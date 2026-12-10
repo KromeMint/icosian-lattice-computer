@@ -1,0 +1,24 @@
+exact registered vertex checks 120; incidence Counter({(2, 2, 2, 0): 12, (4, 2, 0, 0): 6, (6, 0, 0, 0): 2})
+service routes (source,receiver): (hops,fiber,receiver node,source node), original 0-based nodes
+(0, 0) (1, 0, 0, 32)
+(0, 1) (1, 1, 10, 73)
+(1, 1) (3, 2, 2, 117)
+(1, 3) (1, 10, 24, 69)
+(2, 2) (3, 4, 4, 115)
+(2, 0) (1, 5, 5, 28)
+(3, 3) (1, 16, 83, 79)
+(3, 2) (1, 13, 49, 20)
+total directed hops 12 distinct fibers 8
+unit numerator row absolute coefficient sums <= 4, all 216 units
+bus 8 hop_first True registrations 27000 ties 4 offsets (0, 22, 2, 29) latency 20.78125 hops 12 baseline_score 121600
+(0, 0) fiber 0 nodes 0 32 physical phases 0 25 hops 1 mean 25.0
+(0, 1) fiber 4 nodes 30 86 physical phases 12 27 hops 1 mean 18.75
+(1, 1) fiber 1 nodes 109 10 physical phases 18 3 hops 3 mean 26.25
+(1, 3) fiber 10 nodes 24 69 physical phases 5 21 hops 1 mean 16.0
+(2, 2) fiber 5 nodes 91 28 physical phases 8 23 hops 3 mean 26.25
+(2, 0) fiber 7 nodes 31 85 physical phases 2 18 hops 1 mean 16.0
+(3, 3) fiber 16 nodes 83 79 physical phases 7 29 hops 1 mean 22.0
+(3, 2) fiber 13 nodes 70 99 physical phases 9 25 hops 1 mean 16.0
+integrated 16 0 commits 160 released 320 routes 320 ticks 513 limb_peak 3 cap 24 wall_s 0.174
+integrated 128 0.2 commits 160 released 320 routes 396 ticks 2433 limb_peak 7 cap 24 wall_s 0.339
+integrated 521 0.35 commits 160 released 320 routes 484 ticks 4617 limb_peak 21 cap 24 wall_s 0.821
