@@ -1,0 +1,7 @@
+seed	width	steps	loss	plates	slots	protect	commits	acks	ticks	moves	peak_cells	remaining	triple_ticks	commits_during_move
+2701	16	40	0.2	2	4	True	160	320	11513	0	43	0	0	0
+2702	128	50	0.35	2	4	True	200	400	70229	0	126	0	0	0
+2704	128	20	0.2	1	4	True	80	160	19548	76	99	0	541	8
+2707	64	20	0.35	1	4	True	80	160	12655	0	66	0	0	0
+2704	128	20	0.2	1	1	True	80	160	53277	343	117	0	0	0
+2704	128	20	0.2	1	4	False	60	120	50000	2076	96	84	478	3
