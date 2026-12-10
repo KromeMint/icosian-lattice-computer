@@ -1,0 +1,101 @@
+exact registered vertex checks 120; incidence Counter({(2, 2, 2, 0): 12, (4, 2, 0, 0): 6, (6, 0, 0, 0): 2})
+service routes (source,receiver): (hops,fiber,receiver node,source node), original 0-based nodes
+(0, 0) (1, 0, 0, 32)
+(0, 1) (1, 1, 10, 73)
+(1, 1) (3, 2, 2, 117)
+(1, 3) (1, 10, 24, 69)
+(2, 2) (3, 4, 4, 115)
+(2, 0) (1, 5, 5, 28)
+(3, 3) (1, 16, 83, 79)
+(3, 2) (1, 13, 49, 20)
+total directed hops 12 distinct fibers 8
+bus 1 hop_first False registrations 27000 ties 24 offsets (0, 8, 3, 1) latency 66.21875 hops 14 baseline_score 4388017
+(0, 0) fiber 1 nodes 73 118 physical phases 4 6 hops 1 mean 62.0
+(0, 1) fiber 4 nodes 30 86 physical phases 26 27 hops 1 mean 64.75
+(1, 1) fiber 2 nodes 2 117 physical phases 22 7 hops 3 mean 75.0
+(1, 3) fiber 10 nodes 24 69 physical phases 3 5 hops 1 mean 62.0
+(2, 2) fiber 5 nodes 91 28 physical phases 7 22 hops 3 mean 75.0
+(2, 0) fiber 6 nodes 104 77 physical phases 13 16 hops 2 mean 63.0
+(3, 3) fiber 19 nodes 62 58 physical phases 1 6 hops 1 mean 65.0
+(3, 2) fiber 16 nodes 51 40 physical phases 9 12 hops 2 mean 63.0
+bus 1 hop_first True registrations 27000 ties 120 offsets (0, 0, 16, 23) latency 66.5 hops 12 baseline_score 124496
+(0, 0) fiber 1 nodes 73 118 physical phases 4 6 hops 1 mean 62.0
+(0, 1) fiber 2 nodes 2 12 physical phases 0 9 hops 1 mean 69.0
+(1, 1) fiber 3 nodes 48 71 physical phases 5 20 hops 3 mean 75.0
+(1, 3) fiber 10 nodes 24 69 physical phases 11 13 hops 1 mean 62.0
+(2, 2) fiber 4 nodes 4 115 physical phases 14 29 hops 3 mean 75.0
+(2, 0) fiber 5 nodes 5 28 physical phases 7 9 hops 1 mean 62.0
+(3, 3) fiber 19 nodes 62 58 physical phases 9 14 hops 1 mean 65.0
+(3, 2) fiber 16 nodes 51 36 physical phases 26 28 hops 1 mean 62.0
+bus 4 hop_first False registrations 27000 ties 4 offsets (0, 0, 24, 14) latency 29.21875 hops 12 baseline_score 2006017
+(0, 0) fiber 0 nodes 0 32 physical phases 0 25 hops 1 mean 25.0
+(0, 1) fiber 4 nodes 30 86 physical phases 4 27 hops 1 mean 23.0
+(1, 1) fiber 1 nodes 109 10 physical phases 10 25 hops 3 mean 45.0
+(1, 3) fiber 10 nodes 24 69 physical phases 20 13 hops 1 mean 23.0
+(2, 2) fiber 5 nodes 91 28 physical phases 16 1 hops 3 mean 45.0
+(2, 0) fiber 7 nodes 31 85 physical phases 2 26 hops 1 mean 24.0
+(3, 3) fiber 16 nodes 83 79 physical phases 22 14 hops 1 mean 25.75
+(3, 2) fiber 13 nodes 70 99 physical phases 17 10 hops 1 mean 23.0
+bus 4 hop_first True registrations 27000 ties 4 offsets (0, 0, 24, 14) latency 29.21875 hops 12 baseline_score 122228
+(0, 0) fiber 0 nodes 0 32 physical phases 0 25 hops 1 mean 25.0
+(0, 1) fiber 4 nodes 30 86 physical phases 4 27 hops 1 mean 23.0
+(1, 1) fiber 1 nodes 109 10 physical phases 10 25 hops 3 mean 45.0
+(1, 3) fiber 10 nodes 24 69 physical phases 20 13 hops 1 mean 23.0
+(2, 2) fiber 5 nodes 91 28 physical phases 16 1 hops 3 mean 45.0
+(2, 0) fiber 7 nodes 31 85 physical phases 2 26 hops 1 mean 24.0
+(3, 3) fiber 16 nodes 83 79 physical phases 22 14 hops 1 mean 25.75
+(3, 2) fiber 13 nodes 70 99 physical phases 17 10 hops 1 mean 23.0
+bus 8 hop_first False registrations 27000 ties 4 offsets (0, 22, 2, 29) latency 19.90625 hops 16 baseline_score 1452022
+(0, 0) fiber 0 nodes 0 106 physical phases 0 20 hops 2 mean 20.0
+(0, 1) fiber 4 nodes 30 86 physical phases 12 27 hops 1 mean 18.75
+(1, 1) fiber 1 nodes 109 10 physical phases 18 3 hops 3 mean 26.25
+(1, 3) fiber 10 nodes 24 69 physical phases 5 21 hops 1 mean 16.0
+(2, 2) fiber 5 nodes 91 28 physical phases 8 23 hops 3 mean 26.25
+(2, 0) fiber 7 nodes 31 85 physical phases 2 18 hops 1 mean 16.0
+(3, 3) fiber 19 nodes 62 61 physical phases 3 23 hops 4 mean 20.0
+(3, 2) fiber 13 nodes 70 99 physical phases 9 25 hops 1 mean 16.0
+bus 8 hop_first True registrations 27000 ties 4 offsets (0, 22, 2, 29) latency 20.78125 hops 12 baseline_score 121600
+(0, 0) fiber 0 nodes 0 32 physical phases 0 25 hops 1 mean 25.0
+(0, 1) fiber 4 nodes 30 86 physical phases 12 27 hops 1 mean 18.75
+(1, 1) fiber 1 nodes 109 10 physical phases 18 3 hops 3 mean 26.25
+(1, 3) fiber 10 nodes 24 69 physical phases 5 21 hops 1 mean 16.0
+(2, 2) fiber 5 nodes 91 28 physical phases 8 23 hops 3 mean 26.25
+(2, 0) fiber 7 nodes 31 85 physical phases 2 18 hops 1 mean 16.0
+(3, 3) fiber 16 nodes 83 79 physical phases 7 29 hops 1 mean 22.0
+(3, 2) fiber 13 nodes 70 99 physical phases 9 25 hops 1 mean 16.0
+bus 16 hop_first False registrations 27000 ties 24 offsets (0, 4, 4, 21) latency 14.375 hops 18 baseline_score 1098017
+(0, 0) fiber 0 nodes 0 119 physical phases 0 15 hops 3 mean 15.0
+(0, 1) fiber 1 nodes 109 46 physical phases 6 19 hops 1 mean 13.0
+(1, 1) fiber 2 nodes 2 117 physical phases 26 11 hops 3 mean 15.0
+(1, 3) fiber 11 nodes 18 72 physical phases 9 23 hops 2 mean 14.0
+(2, 2) fiber 4 nodes 4 115 physical phases 26 11 hops 3 mean 15.0
+(2, 0) fiber 5 nodes 5 28 physical phases 7 21 hops 1 mean 14.0
+(3, 3) fiber 10 nodes 24 95 physical phases 13 28 hops 3 mean 15.0
+(3, 2) fiber 16 nodes 51 40 physical phases 8 22 hops 2 mean 14.0
+bus 16 hop_first True registrations 27000 ties 120 offsets (0, 20, 0, 24) latency 17.0 hops 12 baseline_score 121240
+(0, 0) fiber 0 nodes 0 32 physical phases 0 25 hops 1 mean 25.0
+(0, 1) fiber 4 nodes 30 86 physical phases 14 27 hops 1 mean 13.0
+(1, 1) fiber 1 nodes 109 10 physical phases 20 5 hops 3 mean 15.0
+(1, 3) fiber 10 nodes 24 69 physical phases 10 23 hops 1 mean 13.0
+(2, 2) fiber 5 nodes 91 28 physical phases 10 25 hops 3 mean 15.0
+(2, 0) fiber 7 nodes 31 85 physical phases 2 20 hops 1 mean 18.0
+(3, 3) fiber 16 nodes 83 79 physical phases 12 4 hops 1 mean 22.0
+(3, 2) fiber 17 nodes 37 38 physical phases 7 22 hops 1 mean 15.0
+bus 53 hop_first False registrations 27000 ties 4 offsets (0, 1, 25, 15) latency 12.46875 hops 17 baseline_score 890015
+(0, 0) fiber 1 nodes 118 46 physical phases 6 19 hops 2 mean 13.0
+(0, 1) fiber 2 nodes 2 12 physical phases 29 9 hops 1 mean 10.0
+(1, 1) fiber 3 nodes 48 71 physical phases 4 19 hops 3 mean 15.0
+(1, 3) fiber 11 nodes 18 72 physical phases 15 26 hops 2 mean 11.0
+(2, 2) fiber 4 nodes 4 115 physical phases 5 20 hops 3 mean 15.0
+(2, 0) fiber 6 nodes 104 77 physical phases 13 24 hops 2 mean 11.0
+(3, 3) fiber 19 nodes 62 55 physical phases 17 27 hops 2 mean 13.75
+(3, 2) fiber 16 nodes 51 40 physical phases 17 28 hops 2 mean 11.0
+bus 53 hop_first True registrations 27000 ties 56 offsets (0, 1, 3, 2) latency 15.25 hops 12 baseline_score 121066
+(0, 0) fiber 0 nodes 0 32 physical phases 0 25 hops 1 mean 25.0
+(0, 1) fiber 1 nodes 109 46 physical phases 9 19 hops 1 mean 10.0
+(1, 1) fiber 2 nodes 2 117 physical phases 29 14 hops 3 mean 15.0
+(1, 3) fiber 10 nodes 24 69 physical phases 2 12 hops 1 mean 10.0
+(2, 2) fiber 4 nodes 4 115 physical phases 27 12 hops 3 mean 15.0
+(2, 0) fiber 5 nodes 5 28 physical phases 7 22 hops 1 mean 15.0
+(3, 3) fiber 16 nodes 83 79 physical phases 4 26 hops 1 mean 22.0
+(3, 2) fiber 17 nodes 37 38 physical phases 4 14 hops 1 mean 10.0
