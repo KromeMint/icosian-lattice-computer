@@ -1,0 +1,7 @@
+controls mapping_and_read_checks 600 peak_full_plate 120 missing/replay/conflict/backpressure/same-seat/alias passed
+width 16 zero False window 1 delivery_attempts 659 commits 320 retry 0 duplicate 30 stale 149 peak 6 maxlag 16872 skew 8 batchmax 2
+width 127 zero False window 1 delivery_attempts 628 commits 320 retry 0 duplicate 36 stale 112 peak 5 maxlag 16047 skew 16 batchmax 2
+width 521 zero False window 1 delivery_attempts 638 commits 320 retry 0 duplicate 36 stale 122 peak 5 maxlag 15723 skew 14 batchmax 2
+width 2048 zero False window 1 delivery_attempts 639 commits 320 retry 0 duplicate 38 stale 121 peak 5 maxlag 15222 skew 12 batchmax 2
+width 16 zero True window 1 delivery_attempts 626 commits 320 retry 0 duplicate 24 stale 122 peak 5 maxlag 15973 skew 9 batchmax 2
+width 127 zero False window 0 delivery_attempts 925 commits 320 retry 297 duplicate 23 stale 125 peak 4 maxlag 16047 skew 19 batchmax 2
