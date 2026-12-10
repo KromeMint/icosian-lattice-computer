@@ -1,0 +1,32 @@
+wall=4.51
+BUFFER V14 (41472, 2, 4, 10701, ((0, 1), 1, 1, 1, 0, 64))
+BUFFER V15 (41472, 2, 4, 10674, ((1, 3), 6, 8, 1, 0, 58))
+BUFFER V16_latency (41472, 2, 4, 18774, ((0, 0), 4, 8, 1, 0, 50))
+BUFFER V16_hops (41472, 2, 4, 15894, ((0, 1), 1, 7, 1, 0, 57))
+BENCH V14 128 0.2 100 300 False 11 ticks 6309 peak 7 data 1026 reports 1675 busy 14240 released 800 output_bits 227 wall_s 0.3352
+BENCH V15 128 0.2 100 300 False 11 ticks 6530 peak 6 data 1036 reports 1736 busy 16926 released 800 output_bits 227 wall_s 0.3351
+BENCH V16_latency 128 0.2 100 300 False 11 ticks 5943 peak 8 data 1023 reports 1584 busy 14256 released 800 output_bits 227 wall_s 0.3295
+BENCH V16_hops 128 0.2 100 300 False 11 ticks 5937 peak 8 data 1025 reports 1578 busy 13412 released 800 output_bits 227 wall_s 0.3302
+BENCH V14 128 0.2 100 300 False 22 ticks 6225 peak 8 data 1037 reports 1655 busy 14068 released 800 output_bits 229 wall_s 0.3379
+BENCH V15 128 0.2 100 300 False 22 ticks 5986 peak 7 data 1038 reports 1592 busy 15522 released 800 output_bits 229 wall_s 0.31
+BENCH V16_latency 128 0.2 100 300 False 22 ticks 6363 peak 8 data 1045 reports 1690 busy 15209 released 800 output_bits 229 wall_s 0.326
+BENCH V16_hops 128 0.2 100 300 False 22 ticks 6715 peak 8 data 1046 reports 1786 busy 15180 released 800 output_bits 229 wall_s 0.3243
+BENCH V14 128 0.2 100 300 False 33 ticks 5914 peak 8 data 1017 reports 1567 busy 13320 released 800 output_bits 229 wall_s 0.3237
+BENCH V15 128 0.2 100 300 False 33 ticks 5505 peak 8 data 1028 reports 1464 busy 14274 released 800 output_bits 229 wall_s 0.3392
+BENCH V16_latency 128 0.2 100 300 False 33 ticks 5823 peak 7 data 1022 reports 1544 busy 13896 released 800 output_bits 229 wall_s 0.3412
+BENCH V16_hops 128 0.2 100 300 False 33 ticks 5667 peak 9 data 1029 reports 1512 busy 12852 released 800 output_bits 229 wall_s 0.3657
+BENCH V16_hops 128 0 2000 1200 False 44 ticks 14043 peak 30 data 17054 reports 3736 busy 31756 released 16000 output_bits 2128 wall_s 3.9191
+BENCH V16_hops 2048 0.5 100 1200 False 55 ticks 22533 peak 5 data 1594 reports 6000 busy 51000 released 800 output_bits 2149 wall_s 0.8676
+BENCH V16_hops 2048 0.5 100 1200 False 66 ticks 23913 peak 5 data 1679 reports 6376 busy 54196 released 800 output_bits 2149 wall_s 0.8999
+BENCH V16_hops 2048 0.5 100 1200 False 77 ticks 24621 peak 6 data 1597 reports 6560 busy 55760 released 800 output_bits 2148 wall_s 0.83
+BENCH V16_hops 16 0.35 100 1200 True 88 ticks 12923 peak 6 data 1238 reports 3440 busy 29240 released 800 output_bits 0 wall_s 0.4391
+BENCH V16_hops 4096 0 100 300 False 99 ticks 903 peak 30 data 822 reports 234 busy 1988 released 800 output_bits 4197 wall_s 0.2806
+COALESCE 128 0 2000 1200 False 44 ticks 14067 peak 30 data 16209 reports 3744 busy 31824 released 16000 output_bits 2128 merged 1002 egress 3226 invalid 0 peak_hold 8 wall_s 4.212
+COALESCE 128 0.2 100 300 False 11 ticks 6053 peak 7 data 1000 reports 1608 busy 13668 released 800 output_bits 227 merged 317 egress 1205 invalid 0 peak_hold 7 wall_s 0.4118
+COALESCE 128 0.2 100 300 False 22 ticks 5993 peak 8 data 1000 reports 1592 busy 13532 released 800 output_bits 229 merged 319 egress 1200 invalid 0 peak_hold 7 wall_s 0.3525
+COALESCE 128 0.2 100 300 False 33 ticks 6297 peak 7 data 993 reports 1672 busy 14212 released 800 output_bits 229 merged 354 egress 1254 invalid 0 peak_hold 7 wall_s 0.3532
+COALESCE 2048 0.5 100 1200 False 55 ticks 23037 peak 6 data 1595 reports 6136 busy 52156 released 800 output_bits 2149 merged 662 egress 3018 invalid 0 peak_hold 7 wall_s 0.8198
+COALESCE 2048 0.5 100 1200 False 66 ticks 24385 peak 5 data 1676 reports 6504 busy 55284 released 800 output_bits 2149 merged 737 egress 3228 invalid 0 peak_hold 7 wall_s 0.868
+COALESCE 2048 0.5 100 1200 False 77 ticks 24621 peak 6 data 1597 reports 6560 busy 55760 released 800 output_bits 2148 merged 677 egress 3128 invalid 0 peak_hold 6 wall_s 0.8361
+COALESCE 16 0.35 100 1200 True 88 ticks 12783 peak 6 data 1227 reports 3408 busy 28968 released 800 output_bits 0 merged 535 egress 1979 invalid 0 peak_hold 7 wall_s 0.4376
+COALESCE 4096 0 100 300 False 99 ticks 903 peak 30 data 802 reports 232 busy 1972 released 800 output_bits 4197 merged 39 egress 144 invalid 0 peak_hold 7 wall_s 0.2696
