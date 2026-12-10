@@ -1,0 +1,11 @@
+controls: conflict, missing input, duplicate credit, premature return, old cycle, wrong owner, full-period alias
+full_plate seam 0 first_batch 117 batches 2 overflow 0 exact 120
+full_plate seam 1 first_batch 118 batches 2 overflow 1 exact 120
+full_plate seam 4 first_batch 120 batches 1 overflow 3 exact 120
+full_plate seam 8 first_batch 120 batches 1 overflow 3 exact 120
+full_plate seam 120 first_batch 120 batches 1 overflow 3 exact 120
+16 base 0 zero False commits 150 transfers 600 overflow 0 peak 92 blocked 1222 ungranted 7 batches 89 ticks 476 duplicate_data 49 rejected_data 160 rejected_return 214
+127 direct 0 zero False commits 150 transfers 600 overflow 0 peak 98 blocked 1249 ungranted 6 batches 94 ticks 484 duplicate_data 52 rejected_data 153 rejected_return 200
+521 bank 1 zero False commits 150 transfers 600 overflow 0 peak 108 blocked 1231 ungranted 8 batches 85 ticks 464 duplicate_data 44 rejected_data 162 rejected_return 218
+2048 bank 8 zero False commits 150 transfers 600 overflow 8 peak 113 blocked 1239 ungranted 2 batches 81 ticks 474 duplicate_data 42 rejected_data 167 rejected_return 203
+16 bank 0 zero True commits 150 transfers 600 overflow 0 peak 115 blocked 1253 ungranted 8 batches 73 ticks 476 duplicate_data 49 rejected_data 167 rejected_return 197
