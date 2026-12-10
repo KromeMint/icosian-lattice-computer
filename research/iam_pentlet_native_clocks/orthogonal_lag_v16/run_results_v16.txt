@@ -1,0 +1,37 @@
+exact registered vertex checks 120; incidence Counter({(2, 2, 2, 0): 12, (4, 2, 0, 0): 6, (6, 0, 0, 0): 2})
+service routes (source,receiver): (hops,fiber,receiver node,source node), original 0-based nodes
+(0, 0) (1, 0, 0, 32)
+(0, 1) (1, 1, 10, 73)
+(1, 1) (3, 2, 2, 117)
+(1, 3) (1, 10, 24, 69)
+(2, 2) (3, 4, 4, 115)
+(2, 0) (1, 5, 5, 28)
+(3, 3) (1, 16, 83, 79)
+(3, 2) (1, 13, 49, 20)
+total directed hops 12 distinct fibers 8
+bus 8 hop_first False registrations 27000 ties 4 offsets (0, 22, 2, 29) latency 19.90625 hops 16 baseline_score 1452022
+(0, 0) fiber 0 nodes 0 106 physical phases 0 20 hops 2 mean 20.0
+(0, 1) fiber 4 nodes 30 86 physical phases 12 27 hops 1 mean 18.75
+(1, 1) fiber 1 nodes 109 10 physical phases 18 3 hops 3 mean 26.25
+(1, 3) fiber 10 nodes 24 69 physical phases 5 21 hops 1 mean 16.0
+(2, 2) fiber 5 nodes 91 28 physical phases 8 23 hops 3 mean 26.25
+(2, 0) fiber 7 nodes 31 85 physical phases 2 18 hops 1 mean 16.0
+(3, 3) fiber 19 nodes 62 61 physical phases 3 23 hops 4 mean 20.0
+(3, 2) fiber 13 nodes 70 99 physical phases 9 25 hops 1 mean 16.0
+127 0 False periodic bus 8 commits 160 peak 30 ticks 503 {'accepted': 320, 'bits': 6784, 'data': 327, 'dirty_reports': 94, 'egress_wait': 273, 'fiber_ticks': 1152, 'refresh_reports': 34, 'released': 320, 'report_drop': 80, 'reports': 128}
+521 0.2 False periodic bus 8 commits 160 peak 6 ticks 3003 {'accepted': 320, 'bits': 41976, 'data': 410, 'dirty_reports': 268, 'egress_wait': 3588, 'fiber_ticks': 7128, 'refresh_reports': 524, 'released': 320, 'report_drop': 234, 'reports': 792}
+2048 0.35 False periodic bus 8 commits 160 peak 5 ticks 5193 {'accepted': 320, 'bits': 73352, 'data': 498, 'dirty_reports': 331, 'egress_wait': 5310, 'fiber_ticks': 12456, 'refresh_reports': 1053, 'released': 320, 'report_drop': 548, 'reports': 1384}
+16 0.35 True periodic bus 8 commits 160 peak 6 ticks 5063 {'accepted': 320, 'bits': 71338, 'data': 503, 'dirty_reports': 335, 'egress_wait': 5196, 'fiber_ticks': 12113, 'refresh_reports': 1011, 'released': 320, 'report_drop': 556, 'reports': 1346}
+bus 8 hop_first True registrations 27000 ties 4 offsets (0, 22, 2, 29) latency 20.78125 hops 12 baseline_score 121600
+(0, 0) fiber 0 nodes 0 32 physical phases 0 25 hops 1 mean 25.0
+(0, 1) fiber 4 nodes 30 86 physical phases 12 27 hops 1 mean 18.75
+(1, 1) fiber 1 nodes 109 10 physical phases 18 3 hops 3 mean 26.25
+(1, 3) fiber 10 nodes 24 69 physical phases 5 21 hops 1 mean 16.0
+(2, 2) fiber 5 nodes 91 28 physical phases 8 23 hops 3 mean 26.25
+(2, 0) fiber 7 nodes 31 85 physical phases 2 18 hops 1 mean 16.0
+(3, 3) fiber 16 nodes 83 79 physical phases 7 29 hops 1 mean 22.0
+(3, 2) fiber 13 nodes 70 99 physical phases 9 25 hops 1 mean 16.0
+127 0 False periodic bus 8 commits 160 peak 30 ticks 513 {'accepted': 320, 'bits': 6784, 'data': 325, 'dirty_reports': 94, 'egress_wait': 370, 'fiber_ticks': 1088, 'refresh_reports': 34, 'released': 320, 'report_drop': 80, 'reports': 128}
+521 0.2 False periodic bus 8 commits 160 peak 7 ticks 2877 {'accepted': 320, 'bits': 40280, 'data': 416, 'dirty_reports': 260, 'egress_wait': 4378, 'fiber_ticks': 6460, 'refresh_reports': 500, 'released': 320, 'report_drop': 218, 'reports': 760}
+2048 0.35 False periodic bus 8 commits 160 peak 5 ticks 5157 {'accepted': 320, 'bits': 72504, 'data': 516, 'dirty_reports': 333, 'egress_wait': 6571, 'fiber_ticks': 11628, 'refresh_reports': 1035, 'released': 320, 'report_drop': 532, 'reports': 1368}
+16 0.35 True periodic bus 8 commits 160 peak 6 ticks 5033 {'accepted': 320, 'bits': 70808, 'data': 525, 'dirty_reports': 344, 'egress_wait': 6345, 'fiber_ticks': 11356, 'refresh_reports': 992, 'released': 320, 'report_drop': 534, 'reports': 1336}
