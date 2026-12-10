@@ -1,0 +1,8 @@
+Completed-run aggregates only
+suite mode runs commits acks ticks stalls recoveries moves cross_plate unresolved remaining
+replay_2500 all 12 7200 14400 29739 17193 23 51 1 0 0
+early_0 all 12 7200 14400 15273 1382 24 59 2 0 0
+stress_401_405 2 5 4000 8000 17044 10993 396 1969 372 0 0
+stress_401_405 3 5 4000 8000 16461 10625 377 1869 302 0 0
+stress_401_405 4 5 4000 8000 16221 10027 350 1860 329 0 0
+Total 39 completed; 26400 commits, 52800 acknowledgments, 1170 recovery transactions, 5808 moves, 1006 cross-plate moves. All completed runs drain. Stress seed 406 mode 2 interrupted by host timeout; excluded. Maximum occupied cells 200/240.
