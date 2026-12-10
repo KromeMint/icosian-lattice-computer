@@ -1,0 +1,34 @@
+historical distinct vertex0_with_H3_carry 30
+historical distinct vertex0_with_H3_carry+mirror_vertex0_in_conjugate_frame 30
+historical distinct vertex0_with_H3_carry+phi_coefficient_a+phi_coefficient_b 90
+historical distinct vertex0_with_H3_carry+H90_sign+H90_value 972
+historical distinct vertex0_with_H3_carry+H180_binary_sign+H180_value 1080
+all references order 1 {1: 3600, 2: 3600, 6: 3600, 10: 3600}
+orthogonal reference pairs joint period 1 {30: 7200, 60: 57600, 180: 63000, 300: 63000, 900: 25200}
+all references order 2 {2: 2700, 3: 3600, 5: 8100}
+orthogonal reference pairs joint period 2 {60: 10800, 90: 12600, 150: 63000, 180: 12600, 300: 46800, 450: 70200}
+lane 0 seed 0 channels ((117, 1), (116, 2)) period 900 exhaustive phases 900 random starts 1000
+lane 1 seed 34 channels ((116, 1), (117, 2)) period 900 exhaustive phases 900 random starts 1000
+lane 2 seed 116 channels ((117, 1),) period 300 exhaustive phases 300 random starts 1000
+lane 3 seed 71 channels ((116, 1), (116, 2)) period 900 exhaustive phases 900 random starts 1000
+state/lag checks 7000 whole-period alias controls 4000
+generic quaternion recurrence 16 input bits; output limb bits 101
+generic quaternion recurrence 127 input bits; output limb bits 210
+generic quaternion recurrence 521 input bits; output limb bits 606
+generic quaternion recurrence 2048 input bits; output limb bits 2133
+messages 2880 route checks 2880 lane checks 1920 helper observations 480 local wrap ambiguities resolved 331 max lag 899
+joint lane 2 + lane 0 lag phases 900/900; shared 900-tick alias remains
+--- counter-moving reference extension ---
+counter-moving reference candidates restoring lane 2 period 30
+lane 0 seed 0 channels ((117, 1), (116, 2)) period 900 exhaustive phases 900 random starts 1000
+lane 1 seed 34 channels ((116, 1), (117, 2)) period 900 exhaustive phases 900 random starts 1000
+lane 2 seed 116 channels ((117, 1), (2, 1, 116)) period 900 exhaustive phases 900 random starts 1000
+lane 3 seed 71 channels ((116, 1), (116, 2)) period 900 exhaustive phases 900 random starts 1000
+state/lag checks 7600 whole-period alias controls 4000
+generic quaternion recurrence 16 input bits; output limb bits 101
+generic quaternion recurrence 127 input bits; output limb bits 210
+generic quaternion recurrence 521 input bits; output limb bits 606
+generic quaternion recurrence 2048 input bits; output limb bits 2133
+messages 2880 route checks 2880 lane checks 1920 helper observations 0 local wrap ambiguities resolved 0 max lag 899
+joint lane 2 + lane 0 lag phases 900/900; shared 900-tick alias remains
+wall seconds 4.609
