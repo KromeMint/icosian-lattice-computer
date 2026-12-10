@@ -1,0 +1,17 @@
+limb 2 capacity boundaries -42 21 pass
+limb 3 capacity boundaries -292 219 pass
+limb 4 capacity boundaries -2184 1911 pass
+limb 8 capacity boundaries -8421504 8355711 pass
+limb 16 capacity boundaries -140739635871744 140735340838911 pass
+limb 28 capacity boundaries -9671406592945830550831104 9671406520888236244467711 pass
+limb 32 capacity boundaries -39614081266355540835774234624 39614081247908796757769715711 pass
+signed add/sub checks 91854 overflow controls 14
+recurrence limb 8 commits 10000 peak limbs 525
+recurrence limb 16 commits 10000 peak limbs 263
+recurrence limb 28 commits 10000 peak limbs 150
+recurrence limb 32 commits 10000 peak limbs 132
+transport limb 8 checks {'base': 60, 'direct': 60, 'bank': 60} peak limbs 513
+transport limb 16 checks {'base': 60, 'direct': 60, 'bank': 60} peak limbs 257
+transport limb 28 checks {'base': 60, 'direct': 60, 'bank': 60} peak limbs 147
+transport limb 32 checks {'base': 60, 'direct': 60, 'bank': 60} peak limbs 129
+elapsed seconds 26.776
