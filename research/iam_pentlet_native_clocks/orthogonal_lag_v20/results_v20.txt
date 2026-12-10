@@ -1,0 +1,18 @@
+exact registered vertex checks 120; incidence Counter({(2, 2, 2, 0): 12, (4, 2, 0, 0): 6, (6, 0, 0, 0): 2})
+service routes (source,receiver): (hops,fiber,receiver node,source node), original 0-based nodes
+(0, 0) (1, 0, 0, 32)
+(0, 1) (1, 1, 10, 73)
+(1, 1) (3, 2, 2, 117)
+(1, 3) (1, 10, 24, 69)
+(2, 2) (3, 4, 4, 115)
+(2, 0) (1, 5, 5, 28)
+(3, 3) (1, 16, 83, 79)
+(3, 2) (1, 13, 49, 20)
+total directed hops 12 distinct fibers 8
+controls: local exhaustion with 89 other free cells; atomic reservation and reclamation passed
+case 16 0 100 201 deny False zero False ticks 686 commits 400 active 2 peak_cells 216 resident_end 0 {'ack': 800, 'ack_attempt': 800, 'arrived': 800, 'commit': 400, 'credit_stall': 616, 'data_attempt': 800, 'issued': 400, 'plate_grant': 1, 'pool_stall': 1, 'raw_slices': 1152, 'reclaimed': 400}
+case 128 0.2 100 202 deny False zero False ticks 1102 commits 400 active 7 peak_cells 716 resident_end 0 {'ack': 800, 'ack_attempt': 1016, 'arrived': 800, 'commit': 400, 'credit_stall': 350, 'data_attempt': 1028, 'issued': 400, 'plate_grant': 6, 'pool_stall': 574, 'raw_slices': 2720, 'reclaimed': 400}
+case 521 0.35 80 203 deny False zero False ticks 1153 commits 320 active 11 peak_cells 1104 resident_end 0 {'ack': 640, 'ack_attempt': 953, 'arrived': 640, 'commit': 320, 'data_attempt': 964, 'issued': 320, 'plate_grant': 10, 'pool_stall': 1987, 'raw_slices': 6500, 'reclaimed': 320}
+case 2048 0.5 40 204 deny False zero False ticks 887 commits 160 active 50 peak_cells 5332 resident_end 0 {'ack': 320, 'ack_attempt': 646, 'arrived': 320, 'commit': 160, 'data_attempt': 655, 'issued': 160, 'plate_grant': 49, 'pool_stall': 1459, 'raw_slices': 11608, 'reclaimed': 160}
+case 16 0.35 100 205 deny False zero True ticks 930 commits 400 active 2 peak_cells 130 resident_end 0 {'ack': 800, 'ack_attempt': 1228, 'arrived': 800, 'commit': 400, 'credit_stall': 151, 'data_attempt': 1287, 'issued': 400, 'plate_grant': 1, 'pool_stall': 1, 'raw_slices': 400, 'reclaimed': 400}
+case 4096 0 10 206 deny True zero False ticks 600 commits 0 active 1 peak_cells 12 resident_end 12 {'arrived': 8, 'data_attempt': 8, 'issued': 4, 'pool_stall': 2391, 'raw_slices': 4}
