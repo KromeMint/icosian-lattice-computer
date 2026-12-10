@@ -1,0 +1,16 @@
+counter-moving reference candidates restoring lane 2 period 30
+single 0 fixed {2: 840, 3: 1312, 5: 1368} moving {1: 64, 2: 52, 3: 424, 4: 232, 5: 488, 6: 328, 10: 712} order4 232
+lane 0 opt (116, 4, 15, 0) orders [6, 5, 4] period 1800
+single 0 fixed {1: 184, 2: 624, 3: 1120, 5: 1752} moving {2: 28, 3: 108, 4: 288, 5: 256, 6: 232, 10: 284} order4 288
+lane 1 opt (116, 1, 18, 0) orders [10, 3, 4] period 1800
+single 0 fixed {1: 96, 2: 648, 3: 1240, 5: 1696} moving {1: 4, 2: 12, 3: 124, 4: 88, 5: 404, 6: 340, 10: 188} order4 88
+lane 2 opt (116, 10, 14, 0) orders [10, 3, 4] period 1800
+single 0 fixed {1: 56, 2: 864, 3: 1192, 5: 1408} moving {1: 4, 2: 76, 3: 540, 4: 364, 5: 432, 6: 448, 10: 440} order4 364
+lane 3 opt (116, 7, 9, 1) orders [10, 3, 4] period 1800
+lag tests 9200 new alias controls 2000 old alias resolved 2000
+payload width 16 final max limb 101
+payload width 127 final max limb 212
+payload width 521 final max limb 607
+payload width 2048 final max limb 2132
+transport 2880 lane checks 1920 maximum lag 1799
+radial lift distinct 7201 final limb bits 4998
