@@ -1,0 +1,28 @@
+suite mode runs completed commits acks ticks stalls reused forecast frame_cells summed_peak remaining
+original16 2 16 16 5840 11680 11890 3161 96866 111223 122520 10396 0
+original16 3 16 16 5840 11680 11752 2800 95249 111787 122520 10526 0
+tight10 2 10 10 4000 8000 6750 13 44560 51414 54536 1646 0
+tight10 3 10 10 4000 8000 6621 28 43724 51312 54536 1686 0
+tight10 4 10 10 4000 8000 6674 19 43980 50890 54536 1679 0
+hard6 2 6 6 3600 7200 7464 420 43566 47814 55602 1105 0
+hard6 3 6 1 3200 6400 13707 9017 37666 42486 48002 1086 734
+hard6 4 6 1 3138 6276 13804 7495 36978 41163 46878 1075 731
+DIAG 2500 counts [130, 129, 129, 128] link_states {1: 8, 3: 4} global_free 100 ready_need_solo [(1, 30, 23), (3, 30, 28)] collective_deficit 0 witness ()
+RELOCATION deficit 1 direct_moves_possible 36 feasible True
+DIAG 2500 counts [108, 109, 107, 110] link_states {1: 8, 3: 6} global_free 105 ready_need_solo [(2, 27, 26)] collective_deficit 1 witness (2,)
+RELOCATION deficit 2 direct_moves_possible 30 feasible True
+DIAG 2500 counts [140, 141, 139, 142] link_states {1: 8, 3: 6} global_free 90 ready_need_solo [(2, 30, 28)] collective_deficit 2 witness (2,)
+RELOCATION deficit 2 direct_moves_possible 30 feasible True
+DIAG 2500 counts [130, 131, 133, 132] link_states {1: 8, 3: 6} global_free 90 ready_need_solo [(0, 30, 28)] collective_deficit 2 witness (0,)
+RELOCATION deficit 2 direct_moves_possible 30 feasible True
+DIAG 2500 counts [128, 129, 127, 130] link_states {1: 8, 3: 6} global_free 90 ready_need_solo [(2, 30, 28)] collective_deficit 2 witness (2,)
+RELOCATION deficit 2 direct_moves_possible 33 feasible True
+DIAG 2500 counts [123, 124, 122, 125] link_states {1: 8, 3: 6} global_free 94 ready_need_solo [(2, 30, 28)] collective_deficit 2 witness (2,)
+RELOCATION deficit 1 direct_moves_possible 30 feasible True
+DIAG 2500 counts [123, 124, 126, 125] link_states {1: 8, 3: 6} global_free 92 ready_need_solo [(0, 30, 29)] collective_deficit 1 witness (0,)
+RELOCATION deficit 2 direct_moves_possible 28 feasible True
+DIAG 2500 counts [133, 134, 132, 131] link_states {1: 8, 3: 6} global_free 90 ready_need_solo [(3, 30, 28)] collective_deficit 2 witness (3,)
+RELOCATION deficit 2 direct_moves_possible 34 feasible True
+DIAG 2500 counts [141, 142, 140, 143] link_states {1: 8, 3: 6} global_free 90 ready_need_solo [(2, 30, 28)] collective_deficit 2 witness (2,)
+RELOCATION deficit 5 direct_moves_possible 37 feasible True
+DIAG 2500 counts [124, 125, 123, 126] link_states {1: 8, 3: 6} global_free 94 ready_need_solo [(2, 30, 25)] collective_deficit 5 witness (2,)
