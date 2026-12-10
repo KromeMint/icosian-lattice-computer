@@ -1,0 +1,15 @@
+# IAM Orthogonal Lag V6 — causal matching without FIFO delivery
+
+10 December 2026. Software research prototype, not RTL. Builds on V5; run `PYTHONPATH=../orthogonal_lag_v5:../orthogonal_lag_v4 python native_lag_v6.py` in the repository or `python native_lag_v6.py` in the standalone archive.
+
+## Construction
+
+Physical clock snapshots measure transit time. They cannot identify generation when lane commit rates differ. Introduce a separate logical carrier stamp (signed seat, golden pair modulo 2^w), using the same V5 transition but advancing on commit, not wall time. All four lanes share the registered stamp seed and motion C. For expected stamp e, accept future stamps L^j(e) for 0<=j<=W, suppress stale stamps L^-j(e) for 1<=j<=W, report others outside. Require 2W<T=15*2^(w-1); the two intervals are disjoint except at zero. The sender carries its output stamp and receiver matches all required input tags exactly. Induction: starting from the correct generation-zero values, matching every required stamp yields the specified next recurrence values independently of arrival order, provided all inputs eventually arrive, no conflicting values are used and the lifetime/skew contract holds. Commit then advances the expected stamp by one native transition.
+
+This is a logical generation counter encoded geometrically, not elimination of causal metadata. A distinct 32-bit golden pair plus signed seat per local stamp at w=16, plus pending payload/tag storage, is required. The receiver uses host dictionaries keyed by full stamp, not a native physical associative store; host generation counters are used for test termination and the oracle, not matching. The transit-age observer still assumes calibrated source clocks. Per-link future buffer is bounded by W+1 distinct stamps. A full-period alias cannot be detected without an independently enforced lifetime contract. Conflict reporting retains the first buffered value; no integrity guarantee or conflict recovery is claimed. No loss recovery, independent reset, or hardware timing claims. The four-lane dependency graph actually contains two separate coupled components, A/D and B/C; the reported skew includes both. All lanes share a fixed injection in each run.
+
+## Results
+
+Five runs at w=16, W=64, 80 commits per lane: 3203 orthogonal transfers, 1600 exact commits, 315 distinct first-arrival reorder events, 839 older arrivals including duplicates, 445 future arrivals, 803 duplicate or stale deliveries suppressed, maximum simulated transit 23453 ticks, maximum lane skew 18, peak pending payloads across all four receivers 5. Four shuffled two-link tests (208 deliveries) use identical zero values and cross the full-period wrap, peak pending 24. Negative controls reproduce conflict reporting, stale/outside classification and an undetectable full-period alias. No FIFO ordering assumption in the event model. See results_v6.txt.
+
+Next: replace associative dictionaries with bounded carrier-resident seats, verify backpressure and missing inputs, then evaluate RTL costs. Earlier versions unchanged.
