@@ -1,0 +1,10 @@
+counter-moving reference candidates restoring lane 2 period 30
+period widths 15 random lag checks 2100 limit rejects 2089 deliberate wrap aliases 2100 exhaustive states 3840
+counter-moving reference candidates restoring lane 2 period 30
+width 16 transfers 240 lane checks 160 maxlag 11912 max generation skew 11 completion tick 207288
+counter-moving reference candidates restoring lane 2 period 30
+width 127 transfers 240 lane checks 160 maxlag 11102 max generation skew 14 completion tick 201948
+counter-moving reference candidates restoring lane 2 period 30
+width 521 transfers 240 lane checks 160 maxlag 11939 max generation skew 7 completion tick 189382
+counter-moving reference candidates restoring lane 2 period 30
+width 2048 transfers 240 lane checks 160 maxlag 11837 max generation skew 12 completion tick 219958
