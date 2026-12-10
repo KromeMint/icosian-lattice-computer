@@ -26,6 +26,7 @@ def period(w):
 def move(x,m,n):
     for _ in range(n%30):x=m[x]
     return x
+
 def tick(st,m,n,w):
     return move(st[0],m,n),gm(st[1],power((0,1),n,w),w)
 
