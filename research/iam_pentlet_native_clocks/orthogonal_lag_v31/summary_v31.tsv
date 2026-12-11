@@ -1,0 +1,5 @@
+seed	width	plates	pins	loss	commits	acks	ticks	peak_cells	remaining	pin_reads	pin_writes	pin_reads_during_move	status
+3101	16	1	8	0.2	80	160	5759	46	0	46072	59	0	complete
+2704	128	1	4	0.2	69	138	80000	100	88	320000	824	16120	incomplete
+3102	128	2	24	0.35	80	160	23463	147	0	563112	241	0	complete
+2704	128	1	1	0.2	72	144	80000	101	85	80000	792	3794	incomplete
