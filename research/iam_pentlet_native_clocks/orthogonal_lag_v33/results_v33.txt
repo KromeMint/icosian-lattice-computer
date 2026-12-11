@@ -1,0 +1,16 @@
+exact registered vertex checks 120; incidence Counter({(2, 2, 2, 0): 12, (4, 2, 0, 0): 6, (6, 0, 0, 0): 2})
+service routes (source,receiver): (hops,fiber,receiver node,source node), original 0-based nodes
+(0, 0) (1, 0, 0, 32)
+(0, 1) (1, 1, 10, 73)
+(1, 1) (3, 2, 2, 117)
+(1, 3) (1, 10, 24, 69)
+(2, 2) (3, 4, 4, 115)
+(2, 0) (1, 5, 5, 28)
+(3, 3) (1, 16, 83, 79)
+(3, 2) (1, 13, 49, 20)
+total directed hops 12 distinct fibers 8
+LIFT 14400 quotient 7200 anchor_checks 14400 max_word 13 orders_per_anchor [(1, 1), (2, 1), (3, 20), (4, 30), (5, 24), (6, 20), (10, 24)]
+COMMUTATORS levels [120, 120, 120] pairs 14400 central_minus 120 identity 1080
+CENTRAL_LOOP vertex_and_vector_identity True spinor_sign_changes 120 word ('H', 'Rh', 'C-', 'H', 'C-')
+CODEC weight 36 amplitude_bits_each 21 scalar_bits 56 orientation_symbols 60 writes 480 pool_reads 28800 walk_steps 1632 joint_marker_whole_bits 103 plate_whole_bits 26399
+SPINOR weight 2 amplitude_bits_each 25 symbols 120 writes 960 pool_reads 57600 walk_steps 3504 central_loop_controls 4 joint_marker_whole_bits 56
