@@ -109,8 +109,9 @@ def joint():
     checks=0
     for k in range(60):
         for x in SEEDS:
-            target=choices[x][k];current=selected[x]
-            delta=compose(target,inverse(current));read=p.read((x,),('joint',x))[0]
+            target=choices[x][k];read=p.read((x,),('joint',x))[0]
+            current=codec[x][read];assert current==selected[x]
+            delta=compose(target,inverse(current))
             q=canon(tuple(zip(read[::2],read[1::2])),1);y=x
             for name in seen[delta]:q=move(gen[name],q);y=act(gen[name],y)
             assert y==x and q==move(target,starts[x]);write(x,digits(q));selected[x]=target
