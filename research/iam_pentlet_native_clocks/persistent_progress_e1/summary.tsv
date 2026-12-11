@@ -1,0 +1,5 @@
+mode	seed	pins	commit	ack	ticks	moves	reserved_moves	peak_cells	remaining	pin_reads	pin_writes	status
+archived_baseline	2704	1	72	144	80000	98	0	101	85	80000	792	incomplete
+archived_baseline	2704	4	69	138	80000	103	0	100	88	320000	824	incomplete
+reserved	2704	1	80	160	20965	91	1	103	0	20965	184	complete
+reserved	2704	4	80	160	22045	108	1	100	0	88180	227	complete
