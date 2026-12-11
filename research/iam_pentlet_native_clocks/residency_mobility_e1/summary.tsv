@@ -1,0 +1,7 @@
+seed	pins	mode	provenance	commits	credits	ticks	moves	resident_moves	pin_reads	pin_writes	remaining	peak_cells	status
+2704	1	fixed	qualification archive V31	72	144	80000	98	0	80000	792	85	101	INCOMPLETE
+2704	4	fixed	qualification archive V31	69	138	80000	103	0	320000	824	88	100	INCOMPLETE
+2704	1	mobile	fresh	80	160	21813	82	7	21813	200	0	97	PASS
+2704	4	mobile	fresh	80	160	23853	163	36	95412	245	0	100	PASS
+2706	4	mobile	fresh	54	108	80000	67	15	320000	824	94	95	INCOMPLETE
+2708	4	mobile	fresh	80	160	26643	128	18	106572	274	0	106	PASS
