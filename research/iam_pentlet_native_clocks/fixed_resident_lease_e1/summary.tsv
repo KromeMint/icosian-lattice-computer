@@ -1,0 +1,8 @@
+log	pins	mode	seed	commit	ack	ticks	move	reservation_moves	infeasible_grant_skips	peak_cells	remaining	pin_reads	pin_writes	pin_final_bits	triple_ticks
+diagnostic1.txt	1	baseline	2704	72	144	30000	98	0	0	101	85	30000	277	0	1048
+diagnostic4.txt	4	baseline	2704	69	138	30000	103	0	0	100	88	120000	309	0	1052
+escape1.txt	1	escape	2704	80	160	31855	104	0	3	101	0	31855	296	224	1073
+escape4.txt	4	escape	2704	80	160	33505	121	0	2	100	0	134020	345	896	1145
+reservation1.txt	1	reservation	2704	80	160	21963	114	7	0	103	0	21963	192	224	1066
+reservation4.txt	4	reservation	2704	80	160	22829	138	4	0	106	0	91316	235	896	1477
+reservation4_2706.txt	4	reservation	2706	80	160	26433	177	8	0	100	0	105732	272	896	1731
