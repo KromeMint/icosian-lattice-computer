@@ -1,0 +1,28 @@
+exact registered vertex checks 120; incidence Counter({(2, 2, 2, 0): 12, (4, 2, 0, 0): 6, (6, 0, 0, 0): 2})
+service routes (source,receiver): (hops,fiber,receiver node,source node), original 0-based nodes
+(0, 0) (1, 0, 0, 32)
+(0, 1) (1, 1, 10, 73)
+(1, 1) (3, 2, 2, 117)
+(1, 3) (1, 10, 24, 69)
+(2, 2) (3, 4, 4, 115)
+(2, 0) (1, 5, 5, 28)
+(3, 3) (1, 16, 83, 79)
+(3, 2) (1, 13, 49, 20)
+total directed hops 12 distinct fibers 8
+CODEC 230400 valid 38400 invalid controls
+RUN 2900 0 0.35 commits 4000 credits 4000 ticks 21296 peak_events 19 {'data_launch': 21295, 'data_loss': 7385, 'duplicate_data': 10841, 'echo_advance': 588, 'empty_report': 392, 'max_batch': 29, 'report_launch': 1416, 'report_loss': 518, 'stale_data': 2552, 'stale_report': 56}
+RUN 2901 1 0.35 commits 4000 credits 4000 ticks 22795 peak_events 18 {'data_launch': 22794, 'data_loss': 7959, 'duplicate_data': 11997, 'echo_advance': 590, 'empty_report': 450, 'max_batch': 28, 'report_launch': 1435, 'report_loss': 501, 'stale_data': 2618, 'stale_report': 53}
+RUN 2902 2 0.35 commits 4000 credits 4000 ticks 21157 peak_events 17 {'data_launch': 21156, 'data_loss': 7356, 'duplicate_data': 10768, 'echo_advance': 610, 'empty_report': 485, 'max_batch': 28, 'report_launch': 1478, 'report_loss': 513, 'stale_data': 2465, 'stale_report': 43}
+RUN 2903 3 0.35 commits 4000 credits 4000 ticks 22378 peak_events 16 {'data_launch': 22377, 'data_loss': 7805, 'duplicate_data': 11642, 'echo_advance': 590, 'empty_report': 449, 'max_batch': 30, 'report_launch': 1419, 'report_loss': 493, 'stale_data': 2571, 'stale_report': 48}
+exact registered vertex checks 120; incidence Counter({(2, 2, 2, 0): 12, (4, 2, 0, 0): 6, (6, 0, 0, 0): 2})
+service routes (source,receiver): (hops,fiber,receiver node,source node), original 0-based nodes
+(0, 0) (1, 0, 0, 32)
+(0, 1) (1, 1, 10, 73)
+(1, 1) (3, 2, 2, 117)
+(1, 3) (1, 10, 24, 69)
+(2, 2) (3, 4, 4, 115)
+(2, 0) (1, 5, 5, 28)
+(3, 3) (1, 16, 83, 79)
+(3, 2) (1, 13, 49, 20)
+total directed hops 12 distinct fibers 8
+RUN 2904 0 0.5 commits 10000 credits 10000 ticks 70862 peak_events 16 {'data_launch': 70861, 'data_loss': 35612, 'duplicate_data': 28509, 'echo_advance': 1393, 'empty_report': 997, 'max_batch': 30, 'report_launch': 4136, 'report_loss': 2056, 'stale_data': 5593, 'stale_report': 82}
