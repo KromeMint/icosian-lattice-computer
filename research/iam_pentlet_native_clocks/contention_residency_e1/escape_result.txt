@@ -1,0 +1,7 @@
+CERTIFICATE_CONTROLS 4200 positive 1671 negative 2529 partial_not_complete 2097
+STATE 40000 [10, 11, 13, 12] free 26 repair None
+ready 0 next 76 need 18 avail 10 deficit 8 occupants {'written': 18, 'pin': 3} direct_edges {'written': 46} next_occupied False
+not ready 1 [(0, None)]
+not ready 2 [(3, None)]
+not ready 3 [(1, None)]
+ESCAPE 0 deficit 8 max_direct_capped 7 recovered 8 moves 9 paths [[2, 30], [8, 103], [28, 89], [31, 101], [50, 22], [68, 57], [88, 107], [1, 36, 13]]
