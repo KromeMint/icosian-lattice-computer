@@ -59,7 +59,6 @@ def diagnose(p,records,counts,repair,pinned,now):
         opts=[j for j in free-support if j%120 in SUP[anchor]]
         print('OBSTRUCTION',i,'anchor',anchor,'pin',i in pinned,'written',digits is not None,'destinations',len(opts),flush=True)
 
-
 if __name__=='__main__':
     import sys
     run(int(sys.argv[1]),bool(int(sys.argv[2])),int(sys.argv[3]) if len(sys.argv)>3 else 80000)
