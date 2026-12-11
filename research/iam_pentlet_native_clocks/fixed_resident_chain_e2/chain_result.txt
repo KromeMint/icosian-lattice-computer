@@ -1,0 +1,10 @@
+INTERVENTION 40001 [10, 11, 13, 12] 94
+LIVE_CHAIN 40596 [1, 36, 13] cost 101
+LIVE_CHAIN 43313 [2, 0, 45] cost 101
+LIVE_CHAIN 43414 [34, 76, 112] cost 101
+LIVE_CHAIN 45923 [2, 66, 87] cost 101
+LIVE_CHAIN 51921 [23, 113, 71] cost 134
+LIVE_CHAIN 53627 [1, 46, 102] cost 101
+LIVE_CHAIN 53761 [12, 21, 105] cost 134
+LIVE_CHAIN 54309 [56, 98, 67] cost 134
+RESULT {"ack": 160, "ack_blocked": 1575, "ack_finish": 1043, "ack_launch": 1043, "ack_loss": 235, "ack_move_ticks": 2319, "adaptive": false, "blackout": 0, "certificate_skips": 27165, "chain_cells": 45, "chain_jobs": 37, "chain_ticks": 2619, "commit": 80, "commit_during_flight": 51, "commit_during_move": 8, "compute_blocked": 15551, "compute_port_blocked": 71639, "counts": [20, 20, 20, 20], "data": 160, "data_blocked": 8975, "data_finish": 188, "data_launch": 188, "data_loss": 28, "data_move_ticks": 4413, "echo": true, "echo_advanced": 108, "echo_received": 160, "empty_reports": 662, "guard": true, "header_words": 552, "lanes": 4, "lease_expired": 14, "lease_lane_0": 13, "lease_lane_1": 15, "lease_lane_2": 13, "lease_lane_3": 12, "lease_max_age": 360, "lease_tail_block": 194, "lease_ticks": 360, "loss": 0.2, "max_batch": 3, "mixed_ticks": 9260, "move": 151, "move_finish": 143, "move_launch": 143, "move_ticks": 8698, "peak_cells": 104, "peak_jobs": 4, "peak_vertices": 41, "pin_final_bits": 1792, "pin_reads": 450504, "pin_reads_during_ack": 104728, "pin_reads_during_data": 185456, "pin_reads_during_move": 69584, "pin_writes": 580, "plates": 1, "pool_stall": 37100, "protect": true, "refresh": 360, "remaining": 0, "repair_commits": 39, "repair_starts": 53, "report_busy_ticks": 18343, "report_mode": "head", "report_ok": 808, "report_words": 3129, "seed": 2704, "serial": false, "steps": 20, "suppressed_portals": 1601, "ticks": 56313, "triple_ticks": 1314, "two_move_chains": 8, "width": 128}
