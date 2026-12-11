@@ -4,7 +4,7 @@ Scope: fresh regression of the archived native orthogonal-clock, arithmetic, sto
 
 ## Fresh qualification
 
-21 initial jobs: 20 PASS, one fixture failure (V2 historical clock_1080.csv absent from E2). Original V2 archive extracted separately; historical and census rerun completed. No source changes. Seven additional regression jobs passed, including two deliberate incomplete-machine controls. Independent cross-check script passed. In total 30 successful test invocations out of 30 intended checks after resolving the packaging failure; 31 attempts including the failed fixture invocation. A negative control PASS means the expected failure was reproduced, not that the machine completed.
+21 initial jobs: 20 PASS, one fixture failure (V2 historical clock_1080.csv absent from E2). Original V2 archive extracted separately; historical and census rerun completed. No source changes. Seven additional regression jobs passed, including two deliberate incomplete-machine controls. Independent cross-check script passed. In total 29 successful test invocations out of 29 intended checks after resolving the packaging failure; 30 attempts including the failed fixture invocation. A negative control PASS means the expected failure was reproduced, not that the machine completed.
 
 | Test | Fresh observed result |
 |---|---|
