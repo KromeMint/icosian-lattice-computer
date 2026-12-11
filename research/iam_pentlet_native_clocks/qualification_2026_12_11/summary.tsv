@@ -1,0 +1,34 @@
+suite	fresh_result	qualification
+V2 historical census	1080 historical rows; distinct projections 30/30/90/972/1080	PASS after restoring archived clock_1080.csv in isolated copy; initial missing-file failure retained
+V5 clock	15 widths; 2100 randomized lags; 2089 limit rejections; 2100 intentional aliases; 3840 exhaustive states	PASS bounded temporal identity
+V7/V10/V13	600 seat mapping/read checks; 120-seat drain across five seam settings; full 30-credit release across wrap	PASS including deliberate alias and owner controls
+V9 relay	3456 added direct paths; 64546 random exact transfers; 14400 adversarial drain transfers	PASS; original one-bank full permutation can fail; independent second bank is an assumed resource
+V16 H6	27000 registrations per objective; four runs 640 commits and 1280 credit releases	PASS modeled service schedule
+V18 precision	91854 signed add/sub checks; 14 overflow controls; 40000 recurrence commits; 720 transport checks	PASS exact signed arithmetic through tested 4096-bit inputs
+V19 bounded arithmetic	12048 fused sums; 7838 correct overflow rejections	PASS
+V20 geometric pool	5/5 positive cases; 1680 commits; 3360 credits; 0 residual; 4096-bit denial 0 commits and 12 allocated cells	PASS positive and expected denial
+V22 paired placement	32/32 complete; each mode 5840 commits and 11680 credits; eligible future cells 32091/122520 vs 111223/122520; actual reuse 31513 vs 96866; stalls 3759 vs 3161; ticks 11974 vs 11890	PASS predictive improvement, no universal speedup
+V24 fragmentation replay	seed301 600 commits 1200 credits 1322 ticks 2 moves 0 remaining	PASS
+V25 exact framed transport	14400 ordered pair controls; hops 0:120 1:3600 2:10680	PASS modeled seam
+V26 concurrency controls	30636 parallel frame checks; shared relay 134 vs 67 modeled ticks	PASS
+V26 early and stress	21/21 complete; 14400 commits 28800 credits 3460 moves 705 recoveries 0 residual	PASS trace scheduling; stress 121004 serial vs 41899 four-path vs 29771 eight-path movement ticks
+V27 protected live	80/80 commits 160 credits 19548 ticks 76 moves 541 triple-traffic ticks 0 remaining	PASS
+V27 unprotected control	60/80 commits 120 credits 50000-tick limit 2076 moves 84 remaining	EXPECTED INCOMPLETE; reproduces failure, not liveness
+V28 repair leases	65596 fairness controls; three seed runs 240 commits 480 credits 67209 ticks 612 reports 237 moves 0 remaining	PASS conditional grant fairness
+V29 shared-frontier ablation	seed2704 80 commits 160 credits 18207 ticks 184 reports 75 moves 0 remaining	PASS comparative control only; shared frontier
+V29 receiver refresh	992 prefix controls; 3 seeds 240 commits 480 credits 69233 ticks 1244 reports 253 moves 3732 report words	PASS correctness; slower than V28
+V30 confirmation echo	1464 echo controls; 3 seeds 240 commits 480 credits 69467 ticks 1161 reports 279 moves 3483 report words + 1758 header word-hops	PASS correctness; not overall improvement
+V31 capacity audit	80640 bit writes; 16047360 other-cell checks; 10 negative controls; 120 independent V7 seat values; 108000 frame paths; erasure control	PASS; V7 backing not additive
+V31 live 8 pins	seed3101 80 commits 160 credits 5759 ticks 46072 pin reads 59 writes 1792 persistent bits 0 remaining	PASS
+V31 live 24 pins	seed3102 80 commits 160 credits 23463 ticks 563112 pin reads 241 writes 5376 persistent bits 0 remaining	PASS; repeated separately with matching result
+V31 live 4 pins	seed2704 69/80 commits 138 credits 80000-tick limit 320000 pin reads 824 writes 88 remaining	EXPECTED INCOMPLETE; no mismatch, not proof of deadlock
+V31 live 1 pin	seed2704 72/80 commits 144 credits 80000-tick limit 80000 pin reads 792 writes 85 remaining	EXPECTED INCOMPLETE; no mismatch
+V32 holonomy	360 registered actions 7200 extended actions 7560 anchor-return checks 480 orientation writes 57600 pool reads	PASS algebraic/serial same-pool codec
+V33 signed lift	14400 lift pairs 7200 quotient 14400 anchor checks 14400 commutator pairs; 1440 codec writes 86400 pool reads	PASS
+V34 mixed charts	600 distinct mixed products 24 representations each; 5184 integral and 9216 nonintegral ordered products; 748 powers 3264 anchor-factor checks 960 boundary checks 1920 writes 115200 pool reads	PASS
+Cross-audit exact finite group	1728000 associative triples; 108000 two-hop compositions; 14400 lifted pairs 7200 projected actions; 2688 power-depth controls across all 384 distinct nonintegral products	PASS independent enumeration using inherited group operations
+Cross-audit payload	80640 single-bit writes 16047360 other-cell comparisons	PASS second fixture; 26880 bits one plate 53760 two plates not additive to prior audit
+Compact E1	7680 projections 929280 relative-window checks 53760 full reconstructions 161280 rejections 7680 deliberate aliases; 140 H6 reserved ticks at either header width	PASS conditional bound; no H6 phase speedup
+Compact E2	230400 valid and 38400 invalid codec controls; 26000 recovered values and credits; 73757 duplicate data 15799 stale data 282 stale reports; 0 mismatches or premature credits	PASS independent endpoint model under 1..16 tick bounded delivery; not integrated with H6
+Older keyed 40D pentlet and arrangement tests	V31 archive reports 234 independent data coefficients and 720 placements; 6561 whole bits at w=28 inside 6720 nominal bits	ARCHIVED ONLY; original ZIPs not available in this session; not added to pool capacity
+RTL/device, general physics corpus, other math repositories	no new synthesis or silicon evidence; not exercised by this software benchmark	UNQUALIFIED in this checkpoint
