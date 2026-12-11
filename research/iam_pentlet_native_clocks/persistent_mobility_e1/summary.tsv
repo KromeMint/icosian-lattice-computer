@@ -1,0 +1,5 @@
+seed	pins	policy	limit	commits	credits	ticks	total_moves	persistent_moves	pin_reads	pin_writes	peak_cells	remaining
+2704	1	fixed	30000	72	144	30000	98	0	30000	277	101	85
+2704	4	fixed	30000	69	138	30000	103	0	120000	309	100	88
+2704	1	mobile	80000	80	160	21813	82	7	21813	200	97	0
+2704	4	mobile	80000	80	160	23853	163	36	95412	245	100	0
