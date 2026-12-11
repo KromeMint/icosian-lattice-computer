@@ -1,0 +1,12 @@
+seed	pins	policy	commits	credits	ticks	moved_cells	peak_cells	remaining	pin_reads	pin_writes	two_move_chains	status
+2704	1	baseline	72	144	30000	98	101	85	30000	277	0	incomplete
+2704	4	baseline	69	138	30000	103	100	88	120000	309	0	incomplete
+2704	1	early_release	80	160	21627	88	101	0	21627	190	0	complete
+2704	4	early_release	80	160	22589	112	103	0	90356	232	0	complete
+2706	4	early_release	80	160	25585	154	100	0	102340	263	0	complete
+2708	1	early_release	80	160	23823	70	97	0	23823	217	0	complete
+2708	4	early_release	80	160	25405	111	100	0	101620	261	0	complete
+2704	8	early_release	48	96	40000	600	98	92	320000	412	0	incomplete
+2704	8	delayed_chain_40001	80	160	56313	151	104	0	450504	580	8	complete
+2704	8	startup_chain	NA	NA	NA	NA	NA	NA	NA	NA	4	host_interrupted_partial
+2706	8	startup_chain	NA	NA	NA	NA	NA	NA	NA	NA	8	host_interrupted_partial
